@@ -54,7 +54,9 @@ Para que solo el equipo o la municipalidad la vean: Cloudflare **Zero Trust → 
 
 ## Dominio propio (opcional)
 
-En el proyecto de Cloudflare: **Settings → Domains & Routes → Add custom domain** (por ejemplo `calibrador.tudominio.com`).
+En el proyecto de Cloudflare: **Settings → Domains & Routes → Add custom domain**.
+
+El dominio de esta herramienta es `calibra.planoexactocr.com` (antes `calibrador.planoexactocr.com`). El cambio de nombre se hace ahí mismo, en el panel de Cloudflare — no en este repositorio, porque el dominio no queda declarado en `wrangler.jsonc` ni en ningún otro archivo del sitio.
 
 ## Cómo está organizada
 
@@ -146,6 +148,7 @@ Estado de los borradores:
 - 02 Fraccionamiento y Urbanizaciones: redactado.
 - 03 Mapa Oficial: redactado. Las tablas de inventario (bienes públicos, vialidad, zonas de interés municipal) son propias de cada cantón y quedan como `[[ ]]` para incorporarlas como anexo.
 - 04 Renovación Urbana e Instrumentos de Gestión del Suelo: redactado. El listado de proyectos de renovación urbana (RUA/RUV/RUU) es propio de cada cantón y queda como `[[ ]]`.
+- 05 Reglamento de Construcciones: redactado, a partir del Reglamento de Construcciones del INVU.
 - Los demás: se puede crear un esqueleto desde las perillas mientras llega el texto base.
 
 Nota de estilo: desde noviembre 2026 la pestaña de Reglamentos tiene un diseño más moderno (tarjetas, barra lateral con insignias, tablas con cebra, reglas de color en encabezados). El host que arma `downloadPdf()` (clase `.rg-pdf-render` en `reglamentos.css`) fija su propia paleta clara —no hereda el tema oscuro de la pantalla— y reemplaza cada `color-mix()` por su color plano equivalente, porque `html2canvas` 1.4.1 no soporta ni el tema oscuro vía variables heredadas ni esa función CSS; sin esto el texto salía gris claro y las cajas oscuras eran ilegibles sobre el fondo blanco del PDF cuando se generaba desde una pantalla en modo oscuro.
