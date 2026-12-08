@@ -9,6 +9,7 @@
 <link href="reglamentos/reglamentos.css" rel="stylesheet">
 <link href="etapas/etapas.css" rel="stylesheet">
 <link href="participacion/participacion.css" rel="stylesheet">
+<link href="diagnostico/diagnostico.css" rel="stylesheet">
 <style>
 /* Institutional layout: navy masthead with step tabs; one zone x perilla matrix seen four ways (Perillas, Calibrar, Prácticas y divisa, Ficha). Transect colors are data, not chrome. */
 :root{
@@ -379,6 +380,7 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
     <nav class="steps" role="tablist" aria-label="Proceso del Plan Regulador">
       <button class="step" role="tab" id="nav-etapas"><i data-lucide="route" class="ic"></i>Etapas del PR</button>
       <button class="step" role="tab" id="nav-insumos"><i data-lucide="database" class="ic"></i>Insumos</button>
+      <button class="step" role="tab" id="nav-diagnostico"><i data-lucide="clipboard-list" class="ic"></i>Diagnóstico</button>
       <button class="step" role="tab" id="nav-propuesta"><i data-lucide="sliders-horizontal" class="ic"></i>Propuesta</button>
       <button class="step" role="tab" id="nav-participacion"><i data-lucide="users" class="ic"></i>Participación</button>
       <button class="step" role="tab" id="nav-tramite"><i data-lucide="stamp" class="ic"></i>Trámite</button>
@@ -413,6 +415,25 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
        filtrando qué etapas muestra cada uno. La etapa 7 (Audiencia Pública) la pinta
        participacion/participacion.js dentro de su propia sección. -->
   <section class="view" id="v-insumos" aria-label="Insumos del plan"></section>
+
+  <!-- Diagnóstico Territorial (etapa 4 del MAPRIOT), desagregado por eje. Lo pinta
+       diagnostico/diagnostico.js a partir de diagnostico-datos.js. -->
+  <section class="view" id="v-diagnostico" aria-label="Diagnóstico Territorial">
+    <div class="card">
+      <div class="bar" style="justify-content:space-between;align-items:flex-start">
+        <div><h2 style="font-size:18px"><i data-lucide="clipboard-list" class="ic" style="width:20px;height:20px;color:var(--accent);margin-right:6px"></i>Diagnóstico Territorial</h2>
+          <p class="lead">Los cinco ejes del diagnóstico que pide el MAPRIOT (social, físico espacial, económico, político institucional y jurídico), con un checklist de qué información municipal hay que ir consiguiendo para cada entregable. Marca el avance, deja notas y, cuando un eje esté listo, descárgalo en PDF.</p></div>
+        <div class="bar">
+          <button class="btn primary" id="dgPdf"><i data-lucide="file-text" class="ic"></i>Descargar PDF del eje</button>
+        </div>
+      </div>
+    </div>
+    <div class="rg-wrap">
+      <nav class="rg-side" id="dgSide" aria-label="Ejes del diagnóstico"></nav>
+      <div class="rg-main" id="dgMain"></div>
+    </div>
+  </section>
+
   <section class="view" id="v-participacion" aria-label="Participación ciudadana"></section>
   <section class="view" id="v-tramite" aria-label="Trámite y adopción"></section>
 
@@ -617,6 +638,8 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
 <script src="reglamentos/motor.js"></script>
 <script src="etapas/etapas.js"></script>
 <script src="participacion/participacion.js"></script>
+<script src="diagnostico/diagnostico-datos.js"></script>
+<script src="diagnostico/diagnostico.js"></script>
 
 <script>
 (function(){
@@ -979,7 +1002,7 @@ function renderGlobal(){
    NAV son las secciones del proceso del Plan Regulador (la barra de arriba). TOOLS son las
    herramientas de calibración, que viven todas dentro de «Propuesta» (segunda fila).
    S.nav guarda en cuál sección se está; S.view, cuál herramienta de la propuesta. */
-const NAV=['etapas','insumos','propuesta','participacion','tramite','glosario'];
+const NAV=['etapas','insumos','diagnostico','propuesta','participacion','tramite','glosario'];
 const TOOLS=['perillas','calibrar','practicas','ficha','graficos','reglamentos'];
 /* La tira de zonas del transecto solo sirve donde se calibran zonas: en el resto ocupaba
    media pantalla antes de que empezara el contenido. */
@@ -988,6 +1011,7 @@ const PINTA={
   etapas:()=>{ if(window.ETAPAS) ETAPAS.render('etapas'); },
   insumos:()=>{ if(window.ETAPAS) ETAPAS.render('insumos'); },
   tramite:()=>{ if(window.ETAPAS) ETAPAS.render('tramite'); },
+  diagnostico:()=>{ if(window.DIAG) DIAG.render(); },
   participacion:()=>{ if(window.PART) PART.render(); },
   glosario:renderGlosario,
   perillas:renderLamina, calibrar:renderCalibrar, practicas:renderPracticas,

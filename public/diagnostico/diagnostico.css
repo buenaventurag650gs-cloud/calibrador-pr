@@ -1,0 +1,54 @@
+/* ===== Diagnóstico Territorial =====
+   Reutiliza a propósito las clases de reglamentos.css que son genéricas (rg-wrap, rg-side,
+   rg-item, rg-main, rg-head, rg-body, rg-leg, rg-cap, rg-art, rg-p, rg-tbl, rg-prog-bar, y
+   toda la portada rg-cover*): son un patrón de tarjeta lateral + panel + PDF que no tiene
+   nada de "reglamento" en sí, así que no hacía falta duplicarlo. Acá solo lo que es
+   específico de Diagnóstico: el checklist marcable y la síntesis por eje. */
+
+.dg-fuentes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dg-prog{display:flex;align-items:center;gap:10px;margin-top:14px}
+.dg-prog .rg-prog-bar{flex:1;max-width:260px}
+.dg-prog-txt{font-size:12px;color:var(--muted);white-space:nowrap}
+
+.dg-ent{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px;background:var(--surface)}
+.dg-ent-h{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.dg-ent-h h3{font-size:15.5px;margin:0;color:var(--navy)}
+.dg-code{font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:2px 6px;white-space:nowrap}
+.dg-desc{font-size:13px;color:var(--ink);margin:4px 0 6px;max-width:72ch}
+.dg-fund{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);margin:0 0 12px}
+.dg-fund .ic{width:13px;height:13px;flex:0 0 auto}
+
+.dg-ck-list{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.dg-ck{display:flex;align-items:flex-start;gap:9px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;line-height:1.4}
+.dg-ck:hover{background:var(--bg)}
+.dg-ck input{margin-top:3px;flex:0 0 auto}
+.dg-ck span{color:var(--ink)}
+.dg-ck.on span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--ok)}
+
+.dg-notas-l{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
+.dg-notas{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;color:var(--ink);background:var(--bg);resize:vertical;min-height:44px}
+.dg-notas:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+
+.dg-sint-wrap{border-top:1px solid var(--line);margin-top:8px;padding-top:20px}
+.dg-sint-wrap h3{display:flex;align-items:center;gap:7px;font-size:15.5px;margin:0 0 4px;color:var(--navy)}
+.dg-sint-wrap h3 .ic{width:17px;height:17px;color:var(--accent)}
+.dg-sint-wrap>.hint{margin:0 0 14px;font-size:12.5px;color:var(--muted);max-width:72ch}
+.dg-sint-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.dg-sint-grid{grid-template-columns:1fr}}
+.dg-sint-l{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--navy)}
+.dg-sint-l .hint{font-size:11.5px;font-weight:500;color:var(--muted);margin:0}
+.dg-sint{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;font-weight:400;color:var(--ink);background:var(--bg);resize:vertical;min-height:64px}
+.dg-sint:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+
+/* ---------- Solo PDF (dentro de .rg-pdf-render) ---------- */
+.dg-pdf-ent{margin:0 0 6px}
+.dg-pdf-fund{font-size:11px;color:#586577;margin:2px 0 8px;font-style:italic}
+.dg-pdf-ck{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.dg-pdf-ck li{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.4}
+.dg-pdf-ck li .ic{width:13px;height:13px;flex:0 0 auto;margin-top:2px}
+.dg-pdf-ck li.si{color:#1b2633}
+.dg-pdf-ck li.si .ic{color:#2e7d4f}
+.dg-pdf-ck li.no{color:#586577}
+.dg-pdf-ck li.no .ic{color:#a9b4c2}
+.dg-pdf-nota{background:#f6f8fb;border-radius:8px;padding:8px 12px;font-size:12.5px}
+.dg-pdf-sint .rg-tbl td.rh{width:30%}
