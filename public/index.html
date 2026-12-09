@@ -10,6 +10,7 @@
 <link href="etapas/etapas.css" rel="stylesheet">
 <link href="participacion/participacion.css" rel="stylesheet">
 <link href="diagnostico/diagnostico.css" rel="stylesheet">
+<link href="cartas/cartas.css" rel="stylesheet">
 <style>
 /* Institutional layout: navy masthead with step tabs; one zone x perilla matrix seen four ways (Perillas, Calibrar, Prácticas y divisa, Ficha). Transect colors are data, not chrome. */
 :root{
@@ -417,6 +418,7 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
           <button class="step" role="tab" id="nav-propuesta"><i data-lucide="sliders-horizontal" class="ic"></i>Propuesta</button>
           <button class="step" role="tab" id="nav-participacion"><i data-lucide="users" class="ic"></i>Participación</button>
           <button class="step" role="tab" id="nav-tramite"><i data-lucide="stamp" class="ic"></i>Trámite</button>
+          <button class="step" role="tab" id="nav-cartas"><i data-lucide="mail" class="ic"></i>Cartas</button>
           <button class="step" role="tab" id="nav-glosario"><i data-lucide="book-a" class="ic"></i>Glosario</button>
         </nav>
         <nav class="steps sub" role="tablist" aria-label="Herramientas de la propuesta" id="subbar">
@@ -469,6 +471,26 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
 
   <section class="view" id="v-participacion" aria-label="Participación ciudadana"></section>
   <section class="view" id="v-tramite" aria-label="Trámite y adopción"></section>
+
+  <!-- Cartas importantes: oficios tipo para los distintos momentos del proceso (pedir
+       información, presentar al equipo de campo, arrancar la variable ambiental, convocar la
+       Audiencia Pública, remitir el Plan Regulador al INVU…). Lo pinta cartas/cartas.js a
+       partir de cartas-datos.js. -->
+  <section class="view" id="v-cartas" aria-label="Cartas importantes">
+    <div class="card">
+      <div class="bar" style="justify-content:space-between;align-items:flex-start">
+        <div><h2 style="font-size:18px"><i data-lucide="mail" class="ic" style="width:20px;height:20px;color:var(--accent);margin-right:6px"></i>Cartas importantes</h2>
+          <p class="lead">Oficios tipo para los trámites de comunicación que pide el proceso del Plan Regulador: pedir información a otras instituciones, presentar al equipo que hace el levantamiento de campo, arrancar la variable ambiental con SETENA, convocar la Audiencia Pública y remitir el Plan Regulador al INVU. Son un borrador para ajustar y firmar, no un formato legal cerrado.</p></div>
+        <div class="bar">
+          <button class="btn primary" id="ctPdf"><i data-lucide="file-text" class="ic"></i>Descargar PDF de la carta</button>
+        </div>
+      </div>
+    </div>
+    <div class="rg-wrap">
+      <nav class="rg-side" id="ctSide" aria-label="Cartas disponibles"></nav>
+      <div class="rg-main" id="ctMain"></div>
+    </div>
+  </section>
 
   <!-- Propuesta · 1 -->
   <section class="view" id="v-perillas" aria-label="Lámina de perillas">
@@ -678,6 +700,8 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
 <script src="participacion/participacion.js"></script>
 <script src="diagnostico/diagnostico-datos.js"></script>
 <script src="diagnostico/diagnostico.js"></script>
+<script src="cartas/cartas-datos.js"></script>
+<script src="cartas/cartas.js"></script>
 
 <script>
 (function(){
@@ -1040,7 +1064,7 @@ function renderGlobal(){
    NAV son las secciones del proceso del Plan Regulador (la barra de arriba). TOOLS son las
    herramientas de calibración, que viven todas dentro de «Propuesta» (segunda fila).
    S.nav guarda en cuál sección se está; S.view, cuál herramienta de la propuesta. */
-const NAV=['etapas','insumos','diagnostico','propuesta','participacion','tramite','glosario'];
+const NAV=['etapas','insumos','diagnostico','propuesta','participacion','tramite','cartas','glosario'];
 const TOOLS=['perillas','calibrar','practicas','ficha','graficos','reglamentos'];
 /* La tira de zonas del transecto solo sirve donde se calibran zonas: en el resto ocupaba
    media pantalla antes de que empezara el contenido. */
@@ -1051,6 +1075,7 @@ const PINTA={
   tramite:()=>{ if(window.ETAPAS) ETAPAS.render('tramite'); },
   diagnostico:()=>{ if(window.DIAG) DIAG.render(); },
   participacion:()=>{ if(window.PART) PART.render(); },
+  cartas:()=>{ if(window.CARTAS) CARTAS.render(); },
   glosario:renderGlosario,
   perillas:renderLamina, calibrar:renderCalibrar, practicas:renderPracticas,
   ficha:renderFicha, graficos:renderGraficos,

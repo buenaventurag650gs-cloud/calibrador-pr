@@ -1,0 +1,26 @@
+/* Cartas importantes — reutiliza .rg-wrap/.rg-side/.rg-item/.rg-main/.rg-head/.rg-body/.rg-p
+   de reglamentos.css (el mismo patrón de panel lateral + documento que usa Diagnóstico). Solo
+   lo propio: la agrupación por etapa en el lateral, los campos editables y el membrete del PDF. */
+
+.ct-side-grupo{margin-bottom:10px}
+.ct-side-grupo:last-child{margin-bottom:0}
+.ct-side-l{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:6px 10px 2px}
+
+.ct-body{padding:22px 34px 30px;display:flex;flex-direction:column;gap:14px;max-width:900px}
+.ct-f{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5;font-family:inherit;color:var(--ink);background:var(--bg)}
+.ct-f:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+.ct-cuerpo{resize:vertical;min-height:260px;white-space:pre-wrap}
+
+/* ---- documento para el PDF (membrete tipo oficio) ---- */
+.ct-pdf-doc{padding:36px 10px 10px}
+.ct-pdf-membrete{display:flex;align-items:center;gap:16px;border-bottom:2px solid #1f4e79;padding-bottom:14px;margin-bottom:22px}
+.ct-pdf-escudo{width:64px;height:64px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.ct-pdf-escudo img{max-width:100%;max-height:100%;object-fit:contain}
+.ct-pdf-muni{display:flex;flex-direction:column}
+.ct-pdf-muni b{font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:#14304f}
+.ct-pdf-muni span{font-size:12px;color:#586577;margin-top:2px}
+.ct-pdf-fecha{text-align:right;font-size:13px;margin:0 0 22px}
+.ct-pdf-dest{margin:0 0 4px;font-size:13.5px}
+.ct-pdf-asunto{margin:0 0 18px;font-size:13.5px}
+.ct-pdf-firma{margin-top:52px;font-size:12.5px;color:#1b2633;display:flex;flex-direction:column;gap:2px}
+.ct-pdf-firma-linea{width:220px;border-top:1px solid #1b2633;margin-bottom:6px}
