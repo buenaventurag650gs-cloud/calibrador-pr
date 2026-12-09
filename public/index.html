@@ -38,18 +38,39 @@ h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-0.01em}
 .num{font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* masthead */
+/* cascarón: barra lateral fija + columna principal (proceso del PR arriba, contenido abajo) */
+.shell{display:flex;align-items:flex-start;min-height:100vh}
+.main{flex:1;min-width:0}
+
+/* barra lateral: antes eran las primeras 2 filas del header (marca/escenario, y tipo de
+   herramienta/cantón); se saca de ahí para que el proceso del Plan Regulador (las pestañas)
+   quede como lo más protagónico de la pantalla, no compitiendo contra ese bloque de controles. */
+.side{flex:0 0 232px;width:232px;background:var(--navy);color:#fff;min-height:100vh;
+  position:sticky;top:0;align-self:flex-start;overflow-y:auto;
+  display:flex;flex-direction:column;gap:4px;padding:18px 15px 24px;box-shadow:1px 0 0 rgba(0,0,0,.2)}
+.side-brand{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.seal{width:36px;height:36px;flex:0 0 auto;border-radius:8px;border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.02em}
+.side-brand h1{font-size:16px;font-weight:700;margin:0;line-height:1.2}
+.side-brand p{margin:2px 0 0;font-size:11px;opacity:.78}
+.side-pill{align-self:flex-start;margin-bottom:14px}
+.side-sec{display:flex;flex-direction:column;gap:7px;padding:14px 0;border-top:1px solid rgba(255,255,255,.14)}
+.side-l{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:6px}
+.side-row{display:flex;gap:6px}
+.side-row .mbtn{flex:1}
+.side .mbtn{width:100%;justify-content:center}
+.side select,.side input[type=text]{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:7px;padding:5px 8px}
+.side select option{color:#1b2633}
+.side input::placeholder{color:rgba(255,255,255,.6)}
+.toolseg.vert{display:flex;flex-direction:column;border-radius:8px;overflow:hidden}
+.toolseg.vert button{justify-content:flex-start;padding:7px 10px}
+
+/* masthead: ahora solo el proceso del Plan Regulador (y, dentro de Propuesta, sus herramientas) */
 .mast{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(0,0,0,.2)}
-.mast .in{max-width:1500px;margin:0 auto;padding:12px 20px 0;display:flex;flex-direction:column;gap:10px}
-.mrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.brand{display:flex;gap:12px;align-items:center}
-.seal{width:36px;height:36px;border-radius:8px;border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.02em}
-.brand h1{font-size:19px;font-weight:700}
-.brand p{margin:0;font-size:12.5px;opacity:.8}
+.mast .in{padding:0 20px;display:flex;flex-direction:column}
 .mast select,.mast input[type=text]{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:7px;padding:5px 8px}
 .mast select option{color:#1b2633}
 .mast input::placeholder{color:rgba(255,255,255,.6)}
-.mbtn{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:7px;padding:5px 10px;cursor:pointer;font-weight:500}
+.mbtn{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:7px;padding:5px 10px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:7px}
 .mbtn:hover{background:rgba(255,255,255,.1)}
 .mbtn:disabled{opacity:.45;cursor:not-allowed}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:rgba(255,255,255,.12)}
@@ -349,55 +370,67 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
 </style>
 </head>
 <body>
-<header class="mast">
-  <div class="in">
-    <div class="mrow">
-      <div class="brand"><div class="seal"><i data-lucide="sliders-horizontal" class="ic" style="width:20px;height:20px"></i></div><div><h1>Calibrador de perillas</h1><p id="hdrCanton"></p></div></div>
-      <div class="bar">
-        <span id="globalPill" class="pill"><span class="dot"></span><span id="globalTxt"></span></span>
-        <label for="scenarioSel" class="hint" style="color:rgba(255,255,255,.75)">Escenario</label>
-        <select id="scenarioSel"></select>
-        <input id="scenarioName" type="text" placeholder="Nombre del escenario" aria-label="Nombre del escenario" style="width:160px">
+<div class="shell">
+  <!-- Barra lateral: antes eran las primeras 2 filas del header (marca + controles de
+       escenario, y tipo de herramienta + cantón). Se saca del header para que el proceso del
+       Plan Regulador (las pestañas) sea lo más protagónico de la pantalla. "Zonas del
+       transecto" no vive aquí: se movió a la subpestaña 2 · Calibrar, que es donde en
+       realidad se eligen/editan los transectos. -->
+  <aside class="side">
+    <div class="side-brand"><div class="seal"><i data-lucide="sliders-horizontal" class="ic" style="width:20px;height:20px"></i></div><div><h1>Calibrador de perillas</h1><p id="hdrCanton"></p></div></div>
+    <span id="globalPill" class="pill side-pill"><span class="dot"></span><span id="globalTxt"></span></span>
+    <div class="side-sec">
+      <span class="side-l">Escenario</span>
+      <select id="scenarioSel"></select>
+      <input id="scenarioName" type="text" placeholder="Nombre del escenario" aria-label="Nombre del escenario">
+      <div class="side-row">
         <button class="mbtn" id="saveBtn" title="Guardar escenario"><i data-lucide="save" class="ic"></i>Guardar</button>
         <button class="mbtn" id="delBtn" title="Borrar escenario"><i data-lucide="trash-2" class="ic"></i></button>
-        <button class="mbtn" id="ioBtn" title="Exportar o importar escenario"><i data-lucide="arrow-left-right" class="ic"></i>Exportar / importar</button>
-        <button class="mbtn" id="shareBtn" style="display:none" title="Copiar un enlace que abre este escenario"><i data-lucide="link" class="ic"></i>Compartir enlace</button>
-        <button class="mbtn hero" id="bookBtn"><i data-lucide="file-down" class="ic"></i>Booklet PDF</button>
       </div>
+      <button class="mbtn" id="ioBtn" title="Exportar o importar escenario"><i data-lucide="arrow-left-right" class="ic"></i>Exportar / importar</button>
+      <button class="mbtn" id="shareBtn" style="display:none" title="Copiar un enlace que abre este escenario"><i data-lucide="link" class="ic"></i>Compartir enlace</button>
+      <button class="mbtn hero" id="bookBtn"><i data-lucide="file-down" class="ic"></i>Booklet PDF</button>
     </div>
-    <div class="ctx">
-      <div class="toolseg" role="group" aria-label="Tipo de herramienta">
+    <div class="side-sec">
+      <span class="side-l">Tipo de herramienta</span>
+      <div class="toolseg vert" role="group" aria-label="Tipo de herramienta">
         <button id="toolPRT" aria-pressed="true" title="Plan regulador territorial calibrado por transecto"><i data-lucide="mountain-snow" class="ic"></i>Transecto territorial</button>
         <button id="toolZMT" aria-pressed="false" disabled title="Plan regulador costero de la zona marítimo terrestre: en desarrollo"><i data-lucide="waves" class="ic"></i>ZMT costera <small>PRÓXIMAMENTE</small></button>
       </div>
+    </div>
+    <div class="side-sec ctx">
       <label for="cantonSel"><i data-lucide="map-pinned" class="ic"></i>Cantón</label>
       <select id="cantonSel" aria-label="Cantón"></select>
-      <input id="cantonOther" type="text" placeholder="Nombre del cantón" aria-label="Otro cantón" style="display:none;width:170px">
-      <button class="mbtn" id="zonesBtn" title="Agregar o quitar zonas y sectores"><i data-lucide="layers-3" class="ic"></i>Zonas del transecto</button>
+      <input id="cantonOther" type="text" placeholder="Nombre del cantón" aria-label="Otro cantón" style="display:none">
     </div>
-    <!-- Navegación en dos niveles: arriba el proceso del Plan Regulador, y al entrar en
-         Propuesta, la segunda fila con las herramientas de calibración. -->
-    <nav class="steps" role="tablist" aria-label="Proceso del Plan Regulador">
-      <button class="step" role="tab" id="nav-etapas"><i data-lucide="route" class="ic"></i>Etapas del PR</button>
-      <button class="step" role="tab" id="nav-insumos"><i data-lucide="database" class="ic"></i>Insumos</button>
-      <button class="step" role="tab" id="nav-diagnostico"><i data-lucide="clipboard-list" class="ic"></i>Diagnóstico</button>
-      <button class="step" role="tab" id="nav-propuesta"><i data-lucide="sliders-horizontal" class="ic"></i>Propuesta</button>
-      <button class="step" role="tab" id="nav-participacion"><i data-lucide="users" class="ic"></i>Participación</button>
-      <button class="step" role="tab" id="nav-tramite"><i data-lucide="stamp" class="ic"></i>Trámite</button>
-      <button class="step" role="tab" id="nav-glosario"><i data-lucide="book-a" class="ic"></i>Glosario</button>
-    </nav>
-    <nav class="steps sub" role="tablist" aria-label="Herramientas de la propuesta" id="subbar">
-      <button class="step" role="tab" id="tab-perillas"><i data-lucide="book-open" class="ic"></i>1 · Perillas</button>
-      <button class="step" role="tab" id="tab-calibrar"><i data-lucide="sliders-horizontal" class="ic"></i>2 · Calibrar</button>
-      <button class="step" role="tab" id="tab-practicas"><i data-lucide="coins" class="ic"></i>3 · Prácticas incentivables</button>
-      <button class="step" role="tab" id="tab-ficha"><i data-lucide="file-text" class="ic"></i>4 · Ficha del transecto</button>
-      <button class="step" role="tab" id="tab-graficos"><i data-lucide="chart-column" class="ic"></i>5 · Gráficos</button>
-      <button class="step" role="tab" id="tab-reglamentos"><i data-lucide="scroll-text" class="ic"></i>6 · Reglamentos</button>
-    </nav>
-  </div>
-</header>
+  </aside>
 
-<div class="wrap">
+  <div class="main">
+    <header class="mast">
+      <div class="in">
+        <!-- Navegación en dos niveles: arriba el proceso del Plan Regulador, y al entrar en
+             Propuesta, la segunda fila con las herramientas de calibración. -->
+        <nav class="steps" role="tablist" aria-label="Proceso del Plan Regulador">
+          <button class="step" role="tab" id="nav-etapas"><i data-lucide="route" class="ic"></i>Etapas del PR</button>
+          <button class="step" role="tab" id="nav-insumos"><i data-lucide="database" class="ic"></i>Insumos</button>
+          <button class="step" role="tab" id="nav-diagnostico"><i data-lucide="clipboard-list" class="ic"></i>Diagnóstico</button>
+          <button class="step" role="tab" id="nav-propuesta"><i data-lucide="sliders-horizontal" class="ic"></i>Propuesta</button>
+          <button class="step" role="tab" id="nav-participacion"><i data-lucide="users" class="ic"></i>Participación</button>
+          <button class="step" role="tab" id="nav-tramite"><i data-lucide="stamp" class="ic"></i>Trámite</button>
+          <button class="step" role="tab" id="nav-glosario"><i data-lucide="book-a" class="ic"></i>Glosario</button>
+        </nav>
+        <nav class="steps sub" role="tablist" aria-label="Herramientas de la propuesta" id="subbar">
+          <button class="step" role="tab" id="tab-perillas"><i data-lucide="book-open" class="ic"></i>1 · Perillas</button>
+          <button class="step" role="tab" id="tab-calibrar"><i data-lucide="sliders-horizontal" class="ic"></i>2 · Calibrar</button>
+          <button class="step" role="tab" id="tab-practicas"><i data-lucide="coins" class="ic"></i>3 · Prácticas incentivables</button>
+          <button class="step" role="tab" id="tab-ficha"><i data-lucide="file-text" class="ic"></i>4 · Ficha del transecto</button>
+          <button class="step" role="tab" id="tab-graficos"><i data-lucide="chart-column" class="ic"></i>5 · Gráficos</button>
+          <button class="step" role="tab" id="tab-reglamentos"><i data-lucide="scroll-text" class="ic"></i>6 · Reglamentos</button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap">
   <section id="ioPanel" class="card panel" aria-label="Exportar o importar escenario">
     <div class="bar" style="justify-content:space-between"><b>Exportar o importar escenario</b><button class="btn" id="ioClose">Cerrar</button></div>
     <p class="hint">Copia este texto para guardar el escenario fuera del navegador o pasarlo a otra persona. Para cargar uno, pégalo y pulsa Importar.</p>
@@ -464,10 +497,13 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
   <section class="view" id="v-calibrar" aria-label="Calibrar la matriz">
     <div class="kpis num" id="kpis"></div>
     <div class="tools">
-      <div class="bar">
-        <input id="q" type="search" placeholder="Buscar perilla o código" aria-label="Buscar perilla" style="width:220px">
-        <label class="hint"><input type="checkbox" id="onlyNum"> Solo calibrables</label>
-        <label class="hint"><input type="checkbox" id="shadeOn" checked> Sombrear intensidad</label>
+      <div class="bar" style="justify-content:space-between">
+        <div class="bar">
+          <input id="q" type="search" placeholder="Buscar perilla o código" aria-label="Buscar perilla" style="width:220px">
+          <label class="hint"><input type="checkbox" id="onlyNum"> Solo calibrables</label>
+          <label class="hint"><input type="checkbox" id="shadeOn" checked> Sombrear intensidad</label>
+        </div>
+        <button class="btn" id="zonesBtn" title="Agregar o quitar zonas y sectores"><i data-lucide="layers-3" class="ic"></i>Zonas del transecto</button>
       </div>
       <div class="bar"><button class="btn" id="collapseAll"><i data-lucide="chevrons-up" class="ic"></i>Plegar</button><button class="btn" id="expandAll"><i data-lucide="chevrons-down" class="ic"></i>Desplegar</button><button class="btn" id="copySheet"><i data-lucide="copy" class="ic"></i>Copiar para la hoja</button><button class="btn" id="resetBtn"><i data-lucide="rotate-ccw" class="ic"></i>Valores de partida</button></div>
     </div>
@@ -574,6 +610,8 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
       <div class="rg-main" id="rgMain"></div>
     </div>
   </section>
+    </div>
+  </div>
 </div>
 <div class="rg-picker" id="rgPicker" role="dialog" aria-label="Insertar valor"></div>
 <div class="tip" id="tip" role="tooltip"></div>
