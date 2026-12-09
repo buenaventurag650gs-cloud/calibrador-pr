@@ -10,10 +10,20 @@
 
    QUÉ GUARDA
 
-   El avance (checklist marcado), las notas libres por entregable y la síntesis de hallazgos
-   por eje (potencialidades/limitantes/necesidades/impactos, Tabla 7 del MAPRIOT) viven en
-   S.diag, dentro del estado del calibrador — igual que S.etapas y S.pc, es del plan, no de
-   un escenario en particular.
+   El avance (checklist marcado), el dato o enlace conseguido para cada punto del checklist,
+   las notas libres por entregable y la síntesis de hallazgos por eje (potencialidades/
+   limitantes/necesidades/impactos, Tabla 7 del MAPRIOT) viven en S.diag, dentro del estado
+   del calibrador — igual que S.etapas y S.pc, es del plan, no de un escenario en particular.
+
+   VINCULAR A FUENTES
+
+   Cada punto del checklist puede tener, además del texto, un botón "Fuente" que abre en una
+   pestaña nueva el sitio oficial de la institución que normalmente tiene ese dato (ver
+   DIAG_FUENTES_URL en diagnostico-datos.js) — es un punto de partida para ir a buscarlo, no
+   un enlace directo al dato exacto. Y cada punto tiene un campo propio, plegable, para pegar
+   el dato o el enlace ya conseguido (un número, un documento, un link interno); ese campo es
+   lo que hoy entiende el calibrador por "vincular a bases de datos": todavía no hay una
+   conexión automática con sistemas externos, es la persona quien va pegando lo que consigue.
 
    EXPORTACIÓN
 
@@ -33,6 +43,7 @@
 
   const EJES = window.DIAG_EJES || [];
   const SINTESIS_CAMPOS = window.DIAG_SINTESIS_CAMPOS || [];
+  const FUENTES_URL = window.DIAG_FUENTES_URL || {};
   const EJE_BY = Object.fromEntries(EJES.map((e) => [e.id, e]));
 
   // ---------- estado ----------
@@ -44,6 +55,7 @@
     if (!s.diag.ck) s.diag.ck = {};
     if (!s.diag.notas) s.diag.notas = {};
     if (!s.diag.sintesis) s.diag.sintesis = {};
+    if (!s.diag.dato) s.diag.dato = {};
     return s.diag;
   }
   function ejeSel() {
@@ -60,6 +72,16 @@
   }
   function nota(entId) { return st().notas[entId] || ''; }
   function setNota(entId, v) { st().notas[entId] = v; guardar(); }
+  // Dato o enlace que la persona ya consiguió para un punto puntual del checklist (no para
+  // todo el entregable, como las notas): "2 340 habitantes (Censo 2022)", un link a un PDF
+  // interno, etc.
+  function dato(entId, i) { return (st().dato[entId] || {})[i] || ''; }
+  function setDato(entId, i, v) {
+    const d = st();
+    if (!d.dato[entId]) d.dato[entId] = {};
+    if (v) d.dato[entId][i] = v; else delete d.dato[entId][i];
+    guardar();
+  }
   function sintesis(ejeId, campo) { return ((st().sintesis[ejeId] || {})[campo]) || ''; }
   function setSintesis(ejeId, campo, v) {
     const d = st(); if (!d.sintesis[ejeId]) d.sintesis[ejeId] = {};
@@ -102,19 +124,40 @@
   }
 
   // ---------- panel principal ----------
-  function entregableHTML(eje, ent) {
-    const items = ent.ck.map((txt, i) => {
-      const on = marcado(ent.id, i);
-      return `<label class="dg-ck${on ? ' on' : ''}">
+  function itemHTML(ent, i, item) {
+    const on = marcado(ent.id, i);
+    const url = item.fuente ? FUENTES_URL[item.fuente] : null;
+    const fuenteBtn = url
+      ? `<a class="dg-fuente-tag" href="${esc(url)}" target="_blank" rel="noopener" title="Ir al sitio de ${esc(item.fuente)}">
+          <i data-lucide="external-link" class="ic"></i>${esc(item.fuente)}</a>`
+      : '';
+    const val = dato(ent.id, i);
+    const tieneDato = !!val;
+    return `<li class="dg-ck-row" data-ent="${esc(ent.id)}" data-i="${i}">
+      <label class="dg-ck${on ? ' on' : ''}">
         <input type="checkbox" data-ent="${esc(ent.id)}" data-i="${i}"${on ? ' checked' : ''}>
-        <span>${esc(txt)}</span>
-      </label>`;
-    }).join('');
+        <span>${esc(item.t)}</span>
+      </label>
+      <div class="dg-ck-meta">
+        ${fuenteBtn}
+        <button type="button" class="dg-dato-tgl${tieneDato ? ' has-dato' : ''}" data-ent="${esc(ent.id)}" data-i="${i}"
+          title="Pegar el dato o enlace conseguido para este punto">
+          <i data-lucide="link-2" class="ic"></i><span class="dg-dato-dot"></span>
+        </button>
+      </div>
+      <div class="dg-dato-box"${tieneDato ? '' : ' hidden'}>
+        <input type="text" class="dg-dato-input" data-ent="${esc(ent.id)}" data-i="${i}"
+          placeholder="Pegá aquí el dato, el valor o el enlace que conseguiste…" value="${esc(val)}">
+      </div>
+    </li>`;
+  }
+  function entregableHTML(eje, ent) {
+    const items = ent.ck.map((item, i) => itemHTML(ent, i, item)).join('');
     return `<div class="dg-ent" data-ent="${esc(ent.id)}">
       <div class="dg-ent-h"><span class="dg-code">${esc(ent.id)}</span><h3>${esc(ent.t)}</h3></div>
       <p class="dg-desc">${esc(ent.desc)}</p>
       <p class="dg-fund"><i data-lucide="scale" class="ic"></i>${esc(ent.fundamento)}</p>
-      <div class="dg-ck-list">${items}</div>
+      <ul class="dg-ck-list">${items}</ul>
       <label class="dg-notas-l">Notas y hallazgos de este entregable
         <textarea class="dg-notas" data-ent="${esc(ent.id)}" rows="2"
           placeholder="Lo que ya se sabe o se encontró para este entregable…">${esc(nota(ent.id))}</textarea>
@@ -168,6 +211,22 @@
         cb.closest('.dg-ck').classList.toggle('on', cb.checked);
         actualizarProgreso(eje);
         renderSide();
+      };
+    });
+    main.querySelectorAll('.dg-dato-tgl').forEach((b) => {
+      b.onclick = () => {
+        const box = b.closest('.dg-ck-row').querySelector('.dg-dato-box');
+        const abrir = box.hasAttribute('hidden');
+        box.toggleAttribute('hidden', !abrir);
+        if (abrir) box.querySelector('.dg-dato-input').focus();
+      };
+    });
+    main.querySelectorAll('.dg-dato-input').forEach((inp) => {
+      let t = null;
+      inp.oninput = () => {
+        inp.closest('.dg-ck-row').querySelector('.dg-dato-tgl').classList.toggle('has-dato', !!inp.value);
+        clearTimeout(t);
+        t = setTimeout(() => setDato(inp.dataset.ent, +inp.dataset.i, inp.value), 250);
       };
     });
     main.querySelectorAll('textarea.dg-notas').forEach((t) => {
@@ -224,8 +283,15 @@
     </div>`;
   }
   function entregablePdfHTML(ent) {
-    const items = ent.ck.map((txt, i) => `<li class="${marcado(ent.id, i) ? 'si' : 'no'}">
-      <i data-lucide="${marcado(ent.id, i) ? 'check' : 'circle-dashed'}" class="ic"></i>${esc(txt)}</li>`).join('');
+    const items = ent.ck.map((item, i) => {
+      const val = dato(ent.id, i);
+      const detalle = val
+        ? `<div class="dg-pdf-dato">${esc(item.fuente ? item.fuente + ': ' : 'Dato: ')}${esc(val)}</div>`
+        : '';
+      return `<li class="${marcado(ent.id, i) ? 'si' : 'no'}">
+      <i data-lucide="${marcado(ent.id, i) ? 'check' : 'circle-dashed'}" class="ic"></i>
+      <span>${esc(item.t)}${detalle}</span></li>`;
+    }).join('');
     const notaHTML = nota(ent.id) ? `<p class="rg-p dg-pdf-nota">${esc(nota(ent.id)).replace(/\n/g, '<br>')}</p>` : '';
     return `<div class="dg-pdf-ent">
       <div class="rg-art"><span class="dg-code">${esc(ent.id)}</span>${esc(ent.t)}</div>

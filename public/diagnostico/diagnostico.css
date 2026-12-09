@@ -18,12 +18,28 @@
 .dg-fund{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);margin:0 0 12px}
 .dg-fund .ic{width:13px;height:13px;flex:0 0 auto}
 
-.dg-ck-list{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
-.dg-ck{display:flex;align-items:flex-start;gap:9px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;line-height:1.4}
+.dg-ck-list{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:2px}
+.dg-ck-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:2px 8px}
+.dg-ck{display:flex;align-items:flex-start;gap:9px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;line-height:1.4;flex:1 1 240px;min-width:0}
 .dg-ck:hover{background:var(--bg)}
 .dg-ck input{margin-top:3px;flex:0 0 auto}
 .dg-ck span{color:var(--ink)}
 .dg-ck.on span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--ok)}
+
+/* Botón a la fuente oficial (enlace al sitio general de la institución, no al dato exacto)
+   y botón plegable para pegar el dato/enlace ya conseguido por la persona. */
+.dg-ck-meta{display:flex;align-items:center;gap:6px;flex:0 0 auto;padding-top:5px}
+.dg-fuente-tag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 8px;white-space:nowrap;text-decoration:none}
+.dg-fuente-tag .ic{width:11px;height:11px;flex:0 0 auto}
+.dg-fuente-tag:hover{filter:brightness(0.95)}
+.dg-dato-tgl{display:inline-flex;align-items:center;position:relative;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 7px;cursor:pointer;color:var(--muted)}
+.dg-dato-tgl .ic{width:13px;height:13px}
+.dg-dato-tgl:hover{color:var(--accent);border-color:var(--accent)}
+.dg-dato-dot{display:none;width:6px;height:6px;border-radius:50%;background:var(--accent);position:absolute;top:1px;right:1px}
+.dg-dato-tgl.has-dato .dg-dato-dot{display:block}
+.dg-dato-box{flex:1 1 100%;padding:0 0 4px 32px}
+.dg-dato-input{width:100%;max-width:520px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12.5px;font-family:inherit;color:var(--ink);background:var(--bg)}
+.dg-dato-input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 
 .dg-notas-l{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
 .dg-notas{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;color:var(--ink);background:var(--bg);resize:vertical;min-height:44px}
@@ -50,5 +66,6 @@
 .dg-pdf-ck li.si .ic{color:#2e7d4f}
 .dg-pdf-ck li.no{color:#586577}
 .dg-pdf-ck li.no .ic{color:#a9b4c2}
+.dg-pdf-dato{margin-top:2px;font-size:11px;color:#2e7d4f;font-weight:600}
 .dg-pdf-nota{background:#f6f8fb;border-radius:8px;padding:8px 12px;font-size:12.5px}
 .dg-pdf-sint .rg-tbl td.rh{width:30%}
