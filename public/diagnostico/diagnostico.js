@@ -22,8 +22,13 @@
    DIAG_FUENTES_URL en diagnostico-datos.js) — es un punto de partida para ir a buscarlo, no
    un enlace directo al dato exacto. Y cada punto tiene un campo propio, plegable, para pegar
    el dato o el enlace ya conseguido (un número, un documento, un link interno); ese campo es
-   lo que hoy entiende el calibrador por "vincular a bases de datos": todavía no hay una
-   conexión automática con sistemas externos, es la persona quien va pegando lo que consigue.
+   lo que hoy entiende el calibrador por "vincular a bases de datos": para casi todos los
+   puntos, es la persona quien va pegando lo que consigue. La única excepción es el entregable
+   DAE-006 (rutas de autobús): ese sí consulta en vivo, desde el navegador, el ArcGIS
+   FeatureServer público de ARESEP, filtrado por el cantón activo, y arma su propia tabla
+   (código CTP, operador, distancia, nombre de ruta) — ver tablaRutas/cargarRutasBus más abajo.
+   El resultado queda guardado en S.diag.rutasBus para no repetir la consulta ni depender de
+   red al exportar el PDF.
 
    EXPORTACIÓN
 
@@ -88,6 +93,94 @@
     if (!d.desarrollo[entId]) d.desarrollo[entId] = {};
     d.desarrollo[entId][campo] = v;
     guardar();
+  }
+  // ---------- rutas de autobús (ARESEP, en vivo) ----------
+  // Consulta directa, desde el navegador, al ArcGIS FeatureServer público de rutas de
+  // autobús concesionadas de ARESEP, filtrado por el cantón activo del plan. El resultado se
+  // guarda en S.diag.rutasBus (por nombre de cantón normalizado) para que quede disponible
+  // sin red al exportar el PDF, y para no repetir la consulta cada vez que se abre el panel.
+  const ARESEP_RUTAS_URL = 'https://mapas.aresep.go.cr/server/rest/services/I_Transporte_Externo/Sector_transporte/FeatureServer/0/query';
+  function normCanton(s) {
+    return String(s || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  }
+  function rutasBusCache(cantonKey) { return (st().rutasBus || {})[cantonKey] || null; }
+  function setRutasBusCache(cantonKey, entry) {
+    const d = st();
+    if (!d.rutasBus) d.rutasBus = {};
+    d.rutasBus[cantonKey] = entry;
+    guardar();
+  }
+  async function cargarRutasBus(cantonNombre) {
+    const key = normCanton(cantonNombre);
+    if (!key) return null;
+    const nq = key.replace(/'/g, "''");
+    const where = `UPPER(CANTONINICIO)='${nq}' OR UPPER(CANTONFINAL)='${nq}'`;
+    const url = `${ARESEP_RUTAS_URL}?where=${encodeURIComponent(where)}&outFields=CODCTP2019,OPERADOR,DISTANCIA,RUTACTP2019,CANTONINICIO,CANTONFINAL&returnGeometry=false&f=json`;
+    let entry;
+    try {
+      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 10000);
+      const r = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      const feats = (j.features || []).map((f) => f.attributes);
+      const rutas = feats.map((a) => ({
+        codigo: a.CODCTP2019 || '',
+        operador: (a.OPERADOR || '').trim(),
+        km: typeof a.DISTANCIA === 'number' ? Math.round(a.DISTANCIA * 100) / 100 : null,
+        nombre: a.RUTACTP2019 || ''
+      })).sort((a, b) => (b.km || 0) - (a.km || 0));
+      entry = { ok: true, ts: Date.now(), canton: cantonNombre, rutas };
+    } catch (e) {
+      entry = { ok: false, ts: Date.now(), canton: cantonNombre, error: String((e && e.message) || e) };
+    }
+    setRutasBusCache(key, entry);
+    return entry;
+  }
+  function tablaRutasHTML(ent, cantonNombre, forPdf) {
+    if (!ent.tablaRutas) return '';
+    const key = normCanton(cantonNombre);
+    const cache = key ? rutasBusCache(key) : null;
+    const fuenteNota = '<p class="hint dg-rutas-fuente">Fuente: ARESEP, Intendencia de Transporte — ArcGIS FeatureServer de rutas de autobús concesionadas (consulta en vivo por cantón).</p>';
+    if (!cantonNombre) {
+      return forPdf ? '' : `<div class="dg-rutas"><h4><i data-lucide="bus" class="ic"></i>Rutas de transporte público (ARESEP, en vivo)</h4>
+        <p class="hint">Elegí un cantón en la barra lateral para consultar sus rutas de autobús.</p></div>`;
+    }
+    if (!cache) {
+      return forPdf ? '' : `<div class="dg-rutas" data-canton="${esc(cantonNombre)}">
+        <h4><i data-lucide="bus" class="ic"></i>Rutas de transporte público (ARESEP, en vivo)</h4>
+        <p class="hint">Sin consultar todavía para ${esc(cantonNombre)}.</p>
+        <button class="btn" data-rutas-cargar="${esc(cantonNombre)}"><i data-lucide="refresh-cw" class="ic"></i>Consultar ARESEP</button>
+      </div>`;
+    }
+    if (!cache.ok) {
+      return forPdf ? '' : `<div class="dg-rutas" data-canton="${esc(cantonNombre)}">
+        <h4><i data-lucide="bus" class="ic"></i>Rutas de transporte público (ARESEP, en vivo)</h4>
+        <p class="hint">No se pudo consultar ARESEP (${esc(cache.error || 'sin conexión')}). Probá de nuevo, o pegá el dato manualmente en el punto del checklist.</p>
+        <button class="btn" data-rutas-cargar="${esc(cantonNombre)}"><i data-lucide="refresh-cw" class="ic"></i>Reintentar</button>
+      </div>`;
+    }
+    const filas = cache.rutas.map((r) => `<tr>
+      <td>${esc(r.codigo)}</td><td>${esc(r.operador)}</td>
+      <td style="text-align:right">${r.km != null ? r.km.toFixed(2) : '—'}</td>
+      <td style="text-align:left">${esc(r.nombre)}</td></tr>`).join('');
+    const tabla = `<div class="rg-tw"><table class="rg-tbl dg-rutas-tbl">
+      <thead><tr><th>Código CTP</th><th>Operador</th><th>Distancia (km)</th><th>Nombre de la ruta</th></tr></thead>
+      <tbody>${filas}</tbody></table></div>`;
+    const fecha = new Date(cache.ts).toLocaleDateString('es-CR', { year: 'numeric', month: 'long', day: 'numeric' });
+    if (forPdf) {
+      return `<div class="dg-pdf-rutas">
+        <p class="dg-pdf-dev-l">Tabla. Rutas de transporte público activas en el cantón de ${esc(cantonNombre)} (${cache.rutas.length} ramales)</p>
+        ${tabla}
+        <p class="hint" style="margin-top:4px">Fuente: ARESEP, Intendencia de Transporte (consulta en vivo, ${esc(fecha)}).</p>
+      </div>`;
+    }
+    return `<div class="dg-rutas" data-canton="${esc(cantonNombre)}">
+      <h4><i data-lucide="bus" class="ic"></i>Rutas de transporte público — ${esc(cantonNombre)} (${cache.rutas.length} ramales)</h4>
+      ${tabla}
+      ${fuenteNota}
+      <p class="hint">Consultado el ${esc(fecha)}. <button class="btn-link" data-rutas-cargar="${esc(cantonNombre)}">Actualizar</button></p>
+    </div>`;
   }
   // Dato o enlace que la persona ya consiguió para un punto puntual del checklist (no para
   // todo el entregable, como las notas): "2 340 habitantes (Censo 2022)", un link a un PDF
@@ -195,11 +288,14 @@
   }
   function entregableHTML(eje, ent) {
     const items = ent.ck.map((item, i) => itemHTML(ent, i, item)).join('');
+    const cantonNombre = (S().datos || {}).canton || '';
+    const rutasHTML = ent.tablaRutas ? tablaRutasHTML(ent, cantonNombre, false) : '';
     return `<div class="dg-ent" data-ent="${esc(ent.id)}">
       <div class="dg-ent-h"><span class="dg-code">${esc(ent.id)}</span><h3>${esc(ent.t)}</h3></div>
       <p class="dg-desc">${esc(ent.desc)}</p>
       <p class="dg-fund"><i data-lucide="scale" class="ic"></i>${esc(ent.fundamento)}</p>
       <ul class="dg-ck-list">${items}</ul>
+      ${rutasHTML}
       <label class="dg-notas-l">Notas y hallazgos de este entregable
         <textarea class="dg-notas" data-ent="${esc(ent.id)}" rows="2"
           placeholder="Lo que ya se sabe o se encontró para este entregable…">${esc(nota(ent.id))}</textarea>
@@ -291,7 +387,24 @@
     main.querySelectorAll('textarea.dg-sint').forEach((t) => {
       t.oninput = () => setSintesis(eje.id, t.dataset.campo, t.value);
     });
+    main.querySelectorAll('[data-rutas-cargar]').forEach((b) => {
+      b.onclick = async () => {
+        b.disabled = true;
+        await cargarRutasBus(b.dataset.rutasCargar);
+        render();
+      };
+    });
     if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+    // Si el entregable con tabla de rutas está visible y aún no hay nada consultado para el
+    // cantón activo, se consulta sola (sin que la persona tenga que apretar el botón primero);
+    // si ya hay algo en caché (éxito o error), no se repite la consulta automáticamente.
+    eje.entregables.forEach((ent) => {
+      if (!ent.tablaRutas) return;
+      const cantonNombre = (S().datos || {}).canton || '';
+      if (!cantonNombre) return;
+      if (rutasBusCache(normCanton(cantonNombre))) return;
+      cargarRutasBus(cantonNombre).then(() => { if (ejeSel() === eje.id) render(); });
+    });
   }
 
   // ---------- PDF ----------
@@ -349,6 +462,7 @@
       <span>${esc(item.t)}${detalle}</span></li>`;
     }).join('');
     const notaHTML = nota(ent.id) ? `<p class="rg-p dg-pdf-nota">${esc(nota(ent.id)).replace(/\n/g, '<br>')}</p>` : '';
+    const rutasHTML = ent.tablaRutas ? tablaRutasHTML(ent, (S().datos || {}).canton || '', true) : '';
     const base = desarrollo(ent, 'base'), analisis = desarrollo(ent, 'analisis');
     const devHTML = (base || analisis) ? `<div class="dg-pdf-dev">
       <div class="rg-cap"><span>Desarrollo técnico</span>${esc(ent.t)}</div>
@@ -361,6 +475,7 @@
       <p class="dg-pdf-fund">${esc(ent.fundamento)}</p>
       <ul class="dg-pdf-ck">${items}</ul>
       ${notaHTML}
+      ${rutasHTML}
       ${devHTML}
     </div>`;
   }
