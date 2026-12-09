@@ -35,7 +35,8 @@ window.DIAG_FUENTES_URL = {
   'MEIC': 'https://www.meic.go.cr',
   'Presidencia de la República': 'https://www.presidencia.go.cr',
   'SINALEVI': 'https://www.pgrweb.go.cr/scij/',
-  'Sala Constitucional': 'https://www.poder-judicial.go.cr'
+  'Sala Constitucional': 'https://www.poder-judicial.go.cr',
+  'ARESEP': 'https://www.aresep.go.cr'
 };
 
 window.DIAG_EJES = [
@@ -108,10 +109,24 @@ window.DIAG_EJES = [
         fundamento: 'Ley 4240, art. 16 inc. d)',
         ck: [
           { t: 'Red vial nacional y cantonal del área (MOPT / municipalidad)', fuente: 'MOPT' },
-          { t: 'Rutas y paradas de transporte público', fuente: 'MOPT' },
-          { t: 'Terminales de buses y paradas de taxi', fuente: 'MOPT' },
-          { t: 'Principales flujos vehiculares y peatonales' }
-        ] },
+          { t: 'Rutas y paradas de transporte público', fuente: 'ARESEP' },
+          { t: 'Terminales de buses y paradas de taxi' },
+          { t: 'Principales flujos vehiculares y peatonales', fuente: 'MOPT' }
+        ],
+        /* Primer borrador del desarrollo técnico de este entregable (ver "desarrollo" en
+           diagnostico.js): se arma con las capas reales que ya tiene catalogadas el atlas
+           municipal para el eje "Transporte e infraestructura vial" (muni/capas.json) — red
+           vial cantonal (IGN/SNIT) y nacional (MOPT), rutas de autobús y tren (ARESEP),
+           estaciones de conteo vehicular TPD (MOPT) y puentes de la Red Vial Nacional
+           (LANAMME) — más el inventario de infraestructura (aeródromos y puertos). Todavía no
+           hay una conexión en vivo con esas fuentes desde el calibrador: las cifras exactas
+           (km de red, cantidad de rutas, flujo medido) quedan pendientes de consultar cuando
+           se conecten esas capas; este borrador deja dicho qué capa responde a qué punto del
+           checklist, para que la persona lo complete y lo ajuste. */
+        borrador: {
+          base: 'Red vial nacional y cantonal — La cartografía base se apoya en dos capas ya catalogadas en el atlas municipal, ambas recortables al cantón: la Red vial cantonal (IGN, escala 1:5 mil, servida por el SNIT), que incluye vialidad municipal, nacional, autopistas y línea férrea; y la Red vial nacional (MOPT), que aporta la jerarquía oficial de la red clasificada. Juntas permiten separar la vialidad que administra la municipalidad de la que es competencia del MOPT, paso previo para definir derechos de vía y retiros en el reglamento de vialidad.\n\nTransporte público y privado — Las rutas de autobús concesionadas (ARESEP) están disponibles como capa de recorridos recortable al cantón; el mismo servicio trae, en capas adicionales, el recorrido del tren, taxi, correo y cabotaje donde apliquen. Para un cantón sin línea férrea ni cabotaje relevante, el insumo principal de este punto son las rutas de autobús.\n\nTerminales y puntos de intercambio — El inventario de infraestructura del atlas ubica aeródromos y puertos como puntos de intercambio. No hay todavía, ni en el atlas ni en una fuente nacional abierta identificada, una capa de paradas o terminales de autobús georreferenciadas; ese dato, de no existir para este cantón, habría que levantarlo en campo o solicitarlo a los operadores de las rutas concesionadas.\n\nPrincipales flujos vehiculares — Las estaciones de conteo vehicular de Tránsito Promedio Diario (TPD) del MOPT, también recortables al cantón, son el insumo que responde directamente a este punto del MAPRIOT: ubican dónde el MOPT mide el flujo y permiten, una vez consultadas, identificar los tramos de mayor circulación dentro del cantón.\n\nInfraestructura complementaria — El inventario de puentes de la Red Vial Nacional (LANAMME) y los puntos de siniestralidad vial 2021-2025 (COSEVI) no son parte literal del listado del MAPRIOT para este entregable, pero sí son un insumo natural para el análisis: los primeros documentan posibles restricciones de carga o altura, y los segundos señalan concentraciones de riesgo que suelen coincidir con conflictos de uso del suelo sobre la vía pública.',
+          analisis: 'A partir de esta base cartográfica, el análisis de este entregable debería: clasificar jerárquicamente la red (nacional, cantonal, calles locales) y definir, para cada categoría, derecho de vía y retiro mínimo en el reglamento de vialidad del plan regulador.\n\nCruzar las rutas de transporte público con los usos propuestos, para evitar zonificar residencial de baja densidad sin cobertura de transporte público, y para identificar los corredores donde sí conviene concentrar densidad o usos mixtos.\n\nUbicar los puntos de intercambio (aeródromos, terminales) dentro del análisis de compatibilidad de usos —franjas de aproximación, ruido—, coordinando con la autoridad competente donde corresponda.\n\nUna vez consultadas las estaciones TPD del MOPT, identificar los tramos de mayor flujo vehicular del cantón y contrastarlos con los puntos de conflicto peatonal (cercanías a centros educativos, de salud o comerciales) para proponer intervenciones de movilidad.\n\nSuperponer los puntos de siniestralidad vial del COSEVI sobre la red clasificada, para que el plan regulador priorice las intervenciones de seguridad vial donde el histórico de accidentes ya identifica un problema.\n\nDejar constancia, en el propio reglamento, de qué tramos dependen del MOPT (no modificables directamente por el plan regulador) y cuáles son cantonales, para que la propuesta de vialidad del plan sea jurídicamente consistente con quién tiene la competencia sobre cada vía.'
+        } },
       { id: 'DAE-007', t: 'Informe de Servicios Públicos',
         desc: 'Estado de agua potable, alcantarillado, hidrantes y manejo de residuos: su cobertura, capacidad y las brechas pendientes.',
         fundamento: 'Ley 4240, art. 16 inc. f)',

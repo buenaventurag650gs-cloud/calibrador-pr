@@ -56,6 +56,7 @@
     if (!s.diag.notas) s.diag.notas = {};
     if (!s.diag.sintesis) s.diag.sintesis = {};
     if (!s.diag.dato) s.diag.dato = {};
+    if (!s.diag.desarrollo) s.diag.desarrollo = {};
     return s.diag;
   }
   function ejeSel() {
@@ -72,6 +73,22 @@
   }
   function nota(entId) { return st().notas[entId] || ''; }
   function setNota(entId, v) { st().notas[entId] = v; guardar(); }
+  // Desarrollo técnico de un entregable (información base y cartográfica + análisis para el
+  // ordenamiento territorial): si la persona no ha escrito nada todavía, parte del borrador
+  // propio del entregable (ver diagnostico-datos.js) cuando existe uno, para que haya algo
+  // que revisar y ajustar en vez de un campo vacío; en cuanto se edita, lo que queda guardado
+  // es lo que la persona dejó, no el borrador.
+  function desarrollo(ent, campo) {
+    const guardado = (st().desarrollo[ent.id] || {})[campo];
+    if (guardado != null) return guardado;
+    return (ent.borrador && ent.borrador[campo]) || '';
+  }
+  function setDesarrollo(entId, campo, v) {
+    const d = st();
+    if (!d.desarrollo[entId]) d.desarrollo[entId] = {};
+    d.desarrollo[entId][campo] = v;
+    guardar();
+  }
   // Dato o enlace que la persona ya consiguió para un punto puntual del checklist (no para
   // todo el entregable, como las notas): "2 340 habitantes (Censo 2022)", un link a un PDF
   // interno, etc.
@@ -187,6 +204,17 @@
         <textarea class="dg-notas" data-ent="${esc(ent.id)}" rows="2"
           placeholder="Lo que ya se sabe o se encontró para este entregable…">${esc(nota(ent.id))}</textarea>
       </label>
+      <div class="dg-dev">
+        <h4><i data-lucide="file-text" class="ic"></i>Desarrollo técnico</h4>
+        <label class="dg-notas-l">Información base y cartográfica
+          <textarea class="dg-dev-f" data-ent="${esc(ent.id)}" data-campo="base" rows="5"
+            placeholder="Qué fuentes y capas cartográficas responden a este entregable, por subtema…">${esc(desarrollo(ent, 'base'))}</textarea>
+        </label>
+        <label class="dg-notas-l">Análisis para el ordenamiento territorial
+          <textarea class="dg-dev-f" data-ent="${esc(ent.id)}" data-campo="analisis" rows="5"
+            placeholder="Qué implica esta información para la propuesta del plan regulador…">${esc(desarrollo(ent, 'analisis'))}</textarea>
+        </label>
+      </div>
     </div>`;
   }
   function sintesisHTML(eje) {
@@ -257,6 +285,9 @@
     main.querySelectorAll('textarea.dg-notas').forEach((t) => {
       t.oninput = () => setNota(t.dataset.ent, t.value);
     });
+    main.querySelectorAll('textarea.dg-dev-f').forEach((t) => {
+      t.oninput = () => setDesarrollo(t.dataset.ent, t.dataset.campo, t.value);
+    });
     main.querySelectorAll('textarea.dg-sint').forEach((t) => {
       t.oninput = () => setSintesis(eje.id, t.dataset.campo, t.value);
     });
@@ -318,12 +349,19 @@
       <span>${esc(item.t)}${detalle}</span></li>`;
     }).join('');
     const notaHTML = nota(ent.id) ? `<p class="rg-p dg-pdf-nota">${esc(nota(ent.id)).replace(/\n/g, '<br>')}</p>` : '';
+    const base = desarrollo(ent, 'base'), analisis = desarrollo(ent, 'analisis');
+    const devHTML = (base || analisis) ? `<div class="dg-pdf-dev">
+      <div class="rg-cap"><span>Desarrollo técnico</span>${esc(ent.t)}</div>
+      ${base ? `<p class="dg-pdf-dev-l">Información base y cartográfica</p><p class="rg-p">${esc(base).replace(/\n/g, '<br>')}</p>` : ''}
+      ${analisis ? `<p class="dg-pdf-dev-l">Análisis para el ordenamiento territorial</p><p class="rg-p">${esc(analisis).replace(/\n/g, '<br>')}</p>` : ''}
+    </div>` : '';
     return `<div class="dg-pdf-ent">
       <div class="rg-art"><span class="dg-code">${esc(ent.id)}</span>${esc(ent.t)}</div>
       <p class="rg-p">${esc(ent.desc)}</p>
       <p class="dg-pdf-fund">${esc(ent.fundamento)}</p>
       <ul class="dg-pdf-ck">${items}</ul>
       ${notaHTML}
+      ${devHTML}
     </div>`;
   }
   function sintesisPdfHTML(eje) {
