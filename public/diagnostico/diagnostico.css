@@ -5,6 +5,15 @@
    nada de "reglamento" en sí, así que no hacía falta duplicarlo. Acá solo lo que es
    específico de Diagnóstico: el checklist marcable y la síntesis por eje. */
 
+/* Sublista de entregables bajo el eje activo, en el panel lateral: salta a la tarjeta del
+   entregable dentro del panel principal, sin recargar nada. */
+.dg-side-ents{display:flex;flex-direction:column;gap:1px;margin:2px 0 8px 14px;padding-left:14px;border-left:2px solid var(--line)}
+.dg-side-ent{display:flex;align-items:center;gap:7px;text-align:left;border:0;background:none;padding:5px 8px;border-radius:7px;cursor:pointer;font-size:11.5px;color:var(--muted)}
+.dg-side-ent:hover{background:var(--bg);color:var(--ink)}
+.dg-side-ent span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dg-side-ent .dg-code{font-size:9.5px;flex:0 0 auto}
+.dg-side-ent small{flex:0 0 auto;font-weight:700}
+
 .dg-fuentes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .dg-prog{display:flex;align-items:center;gap:10px;margin-top:14px}
 .dg-prog .rg-prog-bar{flex:1;max-width:260px}

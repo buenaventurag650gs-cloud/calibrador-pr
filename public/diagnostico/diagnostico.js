@@ -104,21 +104,46 @@
     if (a.hechos >= a.total) return 'ok';
     return 'ed';
   }
+  function avanceEntregable(ent) {
+    let total = 0, hechos = 0;
+    ent.ck.forEach((_, i) => { total++; if (marcado(ent.id, i)) hechos++; });
+    return { total, hechos };
+  }
 
   // ---------- nav lateral ----------
+  // Bajo el eje activo se despliega la lista de sus entregables (código: nombre, igual que
+  // en su tarjeta dentro del panel principal) para saltar directo a uno sin desplazarse por
+  // todo el eje — útil sobre todo en Físico Espacial, que tiene 7 entregables y 30 puntos.
   function renderSide() {
     const side = $('dgSide'); if (!side) return;
     const sel = ejeSel();
     side.innerHTML = EJES.map((e) => {
       const a = avanceEje(e);
-      return `<button class="rg-item${e.id === sel ? ' on' : ''}" data-eje="${esc(e.id)}">
+      const btn = `<button class="rg-item${e.id === sel ? ' on' : ''}" data-eje="${esc(e.id)}">
         <b><i data-lucide="${esc(e.ic || 'folder')}" class="ic" style="width:15px;height:15px"></i></b>
         <span class="nm"><span>${esc(e.t)}</span>
         <small><span class="rgs ${dotClase(a)}">${a.hechos}/${a.total} conseguido${a.total === 1 ? '' : 's'}</span></small></span>
       </button>`;
+      const sub = e.id === sel
+        ? `<div class="dg-side-ents">${e.entregables.map((ent) => {
+            const ae = avanceEntregable(ent);
+            return `<button class="dg-side-ent" data-ir="${esc(ent.id)}" title="${esc(ent.id)}: ${esc(ent.t)}">
+              <span class="dg-code">${esc(ent.id)}</span><span>${esc(ent.t)}</span>
+              <small class="rgs ${dotClase(ae)}">${ae.hechos}/${ae.total}</small>
+            </button>`;
+          }).join('')}</div>`
+        : '';
+      return btn + sub;
     }).join('');
     side.querySelectorAll('[data-eje]').forEach((b) => {
       b.onclick = () => { S().dgSel = b.dataset.eje; guardar(); render(); };
+    });
+    side.querySelectorAll('[data-ir]').forEach((b) => {
+      b.onclick = (ev) => {
+        ev.stopPropagation();
+        const card = document.querySelector(`.dg-ent[data-ent="${b.dataset.ir}"]`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
     });
     if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
   }
