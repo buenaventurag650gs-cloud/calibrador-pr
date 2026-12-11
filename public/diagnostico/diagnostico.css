@@ -63,16 +63,23 @@
 .dg-dev-f{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.5;font-family:inherit;color:var(--ink);background:var(--bg);resize:vertical;min-height:96px}
 .dg-dev-f:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 
-/* Tabla de rutas de autobús (ARESEP, en vivo) — vive dentro del checklist, antes de notas. */
-.dg-rutas{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;display:flex;flex-direction:column;gap:8px}
-.dg-rutas h4{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--navy);margin:0;text-transform:uppercase;letter-spacing:.02em}
-.dg-rutas h4 .ic{width:14px;height:14px;color:var(--accent)}
-.dg-rutas .rg-tw{margin:0;max-height:320px;overflow-y:auto}
-.dg-rutas-tbl th,.dg-rutas-tbl td{font-size:12px;padding:6px 8px}
-.dg-rutas-fuente{margin:0}
+/* Tablas que se arman solas desde el catálogo de fuentes nacionales (ARESEP, MOPT, LANAMME…).
+   Viven dentro del entregable, entre el checklist y las notas. */
+.dg-fte{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.dg-fte h4{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--navy);margin:0;text-transform:uppercase;letter-spacing:.02em}
+.dg-fte h4 .ic{width:14px;height:14px;color:var(--accent);flex:0 0 auto}
+.dg-fte .rg-tw{margin:0;max-height:340px;overflow-y:auto}
+.dg-fte-tbl th,.dg-fte-tbl td{font-size:12px;padding:6px 8px}
+.dg-fte-sub{margin:2px 0 0;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.dg-fte-res{display:flex;flex-wrap:wrap;gap:6px}
+.dg-fte-chip{background:var(--accent-soft);color:var(--navy);border-radius:999px;padding:3px 10px;font-size:12px}
+.dg-fte-chip b{font-weight:800}
+.dg-fte-fuente,.dg-fte-alcance{margin:0}
+.dg-fte-alcance{border-left:2px solid var(--line);padding-left:8px}
 .btn-link{border:none;background:none;color:var(--accent);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
-.dg-pdf-rutas{margin:10px 0}
-.dg-pdf-rutas .rg-tw{margin:4px 0 2px}
+.dg-pdf-fte{margin:10px 0}
+.dg-pdf-fte .rg-tw{margin:4px 0 2px}
+.dg-pdf-tbl th,.dg-pdf-tbl td{font-size:10.5px;padding:4px 6px}
 
 .dg-sint-wrap{border-top:1px solid var(--line);margin-top:8px;padding-top:20px}
 .dg-sint-wrap h3{display:flex;align-items:center;gap:7px;font-size:15.5px;margin:0 0 4px;color:var(--navy)}

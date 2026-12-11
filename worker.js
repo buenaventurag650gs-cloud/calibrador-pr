@@ -70,10 +70,115 @@ async function apiEscudos(url, request, env) {
   return json({ canton, url: directo, imagen });
 }
 
+/* ---------- Información base compartida ----------
+
+   La cédula de cantones y el catálogo de fuentes no viven acá: viven en
+   planoexactocr.com/data/base/, que es la base común de la familia de apps (el atlas, este
+   calibrador y escucha leen la misma). Este endpoint la reenvía para dos cosas:
+
+     1. No depender de permisos entre subdominios (aunque el otro worker ya los da, así
+        este sitio sigue funcionando si eso cambia).
+     2. Si el sitio de origen no responde, se sirve la copia local de public/base/, que se
+        mantiene al día con scripts/sincronizar_base.mjs. Es una copia de respaldo, no una
+        versión aparte: lo que manda es siempre la de planoexactocr.com.
+
+     GET /api/base/cantones  → cédula de los 84 cantones
+     GET /api/base/fuentes   → catálogo de fuentes nacionales por cantón */
+
+const BASE_ORIGEN = "https://planoexactocr.com/data/base";
+const BASE_ARCHIVOS = new Set(["cantones", "fuentes"]);
+
+async function apiBase(url, request, env, nombre) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  // Se acepta con y sin extensión: el lector pide "cantones.json" y el worker guarda "cantones".
+  const archivo = String(nombre || "").replace(/\.json$/i, "");
+  if (!BASE_ARCHIVOS.has(archivo)) return new Response("{}", { status: 404, headers: CORS });
+
+  const cabeceras = { ...CORS, "content-type": "application/json", "cache-control": "public, max-age=600" };
+  try {
+    const r = await fetch(`${BASE_ORIGEN}/${archivo}.json`, { cf: { cacheTtl: 600, cacheEverything: true } });
+    if (r.ok) {
+      const texto = await r.text();
+      JSON.parse(texto); // si lo que llegó no es JSON válido, se cae acá y usamos la copia local
+      return new Response(texto, { headers: { ...cabeceras, "x-base-origen": "planoexactocr.com" } });
+    }
+  } catch { /* abajo se intenta con la copia local */ }
+
+  const local = await env.ASSETS.fetch(new Request(new URL(`/base/${archivo}.json`, url.origin)));
+  if (!local.ok) return new Response(JSON.stringify({ error: "No se pudo cargar la información base" }), { status: 502, headers: { ...CORS, "content-type": "application/json" } });
+  return new Response(local.body, { headers: { ...cabeceras, "x-base-origen": "copia-local" } });
+}
+
+/* ---------- Consultor de fuentes que el navegador no puede pedir ----------
+
+     GET /api/fuente?id=<fuente>&canton=<código DTA>  → { filas: [...] }
+
+   Algunas instituciones no dejan que el navegador les consulte (no mandan cabeceras CORS) y
+   otras tardan tanto en filtrar por cantón que la página quedaría colgada. El Worker sí puede:
+   corre en el borde, aguanta la espera y la respuesta queda en la caché de Cloudflare, así que
+   la siguiente persona que pida ese mismo cantón la recibe de inmediato.
+
+   Solo consulta fuentes que estén en el catálogo, y solo a los dominios que el catálogo
+   declara: no es un reenvío abierto a cualquier dirección. */
+
+async function apiFuente(url, request, env) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  const json = (obj, status = 200, maxAge = 86400) =>
+    new Response(JSON.stringify(obj), { status, headers: { ...CORS, "content-type": "application/json", "cache-control": `public, max-age=${maxAge}` } });
+
+  const id = url.searchParams.get("id") || "";
+  const codCanton = (url.searchParams.get("canton") || "").trim();
+  if (!id || !/^\d{3}$/.test(codCanton)) return json({ error: "Faltan el identificador de la fuente o el código del cantón" }, 400, 0);
+
+  const base = await apiBase(url, new Request(url, { method: "GET" }), env, "fuentes").then((r) => r.json()).catch(() => null);
+  const fuente = ((base && base.fuentes) || []).find((f) => f.id === id);
+  if (!fuente) return json({ error: `Fuente no catalogada: ${id}` }, 404, 0);
+  if (fuente.estado === "pendiente") return json({ error: "Fuente declarada pero todavía no verificada" }, 409, 0);
+
+  const cantones = await apiBase(url, new Request(url, { method: "GET" }), env, "cantones").then((r) => r.json()).catch(() => null);
+  const ficha = ((cantones && cantones.cantones) || []).find((c) => c.cod === codCanton);
+  if (!ficha) return json({ error: `Cantón desconocido: ${codCanton}` }, 404, 0);
+
+  const s = fuente.servicio || {};
+  const forma = (s.filtro && s.filtro.forma) || "mayusculas";
+  const valor = forma === "cod" ? ficha.cod
+    : forma === "clave" ? ficha.clave
+      : forma === "nombre" ? ficha.nombre
+        : ficha.nombre.toUpperCase();
+
+  let destino;
+  if (s.tipo === "arcgis") {
+    const lit = forma === "cod" ? valor : `'${String(valor).replace(/'/g, "''")}'`;
+    const where = (s.filtro.campos || []).map((c) => `${c}=${lit}`).join(" OR ") || "1=1";
+    const campos = (fuente.columnas || []).map((c) => c.k);
+    destino = `${s.url}?where=${encodeURIComponent(where)}&outFields=${encodeURIComponent(campos.join(",") || "*")}&returnGeometry=false&f=json`;
+  } else if (s.tipo === "wfs") {
+    const filtro = `<Filter>${(s.filtro.campos || []).map((c) => `<PropertyIsEqualTo><ValueReference>${c}</ValueReference><Literal>${valor}</Literal></PropertyIsEqualTo>`).join("")}</Filter>`;
+    destino = `${s.url}?service=WFS&version=2.0.0&request=GetFeature&typeName=${encodeURIComponent(s.capa)}&outputFormat=geojson&filter=${encodeURIComponent(filtro)}`;
+  } else {
+    return json({ error: "Tipo de servicio no soportado todavía" }, 501, 0);
+  }
+
+  try {
+    const r = await fetch(destino, { cf: { cacheTtl: 86400, cacheEverything: true }, headers: { "user-agent": "CalibradorPR/1.0 (planoexactocr.com)" } });
+    if (!r.ok) return json({ error: `El servicio de ${fuente.institucion} respondió ${r.status}` }, 502, 0);
+    const j = await r.json();
+    if (j.error) return json({ error: j.error.message || `Error del servicio de ${fuente.institucion}` }, 502, 0);
+    const filas = s.tipo === "arcgis"
+      ? (j.features || []).map((x) => x.attributes)
+      : (j.features || []).map((x) => x.properties);
+    return json({ id, canton: ficha.nombre, n: filas.length, filas });
+  } catch {
+    return json({ error: `No se pudo contactar el servicio de ${fuente.institucion}` }, 502, 0);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/escudos") return apiEscudos(url, request, env);
+    if (url.pathname.startsWith("/api/base/")) return apiBase(url, request, env, url.pathname.slice("/api/base/".length));
+    if (url.pathname === "/api/fuente") return apiFuente(url, request, env);
     return env.ASSETS.fetch(request);
   },
 };

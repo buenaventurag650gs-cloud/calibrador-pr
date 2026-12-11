@@ -698,6 +698,11 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
 <script src="reglamentos/motor.js"></script>
 <script src="etapas/etapas.js"></script>
 <script src="participacion/participacion.js"></script>
+<!-- Información base compartida de la familia PlanoExactoCR (cédula de cantones y catálogo de
+     fuentes nacionales por cantón). El lector viaja con la app; los datos los sirve /api/base,
+     que los trae de planoexactocr.com y, si no responde, usa la copia de public/base/. -->
+<script src="base/pe-base.js"></script>
+<script>window.PEBase && PEBase.config({ base: '/api/base', proxy: '/api/fuente' });</script>
 <script src="diagnostico/diagnostico-datos.js"></script>
 <script src="diagnostico/diagnostico.js"></script>
 <script src="cartas/cartas-datos.js"></script>

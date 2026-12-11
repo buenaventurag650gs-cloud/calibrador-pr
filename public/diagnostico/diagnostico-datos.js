@@ -107,12 +107,11 @@ window.DIAG_EJES = [
       { id: 'DAE-006', t: 'Estudio Básico de Circulación y Transporte',
         desc: 'Cómo se mueve la gente y los vehículos: la red vial nacional y cantonal, el transporte público y los puntos de mayor flujo.',
         fundamento: 'Ley 4240, art. 16 inc. d)',
-        // tablaRutas: este entregable sí tiene conexión en vivo con ARESEP (ver
-        // cargarRutasBus/tablaRutasHTML en diagnostico.js): al abrirlo, el calibrador consulta
-        // el ArcGIS FeatureServer de rutas de autobús filtrado por el cantón activo y arma una
-        // tabla real (código CTP, operador, distancia, nombre de ruta), igual que una capa más
-        // del atlas. Es el único entregable con esta conexión por ahora.
-        tablaRutas: true,
+        // Las fuentes que se arman solas para este entregable (rutas de bus de ARESEP, red
+        // vial nacional del MOPT, puentes de LANAMME) ya no se declaran acá: viven en el
+        // catálogo compartido data/base/fuentes.json del repositorio de PlanoExactoCR, que
+        // dice qué fuente alimenta qué punto del DAE. Así la misma base la pueden usar el
+        // atlas y escucha, y agregar una fuente no obliga a tocar el calibrador.
         ck: [
           { t: 'Red vial nacional y cantonal del área (MOPT / municipalidad)', fuente: 'MOPT' },
           { t: 'Rutas y paradas de transporte público', fuente: 'ARESEP' },
@@ -125,9 +124,9 @@ window.DIAG_EJES = [
            vial cantonal (IGN/SNIT) y nacional (MOPT), rutas de autobús y tren (ARESEP),
            estaciones de conteo vehicular TPD (MOPT) y puentes de la Red Vial Nacional
            (LANAMME) — más el inventario de infraestructura (aeródromos y puertos). De todas
-           ellas, la de rutas de autobús (ARESEP) ya tiene conexión en vivo (ver tablaRutas más
-           arriba); las demás (red vial, TPD, puentes) quedan pendientes de consultar cuando se
-           conecten esas capas; este borrador deja dicho qué capa responde a qué punto del
+           ellas, las de rutas de autobús (ARESEP), red vial nacional (MOPT) y puentes
+           (LANAMME) ya se arman solas por cantón desde el catálogo compartido; las demás
+           quedan pendientes; este borrador deja dicho qué capa responde a qué punto del
            checklist, para que la persona lo complete y lo ajuste. */
         borrador: {
           base: 'Red vial nacional y cantonal — La cartografía base se apoya en dos capas ya catalogadas en el atlas municipal, ambas recortables al cantón: la Red vial cantonal (IGN, escala 1:5 mil, servida por el SNIT), que incluye vialidad municipal, nacional, autopistas y línea férrea; y la Red vial nacional (MOPT), que aporta la jerarquía oficial de la red clasificada. Juntas permiten separar la vialidad que administra la municipalidad de la que es competencia del MOPT, paso previo para definir derechos de vía y retiros en el reglamento de vialidad.\n\nTransporte público y privado — Las rutas de autobús concesionadas (ARESEP) se consultan en vivo desde este mismo entregable (tabla más abajo: código CTP, operador, distancia y nombre de cada ramal, filtrados al cantón activo); el mismo servicio trae, en capas adicionales, el recorrido del tren, taxi, correo y cabotaje donde apliquen. Para un cantón sin línea férrea ni cabotaje relevante, el insumo principal de este punto son las rutas de autobús.\n\nTerminales y puntos de intercambio — El inventario de infraestructura del atlas ubica aeródromos y puertos como puntos de intercambio. No hay todavía, ni en el atlas ni en una fuente nacional abierta identificada, una capa de paradas o terminales de autobús georreferenciadas; ese dato, de no existir para este cantón, habría que levantarlo en campo o solicitarlo a los operadores de las rutas concesionadas.\n\nPrincipales flujos vehiculares — Las estaciones de conteo vehicular de Tránsito Promedio Diario (TPD) del MOPT, también recortables al cantón, son el insumo que responde directamente a este punto del MAPRIOT: ubican dónde el MOPT mide el flujo y permiten, una vez consultadas, identificar los tramos de mayor circulación dentro del cantón.\n\nInfraestructura complementaria — El inventario de puentes de la Red Vial Nacional (LANAMME) y los puntos de siniestralidad vial 2021-2025 (COSEVI) no son parte literal del listado del MAPRIOT para este entregable, pero sí son un insumo natural para el análisis: los primeros documentan posibles restricciones de carga o altura, y los segundos señalan concentraciones de riesgo que suelen coincidir con conflictos de uso del suelo sobre la vía pública.',
