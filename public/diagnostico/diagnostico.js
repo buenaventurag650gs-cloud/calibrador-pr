@@ -141,20 +141,34 @@
       } catch (e) { catalogoPorEnt = {}; }
     }
     if (!nombre) { fichaCanton = null; return true; }
-    if (!fichaCanton || fichaCanton.nombre !== nombre) {
+    if (!fichaVigente()) {
+      fichaCanton = null;
       try { fichaCanton = await window.PEBase.canton(nombre); } catch (e) { fichaCanton = null; }
     }
     return true;
   }
 
+  // La cédula solo vale si es la del cantón que está elegido AHORA. Si la persona cambió de
+  // cantón y la cédula nueva todavía no llegó, se considera "sin cédula" (no se muestra ni se
+  // imprime nada) antes que mostrar —o guardar— datos de otro cantón.
+  function fichaVigente() {
+    const nombre = (S().datos || {}).canton || '';
+    if (!fichaCanton || !nombre) return null;
+    const k = (x) => (window.PEBase && PEBase.clave) ? PEBase.clave(x) : String(x).trim().toUpperCase();
+    return k(fichaCanton.nombre) === k(nombre) ? fichaCanton : null;
+  }
+
   function fuentesDeEnt(entId) { return (catalogoPorEnt && catalogoPorEnt[entId]) || []; }
 
   async function consultarFuente(f, refrescar) {
-    if (!fichaCanton) return null;
-    const res = await window.PEBase.consultar(f.id, fichaCanton, { refrescar: !!refrescar });
-    setDatosCache(f.id, fichaCanton.cod, res.ok
-      ? { ok: true, ts: Date.now(), titulo: res.titulo, columnas: res.columnas, filas: res.filas, resumen: res.resumen, agrupado: res.agrupado, fuente: res.fuente, alcance: res.alcance, canton: fichaCanton.nombre }
-      : { ok: false, ts: Date.now(), error: res.error, canton: fichaCanton.nombre });
+    const ficha = fichaVigente();
+    if (!ficha) return null;
+    const res = await window.PEBase.consultar(f.id, ficha, { refrescar: !!refrescar });
+    // Se guarda con la cédula con la que se pidió, no con la que haya en pantalla cuando llegue
+    // la respuesta: si en el medio se cambió de cantón, el dato sigue siendo de este.
+    setDatosCache(f.id, ficha.cod, res.ok
+      ? { ok: true, ts: Date.now(), titulo: res.titulo, columnas: res.columnas, filas: res.filas, resumen: res.resumen, agrupado: res.agrupado, fuente: res.fuente, alcance: res.alcance, canton: ficha.nombre }
+      : { ok: false, ts: Date.now(), error: res.error, canton: ficha.nombre });
     return res;
   }
 
@@ -195,9 +209,10 @@
 
   // Bloque de una fuente dentro del entregable (en pantalla y en el PDF).
   function bloqueFuenteHTML(f, forPdf) {
-    const cod = fichaCanton && fichaCanton.cod;
+    const ficha = fichaVigente();
+    const cod = ficha && ficha.cod;
     const nombre = (S().datos || {}).canton || '';
-    const cache = cod ? datosCache(f.id, cod) : null;
+    const cache = (cod && datosCache(f.id, cod) && datosCache(f.id, cod).canton === ficha.nombre) ? datosCache(f.id, cod) : null;
     const cab = `<h4><i data-lucide="database" class="ic"></i>${esc(f.titulo)} · ${esc(f.institucion)}</h4>`;
 
     if (!nombre) return forPdf ? '' : `<div class="dg-fte">${cab}<p class="hint">Elegí un cantón en la barra lateral para armar esta tabla.</p></div>`;
@@ -459,7 +474,8 @@
        que apretar un botón — salvo las marcadas como lentas, que esperan a que las pida, para
        no dejar el panel esperando medio minuto. Si ya hay algo guardado (haya salido bien o
        mal), no se repite: para eso está el botón "Actualizar". */
-    const eraPrimera = !catalogoPorEnt || !fichaCanton;
+    const fichaAntes = fichaVigente();
+    const eraPrimera = !catalogoPorEnt || !fichaAntes;
     prepararBase().then((listo) => {
       if (!listo) return;
       // La primera vez el catálogo llega después de pintar, así que hay que volver a pintar
@@ -467,12 +483,13 @@
       // La primera vez vuelve a pintar y deja que ese segundo pintado dispare las consultas,
       // para no pedir dos veces lo mismo.
       if (eraPrimera) { if (ejeSel() === eje.id) render(); return; }
-      if (!fichaCanton) return;
+      const ficha = fichaVigente();
+      if (!ficha) return;
       const pendientes = [];
       eje.entregables.forEach((ent) => {
         fuentesDeEnt(ent.id).forEach((f) => {
           if (f.estado === 'pendiente' || f.estado === 'lento') return;
-          if (datosCache(f.id, fichaCanton.cod)) return;
+          if (datosCache(f.id, ficha.cod)) return;
           pendientes.push(f);
         });
       });
@@ -664,6 +681,18 @@
     };
     const av = avisoProgreso(`Diagnóstico Territorial · ${eje.t}`);
     try {
+      // Antes de armar nada: asegurar que las tablas nacionales sean las del cantón elegido
+      // AHORA (y no las de uno consultado antes), consultando las que falten.
+      await av.paso('Reuniendo los datos nacionales del cantón…', 4, FRASES[0]);
+      if (await prepararBase() && fichaVigente()) {
+        const faltan = [];
+        eje.entregables.forEach((ent) => fuentesDeEnt(ent.id).forEach((f) => {
+          if (f.estado === 'pendiente' || f.estado === 'lento') return; // las lentas solo salen si ya se pidieron
+          const ca = datosCache(f.id, fichaVigente().cod);
+          if (!ca || ca.canton !== fichaVigente().nombre || !ca.ok) faltan.push(f);
+        }));
+        await Promise.all(faltan.map((f) => consultarFuente(f, false).catch(() => null)));
+      }
       await av.paso('Buscando el escudo de la municipalidad…', 8, FRASES[0]);
       const escudoImg = await fetchEscudo(s.datos.canton);
       const coverHost = mkHost();

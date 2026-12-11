@@ -1735,7 +1735,10 @@ function renderCanton(){
   sel.innerHTML=Object.entries(CANTONES).map(([p,l])=>`<optgroup label="${p}">${l.map(x=>`<option${x===c?' selected':''}>${x}</option>`).join('')}</optgroup>`).join('')+`<option value="__otro"${ALLC.includes(c)?'':' selected'}>Otro…</option>`;
   $('cantonOther').style.display=ALLC.includes(c)?'none':''; if(!ALLC.includes(c)) $('cantonOther').value=c;
 }
-function setCanton(c){ S.datos.canton=c; save(); renderGlobal(); if($('dCanton')) $('dCanton').value=c; if(S.view==='ficha') renderFicha(); }
+function setCanton(c){ S.datos.canton=c; save(); renderGlobal(); if($('dCanton')) $('dCanton').value=c; if(S.view==='ficha') renderFicha();
+  /* Repinta la sección abierta: el Diagnóstico y las Cartas dependen del cantón (datos nacionales, membrete),
+     y si no se repintan siguen mostrando los del cantón anterior. */
+  if(typeof apply==='function' && S.nav!=='propuesta') apply(); }
 $('cantonSel').addEventListener('change',e=>{ if(e.target.value==='__otro'){ $('cantonOther').style.display=''; $('cantonOther').focus(); return; } $('cantonOther').style.display='none'; setCanton(e.target.value); });
 $('cantonOther').addEventListener('input',e=>setCanton(e.target.value));
 $('dCanton').addEventListener('change',()=>renderCanton());
