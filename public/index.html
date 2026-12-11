@@ -380,6 +380,11 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
   <aside class="side">
     <div class="side-brand"><div class="seal"><i data-lucide="sliders-horizontal" class="ic" style="width:20px;height:20px"></i></div><div><h1>Calibrador de perillas</h1><p id="hdrCanton"></p></div></div>
     <span id="globalPill" class="pill side-pill"><span class="dot"></span><span id="globalTxt"></span></span>
+    <div class="side-sec ctx">
+      <label for="cantonSel"><i data-lucide="map-pinned" class="ic"></i>Cantón</label>
+      <select id="cantonSel" aria-label="Cantón"></select>
+      <input id="cantonOther" type="text" placeholder="Nombre del cantón" aria-label="Otro cantón" style="display:none">
+    </div>
     <div class="side-sec">
       <span class="side-l">Escenario</span>
       <select id="scenarioSel"></select>
@@ -398,11 +403,6 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
         <button id="toolPRT" aria-pressed="true" title="Plan regulador territorial calibrado por transecto"><i data-lucide="mountain-snow" class="ic"></i>Transecto territorial</button>
         <button id="toolZMT" aria-pressed="false" disabled title="Plan regulador costero de la zona marítimo terrestre: en desarrollo"><i data-lucide="waves" class="ic"></i>ZMT costera <small>PRÓXIMAMENTE</small></button>
       </div>
-    </div>
-    <div class="side-sec ctx">
-      <label for="cantonSel"><i data-lucide="map-pinned" class="ic"></i>Cantón</label>
-      <select id="cantonSel" aria-label="Cantón"></select>
-      <input id="cantonOther" type="text" placeholder="Nombre del cantón" aria-label="Otro cantón" style="display:none">
     </div>
   </aside>
 
