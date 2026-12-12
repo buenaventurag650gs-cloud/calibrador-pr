@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calibrador de perillas</title>
 <meta name="theme-color" content="#F1EEE7">
+<script>try { var t = localStorage.getItem('px-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Sistema visual de la familia PlanoExactoCR: papel, tinta, tipografía y radios salen de
      familia.css (un solo archivo para todas las apps; no se copia: cambiar allá cambia acá) y cada
@@ -387,7 +388,7 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
        transecto" no vive aquí: se movió a la subpestaña 2 · Calibrar, que es donde en
        realidad se eligen/editan los transectos. -->
   <aside class="side">
-    <div class="side-brand"><div><h1 class="wm">CALIBRA<i>.</i></h1><p class="side-sub">Calibrador de perillas</p><p id="hdrCanton"></p></div></div>
+    <div class="side-brand"><button class="icnbtn themeb" id="bTheme" type="button"></button><div><h1 class="wm">CALIBRA<i>.</i></h1><p class="side-sub">Calibrador de perillas</p></div><div class="side-canton"><span class="side-escudo" id="hdrEscudo" aria-hidden="true"></span><p id="hdrCanton"></p></div></div>
     <span id="globalPill" class="pill side-pill"><span class="dot"></span><span id="globalTxt"></span></span>
     <div class="side-sec ctx">
       <label for="cantonSel"><i data-lucide="map-pinned" class="ic"></i>Cantón</label>
@@ -1069,10 +1070,29 @@ function renderLegend(){
   lg.innerHTML=ZONES.map(z=>`<div class="zl${isCuStart(z.id)?' cu':''}${isGap(z.id)?' ze':''}" style="background:${z.color}" title="${esc(z.strat)}"><span class="zli">${ic(z.ico||'map-pin')}</span><b>${z.id}</b>${esc(z.name)}</div>`).join('')+`<button class="zl zadd" id="zAdd" title="Agregar zona o sector">${ic('plus')}<b>Agregar</b>zona o sector</button>`+`<div class="zprof">${profileSVG()}</div>`;
   $('zAdd').onclick=openZones;
 }
+/* Escudo del cantón elegido, en la barra lateral. Se pide una vez por cantón al endpoint propio
+   (el mismo que usan los PDF) y se guarda; si no hay escudo se muestra la inicial del cantón. */
+const ESCUDO_SIDE={};
+function pintaEscudo(){
+  const el=$('hdrEscudo'); if(!el) return;
+  const c=S.datos.canton||''; if(el.dataset.canton===c) return;
+  el.dataset.canton=c;
+  const inicial=()=>{ el.innerHTML=''; el.textContent=(c||'?').trim().charAt(0).toUpperCase(); el.classList.remove('img'); };
+  const poner=(img)=>{ if(el.dataset.canton!==c) return; if(!img){ inicial(); return; } el.textContent=''; el.classList.add('img'); const i=document.createElement('img'); i.alt=''; i.src=img; el.replaceChildren(i); };
+  inicial();
+  if(!c) return;
+  if(c in ESCUDO_SIDE){ poner(ESCUDO_SIDE[c]); return; }
+  const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),8000);
+  fetch('/api/escudos?canton='+encodeURIComponent(c),{signal:ctrl.signal})
+    .then(r=>r.ok?r.json():null).then(j=>{ ESCUDO_SIDE[c]=(j&&j.imagen)||null; poner(ESCUDO_SIDE[c]); })
+    .catch(()=>{ ESCUDO_SIDE[c]=null; }).finally(()=>clearTimeout(t));
+}
 function renderGlobal(){
   const n=allAlerts().length; $('globalPill').classList.toggle('bad',n>0);
   $('globalTxt').textContent=n?`${n} alerta${n>1?'s':''}`:'Transecto coherente';
-  $('hdrCanton').textContent=`${S.datos.canton||'Cantón sin nombre'}${provOf(S.datos.canton)?', '+provOf(S.datos.canton):''} · Plan regulador territorial · valores precargados: supuestos de partida`;
+  pintaEscudo();
+  const lugar=`${S.datos.canton||'Cantón sin nombre'}${provOf(S.datos.canton)?', '+provOf(S.datos.canton):''}`;
+  $('hdrCanton').innerHTML=`<b>${lugar.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</b><span>Plan regulador territorial · valores precargados: supuestos de partida</span>`;
 }
 /* ===== Navegación en dos niveles =====
    NAV son las secciones del proceso del Plan Regulador (la barra de arriba). TOOLS son las
@@ -2079,6 +2099,30 @@ function updateMastH(){
 }
 updateMastH();
 new ResizeObserver(updateMastH).observe(document.querySelector('.mast'));
+})();
+
+/* Tema claro / oscuro: igual que el atlas (misma llave px-theme). Sin elección guardada se sigue
+   el modo del sistema; al elegir, queda guardado en este navegador. */
+(function(){
+  const SOL='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const LUNA='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  const root=document.documentElement, btn=document.getElementById('bTheme');
+  const oscuro=()=> root.dataset.theme==='dark' || (root.dataset.theme!=='light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  function pintar(){
+    const d=oscuro();
+    btn.innerHTML=d?SOL:LUNA;
+    btn.title=d?'Cambiar a colores claros':'Cambiar a colores oscuros';
+    btn.setAttribute('aria-label',btn.title);
+    const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=d?'#0C1110':'#FCFBF8';
+  }
+  btn.addEventListener('click',()=>{
+    const t=oscuro()?'light':'dark';
+    root.dataset.theme=t; try{ localStorage.setItem('px-theme',t); }catch(e){}
+    pintar();
+    if(typeof apply==='function') apply();   // repinta gráficos y lámina con los colores del tema nuevo
+  });
+  try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',pintar); }catch(e){}
+  pintar();
 })();
 </script>
 </body>

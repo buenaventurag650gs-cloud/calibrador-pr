@@ -15,7 +15,11 @@ h2,h3{letter-spacing:-.01em}
 .side-brand{display:block;margin-bottom:8px}
 .side-brand h1.wm{font:700 22px/1 "Jost",var(--f-body);letter-spacing:.09em;text-transform:uppercase;margin:0}
 .side-sub{margin:6px 0 0;font:600 12px/1.3 var(--f-body);color:var(--ink)}
-.side-brand p#hdrCanton{margin:4px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted);opacity:1}
+.side-canton{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.side-escudo{flex:0 0 auto;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text);font:800 18px/1 var(--f-display);overflow:hidden}
+.side-escudo.img{background:#fff;border:1px solid var(--line);padding:3px}
+.side-escudo img{width:100%;height:100%;object-fit:contain;display:block}
+.side-brand p#hdrCanton{margin:0;font-size:11.5px;line-height:1.4;color:var(--muted);opacity:1}
 .side-sec{border-top-color:var(--line)}
 .side-l,.ctx label{color:var(--muted);font:700 11px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase}
 .ctx .ic{color:var(--accent-text)}
@@ -72,3 +76,10 @@ a,.ulink{color:var(--accent-text)}
 /* Los PDF son entregables del cliente: conservan su propia tipografía y paleta institucional */
 .rg-pdf-render :is(h1,h2,h3,.rg-head h2,.rg-cap){font-family:inherit}
 .rg-pdf-render{--head:#14304f}
+
+/* botón de tema (claro / oscuro), arriba a la derecha de la marca */
+.side-brand{position:relative}
+.side-brand .themeb{position:absolute;top:-2px;right:0;width:32px;height:32px}
+
+.side-brand p#hdrCanton b{display:block;font-size:13px;color:var(--ink);font-family:var(--f-display)}
+.side-brand p#hdrCanton span{display:block;margin-top:2px;font-size:10.5px}
