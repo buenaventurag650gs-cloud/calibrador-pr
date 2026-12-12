@@ -430,7 +430,7 @@ window.DIAG_REQ = {
     { t: 'Tránsito promedio diario (TPD) en los puntos clave' },
     { t: 'Horas pico y sentido predominante del flujo' },
     { t: 'Intersecciones y tramos con conflicto o congestión' },
-    { t: 'Siniestralidad vial registrada (sitios y severidad)' },
+    { t: 'Siniestralidad vial registrada (sitios y severidad)', auto: 'cosevi-siniestralidad|Accidentes registrados' },
     { t: 'Aceras, ciclovías y condiciones de movilidad peatonal' }
   ],
 

@@ -146,31 +146,56 @@ async function apiFuente(url, request, env) {
       : forma === "nombre" ? ficha.nombre
         : ficha.nombre.toUpperCase();
 
-  let destino;
+  // WFS: GeoServer acepta CQL_FILTER (más simple y confiable que armar el <Filter> XML
+  // estándar a mano) tanto para texto como para campos numéricos.
+  function cql(campos, forma, valor) {
+    const lit = forma === "cod" ? String(valor) : `'${String(valor).replace(/'/g, "''")}'`;
+    return (campos || []).map((c) => `${c}=${lit}`).join(" OR ") || "INCLUDE";
+  }
+
   if (s.tipo === "arcgis") {
     const lit = forma === "cod" ? valor : `'${String(valor).replace(/'/g, "''")}'`;
     const where = (s.filtro.campos || []).map((c) => `${c}=${lit}`).join(" OR ") || "1=1";
     const campos = (fuente.columnas || []).map((c) => c.k);
-    destino = `${s.url}?where=${encodeURIComponent(where)}&outFields=${encodeURIComponent(campos.join(",") || "*")}&returnGeometry=false&f=json`;
-  } else if (s.tipo === "wfs") {
-    const filtro = `<Filter>${(s.filtro.campos || []).map((c) => `<PropertyIsEqualTo><ValueReference>${c}</ValueReference><Literal>${valor}</Literal></PropertyIsEqualTo>`).join("")}</Filter>`;
-    destino = `${s.url}?service=WFS&version=2.0.0&request=GetFeature&typeName=${encodeURIComponent(s.capa)}&outputFormat=geojson&filter=${encodeURIComponent(filtro)}`;
-  } else {
-    return json({ error: "Tipo de servicio no soportado todavía" }, 501, 0);
+    const destino = `${s.url}?where=${encodeURIComponent(where)}&outFields=${encodeURIComponent(campos.join(",") || "*")}&returnGeometry=false&f=json`;
+    try {
+      const r = await fetch(destino, { cf: { cacheTtl: 86400, cacheEverything: true }, headers: { "user-agent": "CalibradorPR/1.0 (planoexactocr.com)" } });
+      if (!r.ok) return json({ error: `El servicio de ${fuente.institucion} respondió ${r.status}` }, 502, 0);
+      const j = await r.json();
+      if (j.error) return json({ error: j.error.message || `Error del servicio de ${fuente.institucion}` }, 502, 0);
+      const filas = (j.features || []).map((x) => x.attributes);
+      return json({ id, canton: ficha.nombre, n: filas.length, filas });
+    } catch {
+      return json({ error: `No se pudo contactar el servicio de ${fuente.institucion}` }, 502, 0);
+    }
   }
 
-  try {
-    const r = await fetch(destino, { cf: { cacheTtl: 86400, cacheEverything: true }, headers: { "user-agent": "CalibradorPR/1.0 (planoexactocr.com)" } });
-    if (!r.ok) return json({ error: `El servicio de ${fuente.institucion} respondió ${r.status}` }, 502, 0);
-    const j = await r.json();
-    if (j.error) return json({ error: j.error.message || `Error del servicio de ${fuente.institucion}` }, 502, 0);
-    const filas = s.tipo === "arcgis"
-      ? (j.features || []).map((x) => x.attributes)
-      : (j.features || []).map((x) => x.properties);
-    return json({ id, canton: ficha.nombre, n: filas.length, filas });
-  } catch {
-    return json({ error: `No se pudo contactar el servicio de ${fuente.institucion}` }, 502, 0);
+  if (s.tipo === "wfs") {
+    // Algunas fuentes (COSEVI) guardan cada año en una capa WFS separada: s.capas es la
+    // lista; s.capa sigue sirviendo para una fuente de una sola capa. Se piden todas en
+    // paralelo y se juntan las filas.
+    const capas = s.capas || (s.capa ? [s.capa] : []);
+    if (!capas.length) return json({ error: "Fuente WFS sin capa declarada" }, 500, 0);
+    const filtro = cql(s.filtro.campos, forma, valor);
+    try {
+      const respuestas = await Promise.all(capas.map((capa) => {
+        const destino = `${s.url}?service=WFS&version=2.0.0&request=GetFeature&typeName=${encodeURIComponent(capa)}`
+          + `&outputFormat=application/json&srsName=EPSG:4326&CQL_FILTER=${encodeURIComponent(filtro)}`;
+        return fetch(destino, { cf: { cacheTtl: 86400, cacheEverything: true }, headers: { "user-agent": "CalibradorPR/1.0 (planoexactocr.com)" } })
+          .then((r) => r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)));
+      }));
+      const filas = [];
+      for (const j of respuestas) {
+        if (j.error) return json({ error: j.error.message || j.error.exceptionText || `Error del servicio de ${fuente.institucion}` }, 502, 0);
+        (j.features || []).forEach((x) => filas.push(x.properties));
+      }
+      return json({ id, canton: ficha.nombre, n: filas.length, filas });
+    } catch (e) {
+      return json({ error: `No se pudo contactar el servicio de ${fuente.institucion}: ${e}` }, 502, 0);
+    }
   }
+
+  return json({ error: "Tipo de servicio no soportado todavía" }, 501, 0);
 }
 
 export default {
