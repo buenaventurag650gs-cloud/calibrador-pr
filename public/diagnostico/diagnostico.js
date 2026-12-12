@@ -66,7 +66,7 @@
     if (!s.diag.dato) s.diag.dato = {};
     if (!s.diag.desarrollo) s.diag.desarrollo = {};
     if (!s.diag.fuentes) s.diag.fuentes = {};
-    if (!s.diag.abierto) s.diag.abierto = {};
+    if (!s.diag.grid) s.diag.grid = {};
     delete s.diag.rutasBus;   // quedó de cuando las rutas de bus estaban programadas aparte
     return s.diag;
   }
@@ -82,10 +82,38 @@
     if (v) d.ck[entId][i] = true; else delete d.ck[entId][i];
     guardar();
   }
-  // Qué está desplegado (un sub-ítem "DAE-001.1" o la sección "DAE-001:dev"). Por defecto todo
-  // está plegado: la estructura se ve completa y cada punto se abre cuando hay algo que mostrar.
-  function abierto(clave) { return !!st().abierto[clave]; }
-  function setAbierto(clave, v) { if (v) st().abierto[clave] = true; else delete st().abierto[clave]; guardar(); }
+  /* ── Grid de información requerida ────────────────────────────────────
+     Cada sub-tema (001.1, 001.2…) trae la lista de datos concretos que hay que
+     conseguir para poder redactarlo. El valor de cada fila se guarda con la
+     clave "DAE-001|0|2": entregable, número del sub-tema y número de la fila. */
+  function numItem(ent, i) { return ent.id.replace(/^DAE-/, '') + '.' + (i + 1); }
+  function requisitos(ent, i) { return ((window.DIAG_REQ || {})[ent.id + '.' + (i + 1)]) || []; }
+  function claveCelda(entId, i, j) { return entId + '|' + i + '|' + j; }
+  function gCelda(entId, i, j) { return st().grid[claveCelda(entId, i, j)] || ''; }
+  function setGCelda(entId, i, j, v) {
+    const k = claveCelda(entId, i, j);
+    if (v) st().grid[k] = v; else delete st().grid[k];
+    guardar();
+  }
+  function llenas(ent, i) {
+    const reqs = requisitos(ent, i);
+    return reqs.reduce((n, _, j) => n + (gCelda(ent.id, i, j) ? 1 : 0), 0);
+  }
+  // Normaliza para comparar etiquetas sin tildes ni mayúsculas.
+  function plano(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  /* Si el dato ya está en la base nacional, lo ofrecemos para no escribirlo a mano.
+     'auto' viene como "id-de-fuente|texto del resumen". */
+  function autoValor(spec) {
+    if (!spec) return null;
+    const ficha = fichaVigente(); if (!ficha) return null;
+    const partes = String(spec).split('|');
+    const c = datosCache(partes[0], ficha.cod);
+    if (!c || !c.ok || c.canton !== ficha.nombre || !c.resumen || !c.resumen.length) return null;
+    const busca = plano(partes[1] || '');
+    const r = busca ? c.resumen.find((x) => plano(x.t).indexOf(busca) >= 0) : c.resumen[0];
+    if (!r) return null;
+    return { v: String(r.v), t: r.t };
+  }
   function nota(entId) { return st().notas[entId] || ''; }
   function setNota(entId, v) { st().notas[entId] = v; guardar(); }
   // Desarrollo técnico de un entregable (información base y cartográfica + análisis para el
@@ -114,8 +142,7 @@
      Lo consultado se guarda en S.diag.fuentes[idFuente][códigoCantón] para no repetir la
      consulta, para que el PDF se pueda exportar sin red, y para que quede constando con qué
      fecha se consultó —que es lo que hace defendible el dato en un documento técnico. */
-  let catalogoPorEnt = null;   // entregable → todas las fuentes que lo alimentan (se pide una sola vez)
-  let catalogoPorItem = null;  // 'DAE-006.2' → fuentes de ese punto; las que citan solo 'DAE-006' quedan en catalogoPorEnt
+  let catalogoPorEnt = null;   // entregable → fuentes que lo alimentan (se pide una sola vez)
   let fichaCanton = null;      // cédula del cantón activo
 
   function baseLista() { return !!(window.PEBase); }
@@ -136,19 +163,15 @@
     if (!catalogoPorEnt) {
       try {
         const fuentes = await window.PEBase.fuentes();
-        catalogoPorEnt = {}; catalogoPorItem = {};
+        catalogoPorEnt = {};
         fuentes.forEach((f) => {
           (f.dae || []).forEach((ref) => {
             const ent = ref.split('.')[0];
             if (!catalogoPorEnt[ent]) catalogoPorEnt[ent] = [];
             if (!catalogoPorEnt[ent].some((x) => x.id === f.id)) catalogoPorEnt[ent].push(f);
-            if (ref.includes('.')) {
-              if (!catalogoPorItem[ref]) catalogoPorItem[ref] = [];
-              if (!catalogoPorItem[ref].some((x) => x.id === f.id)) catalogoPorItem[ref].push(f);
-            }
           });
         });
-      } catch (e) { catalogoPorEnt = {}; catalogoPorItem = {}; }
+      } catch (e) { catalogoPorEnt = {}; }
     }
     if (!nombre) { fichaCanton = null; return true; }
     if (!fichaVigente()) {
@@ -169,12 +192,6 @@
   }
 
   function fuentesDeEnt(entId) { return (catalogoPorEnt && catalogoPorEnt[entId]) || []; }
-  // Número de un sub-ítem: DAE-001, tercer punto → '001.3'
-  function numItem(ent, i) { return ent.id.replace(/^DAE-/, '') + '.' + (i + 1); }
-  function fuentesDeItem(ent, i) { return (catalogoPorItem && catalogoPorItem[ent.id + '.' + (i + 1)]) || []; }
-  function fuentesSueltas(ent) {
-    return fuentesDeEnt(ent.id).filter((f) => !(f.dae || []).some((r) => r.startsWith(ent.id + '.')));
-  }
 
   async function consultarFuente(f, refrescar) {
     const ficha = fichaVigente();
@@ -263,13 +280,11 @@
     </div>`;
   }
 
-  function fuentesHTML(fs, forPdf) {
-    return (fs || []).map((f) => bloqueFuenteHTML(f, forPdf)).filter(Boolean).join('');
-  }
-  // ¿Alguna de estas fuentes ya tiene su tabla armada para el cantón elegido?
-  function tablaArmada(fs) {
-    const ficha = fichaVigente(); if (!ficha) return false;
-    return (fs || []).some((f) => { const c = datosCache(f.id, ficha.cod); return c && c.ok && c.canton === ficha.nombre; });
+  function fuentesHTML(ent, forPdf) {
+    const fs = fuentesDeEnt(ent.id);
+    if (!fs.length) return '';
+    const bloques = fs.map((f) => bloqueFuenteHTML(f, forPdf)).filter(Boolean).join('');
+    return bloques;
   }
   // Dato o enlace que la persona ya consiguió para un punto puntual del checklist (no para
   // todo el entregable, como las notas): "2 340 habitantes (Censo 2022)", un link a un PDF
@@ -348,84 +363,72 @@
   }
 
   // ---------- panel principal ----------
-  /* Cada punto del checklist es un sub-ítem numerado (DAE-001 → 001.1, 001.2…) que se despliega:
-     plegado se ve solo su número, su título y unas marcas de qué trae; abierto muestra las
-     tablas que se arman solas para el cantón (del catálogo compartido), la fuente oficial y el
-     dato o enlace que la persona haya pegado. Así la estructura queda siempre completa y la
-     información aparece conforme se va montando. */
-  function itemHTML(ent, i, item) {
-    const on = marcado(ent.id, i);
-    const clave = numItem(ent, i);
-    const open = abierto(clave);
-    const url = item.fuente ? FUENTES_URL[item.fuente] : null;
-    const fuenteBtn = url
-      ? `<a class="dg-fuente-tag" href="${esc(url)}" target="_blank" rel="noopener" title="Ir al sitio de ${esc(item.fuente)}">
-          <i data-lucide="external-link" class="ic"></i>${esc(item.fuente)}</a>`
-      : (item.fuente ? `<span class="dg-fuente-tag">${esc(item.fuente)}</span>` : '');
-    const fs = fuentesDeItem(ent, i);
-    const val = dato(ent.id, i);
-    const marcas = [
-      tablaArmada(fs) ? `<span class="dg-marca ok" title="Hay datos nacionales armados para este cantón"><i data-lucide="database" class="ic"></i>datos</span>` : '',
-      (fs.length && !tablaArmada(fs) && fs.every((f) => f.estado === 'pendiente')) ? `<span class="dg-marca" title="Fuente identificada, todavía sin conectar"><i data-lucide="clock" class="ic"></i>por conectar</span>` : '',
-      val ? `<span class="dg-marca" title="Tiene un dato o enlace pegado"><i data-lucide="link-2" class="ic"></i>dato</span>` : ''
-    ].join('');
-    const cuerpo = `${fuentesHTML(fs, false) || `<p class="hint dg-sub-vacio">Todavía no hay datos nacionales armados para este punto.${item.fuente ? '' : ' Se completa con información propia de la municipalidad.'}</p>`}
-      <label class="dg-notas-l">Dato o enlace conseguido para este punto
-        <input type="text" class="dg-dato-input" data-ent="${esc(ent.id)}" data-i="${i}"
-          placeholder="Pegá aquí el dato, el valor o el enlace que conseguiste…" value="${esc(val)}">
-      </label>`;
-    return `<li class="dg-sub${open ? ' open' : ''}${on ? ' hecho' : ''}" data-ent="${esc(ent.id)}" data-i="${i}" data-clave="${esc(clave)}">
-      <div class="dg-sub-h">
-        <input type="checkbox" class="dg-sub-ck" data-ent="${esc(ent.id)}" data-i="${i}"${on ? ' checked' : ''} aria-label="Marcar ${esc(clave)} como conseguido">
-        <button type="button" class="dg-sub-t" data-abrir="${esc(clave)}" aria-expanded="${open}">
-          <span class="dg-sub-n">${esc(clave)}</span>
-          <span class="dg-sub-txt">${esc(item.t)}</span>
-          <span class="dg-sub-marcas">${marcas}</span>
-          <i data-lucide="chevron-right" class="ic dg-chev"></i>
-        </button>
-      </div>
-      <div class="dg-sub-body"${open ? '' : ' hidden'}>
-        ${fuenteBtn ? `<div class="dg-sub-fuente">Fuente oficial: ${fuenteBtn}</div>` : ''}
-        ${cuerpo}
-      </div>
-    </li>`;
+  // Una fila del grid: el dato que hace falta, la celda donde se pega y la fuente.
+  function filaHTML(ent, i, j, r) {
+    const val = gCelda(ent.id, i, j);
+    const auto = val ? null : autoValor(r.auto);
+    const fte = r.fuente || (ent.ck[i] && ent.ck[i].fuente) || '';
+    const url = fte ? FUENTES_URL[fte] : null;
+    return `<tr class="dg-g-fila${val ? ' lleno' : ''}" data-ent="${esc(ent.id)}" data-i="${i}" data-j="${j}">
+      <td class="dg-g-req">${esc(r.t)}</td>
+      <td class="dg-g-val">
+        <input type="text" class="dg-g-in" data-ent="${esc(ent.id)}" data-i="${i}" data-j="${j}"
+          value="${esc(val)}" placeholder="…">
+        ${auto ? `<button type="button" class="dg-g-auto" data-ent="${esc(ent.id)}" data-i="${i}" data-j="${j}"
+            data-v="${esc(auto.v)}" title="Lo tenemos en la base nacional: ${esc(auto.t)}">
+            <i data-lucide="database" class="ic"></i>${esc(auto.v)}</button>` : ''}
+      </td>
+      <td class="dg-g-fte">${url
+        ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(fte)}</a>`
+        : esc(fte || '—')}</td>
+    </tr>`;
+  }
+  // El grid de un entregable: una franja por sub-tema numerado y debajo sus filas.
+  function gridHTML(ent) {
+    const bloques = ent.ck.map((item, i) => {
+      const reqs = requisitos(ent, i);
+      const on = marcado(ent.id, i);
+      const n = llenas(ent, i);
+      const cab = `<tr class="dg-g-sub${on ? ' on' : ''}" data-sub="${esc(ent.id)}|${i}">
+        <td colspan="3">
+          <label class="dg-g-sublbl">
+            <input type="checkbox" class="dg-g-ck" data-ent="${esc(ent.id)}" data-i="${i}"${on ? ' checked' : ''}>
+            <span class="dg-sub-n">${esc(numItem(ent, i))}</span>
+            <span class="dg-sub-txt">${esc(item.t)}</span>
+          </label>
+          <span class="dg-g-cont${reqs.length && n === reqs.length ? ' full' : ''}">${n}/${reqs.length || '—'}</span>
+        </td></tr>`;
+      const filas = reqs.length
+        ? reqs.map((r, j) => filaHTML(ent, i, j, r)).join('')
+        : `<tr class="dg-g-fila"><td colspan="3" class="hint">Sin lista de datos definida para este punto.</td></tr>`;
+      return cab + filas;
+    }).join('');
+    return `<table class="dg-grid">
+      <thead><tr><th>Información requerida</th><th>Dato o hallazgo</th><th>Fuente</th></tr></thead>
+      <tbody>${bloques}</tbody></table>`;
   }
   function entregableHTML(eje, ent) {
-    const items = ent.ck.map((item, i) => itemHTML(ent, i, item)).join('');
-    const ae = avanceEntregable(ent);
-    const claveDev = ent.id + ':dev';
-    const openDev = abierto(claveDev);
-    const sueltas = fuentesHTML(fuentesSueltas(ent), false);
-    const tieneDev = !!(desarrollo(ent, 'base') || desarrollo(ent, 'analisis') || nota(ent.id));
+    const rutasHTML = fuentesHTML(ent, false);
     return `<div class="dg-ent" data-ent="${esc(ent.id)}">
-      <div class="dg-ent-h"><span class="dg-code">${esc(ent.id)}</span><h3>${esc(ent.t)}</h3>
-        <span class="dg-ent-av rgs ${dotClase(ae)}" data-av="${esc(ent.id)}">${ae.hechos}/${ae.total}</span></div>
+      <div class="dg-ent-h"><span class="dg-code">${esc(ent.id)}</span><h3>${esc(ent.t)}</h3></div>
       <p class="dg-desc">${esc(ent.desc)}</p>
       <p class="dg-fund"><i data-lucide="scale" class="ic"></i>${esc(ent.fundamento)}</p>
-      <ul class="dg-subs">${items}</ul>
-      ${sueltas}
-      <div class="dg-extra${openDev ? ' open' : ''}">
-        <button type="button" class="dg-extra-t" data-abrir="${esc(claveDev)}" aria-expanded="${openDev}">
-          <i data-lucide="file-text" class="ic"></i><span>Desarrollo técnico y notas de ${esc(ent.id)}</span>
-          ${tieneDev ? '<span class="dg-marca"><i data-lucide="pencil" class="ic"></i>con texto</span>' : ''}
-          <i data-lucide="chevron-right" class="ic dg-chev"></i>
-        </button>
-        <div class="dg-extra-b"${openDev ? '' : ' hidden'}>
-          <label class="dg-notas-l">Notas y hallazgos de este entregable
-            <textarea class="dg-notas" data-ent="${esc(ent.id)}" rows="2"
-              placeholder="Lo que ya se sabe o se encontró para este entregable…">${esc(nota(ent.id))}</textarea>
-          </label>
-          <div class="dg-dev">
-            <label class="dg-notas-l">Información base y cartográfica
-              <textarea class="dg-dev-f" data-ent="${esc(ent.id)}" data-campo="base" rows="5"
-                placeholder="Qué fuentes y capas cartográficas responden a este entregable, por subtema…">${esc(desarrollo(ent, 'base'))}</textarea>
-            </label>
-            <label class="dg-notas-l">Análisis para el ordenamiento territorial
-              <textarea class="dg-dev-f" data-ent="${esc(ent.id)}" data-campo="analisis" rows="5"
-                placeholder="Qué implica esta información para la propuesta del plan regulador…">${esc(desarrollo(ent, 'analisis'))}</textarea>
-            </label>
-          </div>
-        </div>
+      ${gridHTML(ent)}
+      ${rutasHTML}
+      <label class="dg-notas-l">Notas y hallazgos de este entregable
+        <textarea class="dg-notas" data-ent="${esc(ent.id)}" rows="2"
+          placeholder="Lo que ya se sabe o se encontró para este entregable…">${esc(nota(ent.id))}</textarea>
+      </label>
+      <div class="dg-dev">
+        <h4><i data-lucide="file-text" class="ic"></i>Desarrollo técnico</h4>
+        <label class="dg-notas-l">Información base y cartográfica
+          <textarea class="dg-dev-f" data-ent="${esc(ent.id)}" data-campo="base" rows="5"
+            placeholder="Qué fuentes y capas cartográficas responden a este entregable, por subtema…">${esc(desarrollo(ent, 'base'))}</textarea>
+        </label>
+        <label class="dg-notas-l">Análisis para el ordenamiento territorial
+          <textarea class="dg-dev-f" data-ent="${esc(ent.id)}" data-campo="analisis" rows="5"
+            placeholder="Qué implica esta información para la propuesta del plan regulador…">${esc(desarrollo(ent, 'analisis'))}</textarea>
+        </label>
       </div>
     </div>`;
   }
@@ -464,47 +467,47 @@
         <div class="rg-leg"><i>${esc(eje.fundamento)}</i></div>
         <div class="dg-fuentes">${eje.fuentes.map((f) => `<span class="chip">${esc(f)}</span>`).join('')}</div>
         <div class="dg-prog"><div class="rg-prog-bar"><span style="width:${pct}%"></span></div>
-          <span class="dg-prog-txt">${a.hechos} de ${a.total} conseguido${a.total === 1 ? '' : 's'} (${pct} %)</span>
-          <button type="button" class="btn dg-desplegar" id="dgDesplegar"><i data-lucide="chevrons-up-down" class="ic"></i>Desplegar / plegar todo</button></div>
+          <span class="dg-prog-txt">${a.hechos} de ${a.total} conseguido${a.total === 1 ? '' : 's'} (${pct} %)</span></div>
       </header>
       <div class="rg-body">
         ${eje.entregables.map((ent) => entregableHTML(eje, ent)).join('')}
         ${sintesisHTML(eje)}
       </div>`;
-    main.querySelectorAll('input.dg-sub-ck').forEach((cb) => {
+    main.querySelectorAll('input.dg-g-ck').forEach((cb) => {
       cb.onchange = () => {
         marcar(cb.dataset.ent, +cb.dataset.i, cb.checked);
-        cb.closest('.dg-sub').classList.toggle('hecho', cb.checked);
-        const ent = eje.entregables.find((x) => x.id === cb.dataset.ent);
-        const av = main.querySelector(`[data-av="${cb.dataset.ent}"]`);
-        if (ent && av) { const ae = avanceEntregable(ent); av.textContent = `${ae.hechos}/${ae.total}`; av.className = `dg-ent-av rgs ${dotClase(ae)}`; }
+        cb.closest('.dg-g-sub').classList.toggle('on', cb.checked);
         actualizarProgreso(eje);
         renderSide();
       };
     });
-    // Desplegar / plegar un sub-ítem o la sección de desarrollo, sin repintar todo el panel.
-    main.querySelectorAll('[data-abrir]').forEach((b) => {
-      b.onclick = () => {
-        const clave = b.dataset.abrir, abrir = b.getAttribute('aria-expanded') !== 'true';
-        b.setAttribute('aria-expanded', abrir);
-        const caja = b.closest('.dg-sub, .dg-extra');
-        caja.classList.toggle('open', abrir);
-        const cuerpo = caja.querySelector('.dg-sub-body, .dg-extra-b');
-        if (cuerpo) cuerpo.toggleAttribute('hidden', !abrir);
-        setAbierto(clave, abrir);
-      };
-    });
-    const btnTodo = main.querySelector('#dgDesplegar');
-    if (btnTodo) btnTodo.onclick = () => {
-      const hayCerrado = eje.entregables.some((ent) => ent.ck.some((_, i) => !abierto(numItem(ent, i))));
-      eje.entregables.forEach((ent) => ent.ck.forEach((_, i) => setAbierto(numItem(ent, i), hayCerrado)));
-      render();
-    };
-    main.querySelectorAll('.dg-dato-input').forEach((inp) => {
+    // Cada celda del grid se guarda sola mientras se escribe.
+    main.querySelectorAll('.dg-g-in').forEach((inp) => {
       let t = null;
       inp.oninput = () => {
+        const fila = inp.closest('.dg-g-fila');
+        fila.classList.toggle('lleno', !!inp.value);
+        const auto = fila.querySelector('.dg-g-auto');
+        if (auto) auto.hidden = !!inp.value;
         clearTimeout(t);
-        t = setTimeout(() => setDato(inp.dataset.ent, +inp.dataset.i, inp.value), 250);
+        t = setTimeout(() => {
+          setGCelda(inp.dataset.ent, +inp.dataset.i, +inp.dataset.j, inp.value);
+          const ent = eje.entregables.find((x) => x.id === inp.dataset.ent);
+          const cont = fila.closest('tbody').querySelector(`.dg-g-sub[data-sub="${inp.dataset.ent}|${inp.dataset.i}"] .dg-g-cont`);
+          if (ent && cont) {
+            const reqs = requisitos(ent, +inp.dataset.i), n = llenas(ent, +inp.dataset.i);
+            cont.textContent = `${n}/${reqs.length || '—'}`;
+            cont.classList.toggle('full', reqs.length && n === reqs.length);
+          }
+        }, 250);
+      };
+    });
+    // "Lo tenemos en la base nacional": pasa el valor a la celda de un clic.
+    main.querySelectorAll('.dg-g-auto').forEach((b) => {
+      b.onclick = () => {
+        const inp = b.closest('.dg-g-val').querySelector('.dg-g-in');
+        inp.value = b.dataset.v;
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
       };
     });
     main.querySelectorAll('textarea.dg-notas').forEach((t) => {
@@ -603,18 +606,26 @@
     </div>`;
   }
   function entregablePdfHTML(ent) {
+    // En el PDF el grid sale como tabla: cada sub-tema con sus datos y lo que ya se consolidó.
     const items = ent.ck.map((item, i) => {
-      const val = dato(ent.id, i);
-      const detalle = val
-        ? `<div class="dg-pdf-dato">${esc(item.fuente ? item.fuente + ': ' : 'Dato: ')}${esc(val)}</div>`
+      const reqs = requisitos(ent, i);
+      const legacy = dato(ent.id, i);
+      const cab = `<tr class="dg-pdf-sub"><td colspan="3">
+        <b>${esc(numItem(ent, i))}</b> ${esc(item.t)}${marcado(ent.id, i) ? ' ✓' : ''}${legacy ? ` · ${esc(legacy)}` : ''}</td></tr>`;
+      const filas = reqs.length
+        ? reqs.map((r, j) => {
+            const v = gCelda(ent.id, i, j);
+            return `<tr><td>${esc(r.t)}</td><td>${v ? esc(v) : '<span class="rna">Por conseguir</span>'}</td>
+              <td>${esc(r.fuente || item.fuente || '—')}</td></tr>`;
+          }).join('')
         : '';
-      const tablas = fuentesHTML(fuentesDeItem(ent, i), true);
-      return `<li class="${marcado(ent.id, i) ? 'si' : 'no'}">
-      <i data-lucide="${marcado(ent.id, i) ? 'check' : 'circle-dashed'}" class="ic"></i>
-      <span><b class="dg-pdf-num">${esc(numItem(ent, i))}</b> ${esc(item.t)}${detalle}${tablas}</span></li>`;
+      return cab + filas;
     }).join('');
+    const gridPdf = `<div class="rg-tw"><table class="rg-tbl dg-pdf-grid">
+      <thead><tr><th>Información requerida</th><th>Dato o hallazgo</th><th>Fuente</th></tr></thead>
+      <tbody>${items}</tbody></table></div>`;
     const notaHTML = nota(ent.id) ? `<p class="rg-p dg-pdf-nota">${esc(nota(ent.id)).replace(/\n/g, '<br>')}</p>` : '';
-    const rutasHTML = fuentesHTML(fuentesSueltas(ent), true);
+    const rutasHTML = fuentesHTML(ent, true);
     const base = desarrollo(ent, 'base'), analisis = desarrollo(ent, 'analisis');
     const devHTML = (base || analisis) ? `<div class="dg-pdf-dev">
       <div class="rg-cap"><span>Desarrollo técnico</span>${esc(ent.t)}</div>
@@ -625,7 +636,7 @@
       <div class="rg-art"><span class="dg-code">${esc(ent.id)}</span>${esc(ent.t)}</div>
       <p class="rg-p">${esc(ent.desc)}</p>
       <p class="dg-pdf-fund">${esc(ent.fundamento)}</p>
-      <ul class="dg-pdf-ck">${items}</ul>
+      ${gridPdf}
       ${notaHTML}
       ${rutasHTML}
       ${devHTML}

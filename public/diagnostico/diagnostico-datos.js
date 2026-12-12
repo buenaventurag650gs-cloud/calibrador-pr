@@ -236,3 +236,380 @@ window.DIAG_SINTESIS_CAMPOS = [
   { id: 'necesidades', t: 'Necesidades', hint: 'Requerimientos indispensables para el desarrollo territorial.' },
   { id: 'impactos', t: 'Impactos', hint: 'Consecuencias positivas y negativas del uso y ocupación del territorio.' }
 ];
+
+/* ───────────────────────────────────────────────────────────────────────────
+   GRID DE INFORMACIÓN REQUERIDA POR SUB-TEMA
+   La clave es el número del sub-tema: 'DAE-001.1' es el primer punto del
+   checklist del DAE-001. Cada fila es un dato concreto que hay que conseguir
+   para poder redactar ese sub-tema; el archivo se va populando conforme se
+   consolida la información. 'auto' indica de qué fuente nacional sale solo:
+   'id-de-fuente|texto que aparece en el resumen de esa fuente'.
+   La referencia de contenido es el MAPRIOT y los informes de eje ya entregados.
+   ─────────────────────────────────────────────────────────────────────────── */
+window.DIAG_REQ = {
+  /* ── DAE-001 Diagnóstico de Población ───────────────────────────────── */
+  'DAE-001.1': [
+    { t: 'Población total del cantón y año del dato', auto: 'ccss-poblacion-distrito|habitantes' },
+    { t: 'Población por distrito, en personas' },
+    { t: 'Peso de cada distrito sobre el total del cantón (%)' },
+    { t: 'Distrito cabecera y su peso relativo' },
+    { t: 'Distritos creados después del censo, sin dato censal propio' }
+  ],
+  'DAE-001.2': [
+    { t: 'Población proyectada al año horizonte del plan regulador' },
+    { t: 'Serie de proyección por distrito (quinquenios)' },
+    { t: 'Supuesto de crecimiento con que se hizo la proyección' },
+    { t: 'Institución y año de la proyección usada' }
+  ],
+  'DAE-001.3': [
+    { t: 'Población por grupo de edad (tabla)' },
+    { t: 'Población por sexo y por distrito' },
+    { t: 'Porcentaje de personas de 65 años y más', auto: 'ccss-estructura-edad|65' },
+    { t: 'Relación de dependencia (menores de 15 y mayores de 64 por cada 100 en edad de trabajar)' },
+    { t: 'Grupo de edad más numeroso y lectura para servicios' }
+  ],
+  'DAE-001.4': [
+    { t: 'Población en zona urbana (personas y %)' },
+    { t: 'Población en zona rural (personas y %)' },
+    { t: 'Distritos con predominio urbano y con predominio rural' },
+    { t: 'Implicación para la prestación diferenciada de servicios' }
+  ],
+  'DAE-001.5': [
+    { t: 'Tasa de crecimiento promedio anual del cantón (período intercensal)', auto: 'ccss-poblacion-distrito|crecimiento' },
+    { t: 'Tasa de la provincia y del país, para comparar' },
+    { t: 'Nacimientos y defunciones: tasas brutas por cada 1 000 habitantes' },
+    { t: 'Saldo migratorio neto del cantón' },
+    { t: 'Explicación de la tendencia (fecundidad, envejecimiento, migración)' }
+  ],
+  'DAE-001.6': [
+    { t: 'Delitos más frecuentes reportados en el cantón' },
+    { t: 'Factores de riesgo social señalados por el MSP' },
+    { t: 'Factores de riesgo que dependen del espacio público (alumbrado, espacios perdidos)' },
+    { t: 'Comparación con cantones vecinos o con el promedio nacional' }
+  ],
+
+  /* ── DAE-002 Análisis Cultural y Social ─────────────────────────────── */
+  'DAE-002.1': [
+    { t: 'Calendario de fiestas patronales, ferias y actividades comunales' },
+    { t: 'Manifestaciones declaradas Patrimonio Cultural Inmaterial presentes en el cantón' },
+    { t: 'Saberes tradicionales y oficios ligados a la actividad productiva local' },
+    { t: 'Gastronomía tradicional del cantón' },
+    { t: 'Grupos y personas portadoras de tradición' }
+  ],
+  'DAE-002.2': [
+    { t: 'Sitios arqueológicos registrados (cantidad y ubicación)' },
+    { t: 'Bienes Inmuebles de Interés Cultural declarados (lista y declaratoria)' },
+    { t: 'Inmuebles de valor histórico sin declaratoria' },
+    { t: 'Estado de conservación de los bienes identificados' },
+    { t: 'Paisajes culturales e infraestructura histórica (ferrocarril, ingenios, trapiches)' }
+  ],
+  'DAE-002.3': [
+    { t: 'Tabla de actores y su rol en el territorio' },
+    { t: 'Instrumentos locales vigentes (política cultural, plan de desarrollo, programa de gobierno)' },
+    { t: 'Asociaciones de desarrollo integral activas por comunidad' },
+    { t: 'Organizaciones productivas, cooperativas y empresas de peso en el cantón' },
+    { t: 'Instituciones nacionales con presencia o competencia en el cantón' }
+  ],
+  'DAE-002.4': [
+    { t: 'Territorios indígenas dentro de los límites del cantón (sí o no)' },
+    { t: 'Territorios indígenas colindantes y relación con el cantón' },
+    { t: 'Población indígena registrada en el cantón' },
+    { t: 'Medidas de protección aplicables (Ley 6703 y procedimiento del Museo Nacional)' }
+  ],
+  'DAE-002.5': [
+    { t: 'Distritos y principales centros poblados' },
+    { t: 'Organizaciones comunales por comunidad (ADI, ASADAS, juntas, comités)' },
+    { t: 'Hogares con al menos una Necesidad Básica Insatisfecha, por distrito (%)' },
+    { t: 'Índice de Desarrollo Humano cantonal y posición en el país' },
+    { t: 'Escolaridad promedio, alfabetización y asistencia educativa' },
+    { t: 'Viviendas ocupadas, desocupadas y promedio de ocupantes' }
+  ],
+
+  /* ── DAE-003 Uso Actual del Suelo ───────────────────────────────────── */
+  'DAE-003.1': [
+    { t: 'Superficie por categoría de uso (hectáreas y % del cantón)' },
+    { t: 'Capa cartográfica usada, su fuente y su año' },
+    { t: 'Escala de mapeo y unidad mínima cartografiada' },
+    { t: 'Verificación de campo realizada (fecha y cobertura)' }
+  ],
+  'DAE-003.2': [
+    { t: 'Áreas Silvestres Protegidas en el cantón (nombre, categoría, superficie)' },
+    { t: 'Patrimonio Natural del Estado identificado' },
+    { t: 'Zona Marítimo Terrestre, si el cantón es costero' },
+    { t: 'Corredores biológicos y otras figuras de manejo' }
+  ],
+  'DAE-003.3': [
+    { t: 'Áreas de protección de ríos, quebradas y nacientes (Ley Forestal, art. 33)' },
+    { t: 'Amenazas naturales identificadas por la CNE (inundación, deslizamiento, otras)' },
+    { t: 'Terrenos con pendiente mayor al 30 %' },
+    { t: 'Población y viviendas ubicadas en áreas de amenaza' }
+  ],
+  'DAE-003.4': [
+    { t: 'Superficie urbana por período (dos o más cortes de tiempo)' },
+    { t: 'Dirección predominante del crecimiento' },
+    { t: 'Densidad de vivienda por zona (viviendas por hectárea)' },
+    { t: 'Vacíos urbanos y terrenos subutilizados dentro del área consolidada' }
+  ],
+  'DAE-003.5': [
+    { t: 'Zonas homogéneas de la plataforma de valores (Hacienda, ONT)' },
+    { t: 'Valor por metro cuadrado en cada zona' },
+    { t: 'Año de la plataforma de valores vigente' },
+    { t: 'Variación del valor respecto a la plataforma anterior' }
+  ],
+
+  /* ── DAE-004 Asentamientos Informales ───────────────────────────────── */
+  'DAE-004.1': [
+    { t: 'Cantidad de asentamientos informales o irregulares' },
+    { t: 'Ubicación de cada uno (distrito y referencia cartográfica)' },
+    { t: 'Área ocupada por asentamiento (hectáreas)' },
+    { t: 'Antigüedad aproximada del asentamiento' },
+    { t: 'Condición de la tenencia del terreno (precario, posesión, propietario)' }
+  ],
+  'DAE-004.2': [
+    { t: 'Familias por asentamiento' },
+    { t: 'Personas estimadas por asentamiento' },
+    { t: 'Viviendas y condición constructiva predominante' },
+    { t: 'Hacinamiento (personas por dormitorio)' }
+  ],
+  'DAE-004.3': [
+    { t: 'Acceso a agua potable (tipo de conexión y cobertura)' },
+    { t: 'Acceso a electricidad' },
+    { t: 'Solución de saneamiento (alcantarillado, tanque séptico, ninguna)' },
+    { t: 'Servicio de recolección de residuos' },
+    { t: 'Acceso vial y condición de las vías internas' }
+  ],
+  'DAE-004.4': [
+    { t: 'Ocupación e ingresos predominantes de los hogares' },
+    { t: 'Hogares con Necesidades Básicas Insatisfechas' },
+    { t: 'Programas sociales e instituciones presentes (IMAS, BANHVI, otros)' },
+    { t: 'Exposición del asentamiento a amenazas naturales' }
+  ],
+
+  /* ── DAE-005 Renovación Urbana ──────────────────────────────────────── */
+  'DAE-005.1': [
+    { t: 'Lista de áreas o inmuebles con potencial de renovación (ubicación y área)' },
+    { t: 'Condición actual de cada uno (baldío, subutilizado, deteriorado, abandonado)' },
+    { t: 'Propietario: público o privado' },
+    { t: 'Uso previo y causa del deterioro o del abandono' }
+  ],
+  'DAE-005.2': [
+    { t: 'Declaratoria patrimonial sobre el inmueble o el área' },
+    { t: 'Afectaciones urbanísticas (retiros, alineamientos, derechos de vía)' },
+    { t: 'Limitaciones registrales, litigios o gravámenes conocidos' },
+    { t: 'Normativa municipal aplicable al área' }
+  ],
+  'DAE-005.3': [
+    { t: 'Disponibilidad de agua potable y capacidad remanente' },
+    { t: 'Disponibilidad de alcantarillado sanitario' },
+    { t: 'Disponibilidad eléctrica y de alumbrado público' },
+    { t: 'Accesibilidad vial y transporte público cercano' }
+  ],
+
+  /* ── DAE-006 Circulación y Transporte ───────────────────────────────── */
+  'DAE-006.1': [
+    { t: 'Kilómetros de red vial nacional por ruta', auto: 'mopt-red-vial-nacional|Kilómetros' },
+    { t: 'Kilómetros de red vial cantonal y su clasificación' },
+    { t: 'Estado del pavimento de la red nacional', auto: 'lanamme-puentes-rvn|Puentes' },
+    { t: 'Puentes y pasos de agua, con su condición' },
+    { t: 'Vías sin pavimentar y comunidades con acceso limitado' }
+  ],
+  'DAE-006.2': [
+    { t: 'Rutas de transporte público que sirven el cantón', auto: 'aresep-rutas-bus|Ramales' },
+    { t: 'Empresas operadoras y su concesión', auto: 'aresep-rutas-bus|Operadores' },
+    { t: 'Frecuencias y horarios de las rutas principales' },
+    { t: 'Ubicación de las paradas y su condición (caseta, señalización)' },
+    { t: 'Comunidades sin servicio de transporte público' }
+  ],
+  'DAE-006.3': [
+    { t: 'Terminales de buses: ubicación, capacidad y condición' },
+    { t: 'Paradas de taxi autorizadas y cantidad de unidades' },
+    { t: 'Servicios informales o de plataforma identificados' },
+    { t: 'Estacionamientos públicos y privados en el centro urbano' }
+  ],
+  'DAE-006.4': [
+    { t: 'Tránsito promedio diario (TPD) en los puntos clave' },
+    { t: 'Horas pico y sentido predominante del flujo' },
+    { t: 'Intersecciones y tramos con conflicto o congestión' },
+    { t: 'Siniestralidad vial registrada (sitios y severidad)' },
+    { t: 'Aceras, ciclovías y condiciones de movilidad peatonal' }
+  ],
+
+  /* ── DAE-007 Servicios Públicos ─────────────────────────────────────── */
+  'DAE-007.1': [
+    { t: 'Operadores del acueducto en el cantón (AyA, ASADAS, municipal)' },
+    { t: 'Abonados y cobertura de la población (%)' },
+    { t: 'Fuentes de agua y caudal concesionado' },
+    { t: 'Capacidad remanente del sistema y zonas con racionamiento' },
+    { t: 'Calidad del agua suministrada (potable o no potable)' }
+  ],
+  'DAE-007.2': [
+    { t: 'Cobertura de alcantarillado sanitario (%)' },
+    { t: 'Planta de tratamiento: existencia, capacidad y estado' },
+    { t: 'Porcentaje de viviendas con tanque séptico' },
+    { t: 'Sistema de drenaje pluvial y puntos de inundación' }
+  ],
+  'DAE-007.3': [
+    { t: 'Cantidad y ubicación de hidrantes' },
+    { t: 'Cumplimiento de la separación exigida por el Cuerpo de Bomberos' },
+    { t: 'Zonas urbanas sin cobertura de hidrantes' },
+    { t: 'Presión disponible en la red para combate de incendios' }
+  ],
+  'DAE-007.4': [
+    { t: 'Cobertura del servicio de recolección (%) y frecuencia' },
+    { t: 'Toneladas recolectadas por mes' },
+    { t: 'Sitio de disposición final y su condición legal' },
+    { t: 'Programa de separación y reciclaje (Ley 8839)' },
+    { t: 'Comunidades sin servicio y prácticas de disposición informal' }
+  ],
+  'DAE-007.5': [
+    { t: 'Empresa distribuidora y porcentaje del territorio que atiende', auto: 'aresep-electricidad|' },
+    { t: 'Cobertura eléctrica de las viviendas (%)' },
+    { t: 'Alumbrado público: cobertura y estado' },
+    { t: 'Capacidad de la red para nuevos desarrollos' }
+  ],
+
+  /* ── DAE-008 Servicios Comunales ────────────────────────────────────── */
+  'DAE-008.1': [
+    { t: 'Inventario de parques, plazas y áreas verdes (ubicación y área)' },
+    { t: 'Metros cuadrados de área verde por habitante' },
+    { t: 'Estado y equipamiento de cada espacio' },
+    { t: 'Accesibilidad universal de los espacios públicos' },
+    { t: 'Comunidades sin espacio público cercano' }
+  ],
+  'DAE-008.2': [
+    { t: 'Sedes de salud de la CCSS en el cantón', auto: 'ccss-sedes-salud|Sedes' },
+    { t: 'Hospitales y áreas de salud que atienden el cantón', auto: 'ccss-sedes-salud|Áreas' },
+    { t: 'Centros educativos por nivel (preescolar, primaria, secundaria)' },
+    { t: 'Matrícula y capacidad de los centros educativos' },
+    { t: 'Radios de cobertura y comunidades mal servidas' }
+  ],
+  'DAE-008.3': [
+    { t: 'Instalaciones deportivas (canchas, gimnasios, polideportivos)' },
+    { t: 'Salones comunales y su administración' },
+    { t: 'Estado de las instalaciones y uso actual' },
+    { t: 'Comité cantonal de deportes y su programación' }
+  ],
+  'DAE-008.4': [
+    { t: 'Bibliotecas públicas y su ubicación' },
+    { t: 'Museos, casas de la cultura y centros culturales' },
+    { t: 'Programación cultural permanente' },
+    { t: 'Entidad que administra cada espacio' }
+  ],
+  'DAE-008.5': [
+    { t: 'Mercado municipal: ubicación, puestos y condición' },
+    { t: 'Ferias del agricultor: sitio, días y cantidad de puestos' },
+    { t: 'CEN-CINAI y centros de cuido (ubicación y capacidad)' },
+    { t: 'Demanda no cubierta de servicios de cuido' }
+  ],
+
+  /* ── DAE-009 Espacios para Comercio al Aire Libre ───────────────────── */
+  'DAE-009.1': [
+    { t: 'Espacios públicos usados hoy para comercio (ubicación y uso)' },
+    { t: 'Espacios aptos no utilizados' },
+    { t: 'Días y frecuencia de la actividad comercial' },
+    { t: 'Cantidad de vendedores que participan' }
+  ],
+  'DAE-009.2': [
+    { t: 'Área disponible de cada espacio (m²)' },
+    { t: 'Puestos que admite y área por puesto' },
+    { t: 'Aforo estimado de visitantes' },
+    { t: 'Estacionamiento disponible en el entorno' }
+  ],
+  'DAE-009.3': [
+    { t: 'Reglamento municipal de ventas estacionarias o ambulantes' },
+    { t: 'Patentes y permisos requeridos' },
+    { t: 'Afectaciones sobre el espacio público usado' },
+    { t: 'Conflictos de uso con tránsito, peatones o vecinos' }
+  ],
+  'DAE-009.4': [
+    { t: 'Disponibilidad de agua potable en el sitio' },
+    { t: 'Disponibilidad de electricidad' },
+    { t: 'Servicios sanitarios accesibles' },
+    { t: 'Manejo de residuos durante la actividad' }
+  ],
+
+  /* ── DAE-010 Diagnóstico Económico ──────────────────────────────────── */
+  'DAE-010.1': [
+    { t: 'Principales actividades productivas por sector (primario, secundario, terciario)' },
+    { t: 'Empresas por tamaño (micro, pequeña, mediana, grande)' },
+    { t: 'Patentes municipales activas por actividad' },
+    { t: 'Actividades emergentes y en declive' }
+  ],
+  'DAE-010.2': [
+    { t: 'Superficie destinada a uso industrial, comercial y agropecuario' },
+    { t: 'Ubicación de las concentraciones de actividad' },
+    { t: 'Zonas francas, parques industriales o agroindustrias de peso' },
+    { t: 'Relación entre las áreas productivas y las vías principales' }
+  ],
+  'DAE-010.3': [
+    { t: 'Valor del suelo urbano por zona homogénea (₡/m²)' },
+    { t: 'Valor del suelo rural por zona homogénea (₡/m²)' },
+    { t: 'Zonas de mayor y menor valor del cantón' },
+    { t: 'Fuente y año de los valores usados' }
+  ],
+  'DAE-010.4': [
+    { t: 'Cantidad de fincas y tamaño promedio' },
+    { t: 'Tenencia de la tierra (propia, arrendada, en posesión)' },
+    { t: 'Transacciones y tendencia reciente del mercado' },
+    { t: 'Fraccionamiento de fincas y presión de urbanización' }
+  ],
+  'DAE-010.5': [
+    { t: 'Población económicamente activa del cantón' },
+    { t: 'Tasa de ocupación y tasa de desempleo' },
+    { t: 'Ocupación por rama de actividad' },
+    { t: 'Empleo formal registrado (patronos y trabajadores asegurados)' },
+    { t: 'Población que trabaja fuera del cantón' }
+  ],
+
+  /* ── DAE-011 Político Institucional ─────────────────────────────────── */
+  'DAE-011.1': [
+    { t: 'Instituciones públicas con competencia en el territorio y qué les corresponde' },
+    { t: 'Concejos municipales de distrito, si existen' },
+    { t: 'Federación o liga de municipalidades a la que pertenece el cantón' },
+    { t: 'Traslape de competencias detectado' }
+  ],
+  'DAE-011.2': [
+    { t: 'Personal técnico municipal por área (planificación, catastro, ingeniería)' },
+    { t: 'Presupuesto municipal e ingresos propios' },
+    { t: 'Plataformas y herramientas disponibles (SIG, catastro digital, trámites en línea)' },
+    { t: 'Experiencia previa de la municipalidad en planificación territorial' }
+  ],
+  'DAE-011.3': [
+    { t: 'Plan de desarrollo humano local vigente' },
+    { t: 'Políticas y planes nacionales que afectan el cantón (PNDU, planes regionales)' },
+    { t: 'Planes sectoriales con incidencia territorial' },
+    { t: 'Proyectos de inversión pública previstos en el cantón' }
+  ],
+  'DAE-011.4': [
+    { t: 'Convenios vigentes con instituciones nacionales o universidades' },
+    { t: 'Comisiones y espacios de coordinación interinstitucional (CCCI y otros)' },
+    { t: 'Relación de trabajo con INVU, SETENA y demás entes revisores' },
+    { t: 'Mecanismos de participación ciudadana establecidos' }
+  ],
+
+  /* ── DAE-012 Análisis Legal ─────────────────────────────────────────── */
+  'DAE-012.1': [
+    { t: 'Leyes nacionales aplicables al territorio (Planificación Urbana, Forestal, Orgánica del Ambiente, Patrimonio)' },
+    { t: 'Decretos y reglamentos nacionales que condicionan el plan' },
+    { t: 'Normativa del INVU vigente para planes reguladores' },
+    { t: 'Normativa ambiental aplicable al procedimiento (SETENA)' }
+  ],
+  'DAE-012.2': [
+    { t: 'Plan regulador vigente, con su fecha de publicación' },
+    { t: 'Reglamentos municipales de construcción y fraccionamiento' },
+    { t: 'Reglamento de patentes y otros aplicables al uso del suelo' },
+    { t: 'Reglamentos desactualizados o en contradicción con la ley' }
+  ],
+  'DAE-012.3': [
+    { t: 'Votos de la Sala Constitucional aplicables al cantón o a la materia' },
+    { t: 'Resoluciones del Tribunal Contencioso Administrativo relevantes' },
+    { t: 'Criterios de la Procuraduría General de la República aplicables' },
+    { t: 'Precedentes sobre conflictos de uso del suelo en el cantón' }
+  ],
+  'DAE-012.4': [
+    { t: 'Leyes o decretos específicos para este territorio' },
+    { t: 'Declaratorias que afectan el cantón (ZMT, patrimonio, áreas protegidas)' },
+    { t: 'Limitaciones registrales de alcance cantonal' },
+    { t: 'Conflictos de límites cantonales o distritales pendientes' }
+  ]
+};

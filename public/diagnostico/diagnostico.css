@@ -27,41 +27,43 @@
 .dg-fund{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);margin:0 0 12px}
 .dg-fund .ic{width:13px;height:13px;flex:0 0 auto}
 
-/* Sub-ítems numerados (001.1, 001.2…) que se despliegan: la estructura queda siempre completa
-   y cada punto muestra su información solo al abrirlo. */
-.dg-ent-av{margin-left:auto;font-size:12px}
-.dg-subs{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
-.dg-sub{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
-.dg-sub.open{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.dg-sub-h{display:flex;align-items:center;gap:8px;padding:2px 8px 2px 10px}
-.dg-sub-ck{flex:0 0 auto;margin:0}
-.dg-sub-t{flex:1;min-width:0;display:flex;align-items:center;gap:9px;border:0;background:none;text-align:left;cursor:pointer;padding:8px 0;font:inherit;color:var(--ink)}
-.dg-sub-n{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--accent-text);background:var(--accent-soft);border-radius:5px;padding:2px 7px;font-variant-numeric:tabular-nums}
-.dg-sub-txt{flex:1;min-width:0;font-size:13px;line-height:1.4}
-.dg-sub.hecho .dg-sub-txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--ok)}
-.dg-sub-marcas{display:flex;gap:5px;flex:0 0 auto}
-.dg-marca{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px;white-space:nowrap}
-.dg-marca .ic{width:11px;height:11px}
-.dg-marca.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
-.dg-chev{flex:0 0 auto;width:16px;height:16px;color:var(--muted);transition:transform .15s}
-.dg-sub.open .dg-chev,.dg-extra.open .dg-chev{transform:rotate(90deg)}
-.dg-sub-body{padding:4px 14px 14px 40px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:10px}
-.dg-sub-body[hidden],.dg-extra-b[hidden]{display:none}
-.dg-sub-fuente{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);padding-top:8px}
-.dg-sub-vacio{margin:8px 0 0}
-.dg-desplegar{margin-left:auto;font-size:12px;padding:5px 10px}
-
-.dg-extra{border:1px dashed var(--line);border-radius:10px;margin-top:6px}
-.dg-extra-t{width:100%;display:flex;align-items:center;gap:8px;border:0;background:none;cursor:pointer;padding:9px 12px;font:600 12.5px var(--f-body,inherit);color:var(--ink);text-align:left}
-.dg-extra-t span:first-of-type{flex:1}
-.dg-extra-t .ic{width:14px;height:14px}
-.dg-extra-b{padding:0 14px 14px}
-.dg-fuente-tag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:2px 8px;white-space:nowrap;text-decoration:none}
-.dg-fuente-tag .ic{width:11px;height:11px;flex:0 0 auto}
-.dg-fuente-tag:hover{filter:brightness(0.95)}
-.dg-dato-input{width:100%;max-width:520px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12.5px;font-family:inherit;color:var(--ink);background:var(--bg)}
-.dg-dato-input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
-.dg-pdf-num{color:#1f4e79}
+/* Grid de información requerida: una franja por sub-tema numerado (001.1, 001.2…)
+   y debajo las filas con el dato que hace falta y la celda donde se va populando. */
+.dg-grid{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.dg-grid col{width:auto}
+.dg-grid th{background:var(--accent-soft);color:var(--accent-text);font-size:11px;font-weight:800;
+  letter-spacing:.04em;text-transform:uppercase;text-align:left;padding:7px 10px;border:1px solid var(--line)}
+.dg-grid th:nth-child(1){width:42%}
+.dg-grid th:nth-child(2){width:40%}
+.dg-grid th:nth-child(3){width:18%}
+.dg-grid td{border:1px solid var(--line);padding:5px 10px;vertical-align:middle}
+.dg-g-sub>td{background:color-mix(in srgb,var(--accent) 7%,var(--surface));padding:7px 10px}
+.dg-g-sub.on>td{background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.dg-g-sublbl{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:inherit;font-weight:inherit;color:inherit}
+.dg-g-sublbl input{margin:0;flex:0 0 auto}
+.dg-sub-n{font-size:11px;font-weight:800;color:var(--accent-text);background:var(--accent-soft);
+  border-radius:5px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.dg-sub-txt{font-weight:700;color:var(--head)}
+.dg-g-sub.on .dg-sub-txt{color:var(--muted)}
+.dg-g-cont{float:right;font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;
+  border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--surface)}
+.dg-g-cont.full{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.dg-g-req{color:var(--ink);line-height:1.35}
+.dg-g-fila.lleno .dg-g-req{color:var(--muted)}
+.dg-g-val{padding:3px 6px!important}
+.dg-g-in{width:100%;border:0;background:none;padding:5px 4px;font-size:12.5px;font-family:inherit;color:var(--ink)}
+.dg-g-in:focus{outline:none;background:var(--accent-soft);border-radius:6px}
+.dg-g-in::placeholder{color:var(--muted);opacity:.5}
+.dg-g-auto{display:inline-flex;align-items:center;gap:5px;margin:0 0 4px 4px;border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--line));
+  background:var(--accent-soft);color:var(--accent-text);border-radius:999px;padding:2px 9px;font-size:11px;
+  font-weight:700;font-family:inherit;cursor:pointer}
+.dg-g-auto .ic{width:11px;height:11px}
+.dg-g-auto:hover{filter:brightness(.96)}
+.dg-g-fte{font-size:11.5px;color:var(--muted)}
+.dg-g-fte a{color:var(--accent-text);font-weight:700;text-decoration:none}
+.dg-g-fte a:hover{text-decoration:underline}
+.dg-pdf-grid td{font-size:11px;padding:4px 7px}
+.dg-pdf-sub>td{background:#eef2f6;font-size:11.5px}
 
 .dg-notas-l{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
 .dg-notas{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;color:var(--ink);background:var(--bg);resize:vertical;min-height:44px}
@@ -108,17 +110,9 @@
 /* ---------- Solo PDF (dentro de .rg-pdf-render) ---------- */
 .dg-pdf-ent{margin:0 0 6px}
 .dg-pdf-fund{font-size:11px;color:#586577;margin:2px 0 8px;font-style:italic}
-.dg-pdf-ck{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
-.dg-pdf-ck li{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.4}
-.dg-pdf-ck li .ic{width:13px;height:13px;flex:0 0 auto;margin-top:2px}
-.dg-pdf-ck li.si{color:#1b2633}
-.dg-pdf-ck li.si .ic{color:#2e7d4f}
-.dg-pdf-ck li.no{color:#586577}
-.dg-pdf-ck li.no .ic{color:#a9b4c2}
 .dg-pdf-dato{margin-top:2px;font-size:11px;color:#2e7d4f;font-weight:600}
 .dg-pdf-nota{background:#f6f8fb;border-radius:8px;padding:8px 12px;font-size:12.5px}
 .dg-pdf-sint .rg-tbl td.rh{width:30%}
 .dg-pdf-dev{margin-top:10px;padding-top:4px}
 .dg-pdf-dev-l{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#586577;margin:10px 0 2px}
 .dg-pdf-dev-l:first-of-type{margin-top:4px}
-.dg-pdf-ck li>span{flex:1;min-width:0}
