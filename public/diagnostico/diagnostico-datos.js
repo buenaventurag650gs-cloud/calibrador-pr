@@ -611,7 +611,9 @@ window.DIAG_REQ = {
   ],
   'DAE-012.4': [
     { t: 'Leyes o decretos específicos para este territorio' },
-    { t: 'Declaratorias que afectan el cantón (ZMT, patrimonio, áreas protegidas)' },
+    { t: 'Áreas silvestres protegidas que tocan el cantón (parques, refugios, zonas protectoras)', auto: 'sinac-areas-protegidas|tocan el cantón' },
+    { t: 'Zona Marítimo Terrestre dentro del cantón (zona pública y restringida)', auto: 'zmt-cantones|pública' },
+    { t: 'Declaratorias de patrimonio histórico-arquitectónico' },
     { t: 'Limitaciones registrales de alcance cantonal' },
     { t: 'Conflictos de límites cantonales o distritales pendientes' }
   ]
