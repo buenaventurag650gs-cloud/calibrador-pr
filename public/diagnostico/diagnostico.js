@@ -261,7 +261,31 @@
   }
 
   // Bloque de una fuente dentro del entregable (en pantalla y en el PDF).
+  // Fuente de tipo 'enlace': no es una tabla que se consulta y se cachea, es una búsqueda
+  // oficial ya armada con el nombre del cantón (SINALEVI, por ejemplo) — la persona la abre
+  // y revisa ella misma qué hay, que es justo el objetivo acá: reunir dónde buscar, no
+  // fabricar un número. No hace ninguna llamada de red, solo arma el enlace.
+  function enlaceFuenteURL(s, nombre) {
+    const qs = Object.keys(s.parametros || {}).map((k) => {
+      const v = String(s.parametros[k]).replace('{canton}', nombre);
+      return encodeURIComponent(k) + '=' + encodeURIComponent(v);
+    }).join('&');
+    return s.url + (qs ? '?' + qs : '');
+  }
+
   function bloqueFuenteHTML(f, forPdf) {
+    const nombre0 = (S().datos || {}).canton || '';
+    if (f.servicio && f.servicio.tipo === 'enlace') {
+      const cab0 = `<h4><i data-lucide="search" class="ic"></i>${esc(f.titulo)} · ${esc(f.institucion)}</h4>`;
+      if (!nombre0) return forPdf ? '' : `<div class="dg-fte">${cab0}<p class="hint">Elegí un cantón en la barra lateral para armar el enlace.</p></div>`;
+      const url = enlaceFuenteURL(f.servicio, nombre0);
+      if (forPdf) return `<div class="dg-pdf-fte"><p class="dg-pdf-dev-l">${esc(f.titulo)}: ${esc(url)}</p></div>`;
+      return `<div class="dg-fte">${cab0}
+        <p><a class="btn" href="${esc(url)}" target="_blank" rel="noopener"><i data-lucide="external-link" class="ic"></i>Buscar "${esc(nombre0)}" en ${esc(f.servicio.nombreCorto || f.institucion)}</a></p>
+        ${f.alcance ? `<p class="hint dg-fte-alcance"><b>Alcance:</b> ${esc(f.alcance)}</p>` : ''}
+      </div>`;
+    }
+
     const ficha = fichaVigente();
     const cod = ficha && ficha.cod;
     const nombre = (S().datos || {}).canton || '';
