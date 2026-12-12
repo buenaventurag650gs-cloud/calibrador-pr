@@ -298,7 +298,7 @@ window.DIAG_REQ = {
   ],
   'DAE-002.2': [
     { t: 'Sitios arqueológicos registrados (cantidad y ubicación)', auto: 'mncr-sitios-arqueologicos|sitios' },
-    { t: 'Bienes Inmuebles de Interés Cultural declarados (lista y declaratoria)' },
+    { t: 'Bienes Inmuebles de Interés Cultural declarados (lista y declaratoria)', auto: 'patrimonio-bienes-culturales|declarados' },
     { t: 'Inmuebles de valor histórico sin declaratoria' },
     { t: 'Estado de conservación de los bienes identificados' },
     { t: 'Paisajes culturales e infraestructura histórica (ferrocarril, ingenios, trapiches)' }
