@@ -92,7 +92,7 @@ async function apiBase(url, request, env, nombre) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   // Se acepta con y sin extensión: el lector pide "cantones.json" y el worker guarda "cantones".
   const archivo = String(nombre || "").replace(/\.json$/i, "");
-  if (!BASE_ARCHIVOS.has(archivo)) return new Response("{}", { status: 404, headers: CORS });
+  if (!BASE_ARCHIVOS.has(archivo) && !/^d-[a-z0-9-]+$/.test(archivo)) return new Response("{}", { status: 404, headers: CORS });
 
   const cabeceras = { ...CORS, "content-type": "application/json", "cache-control": "public, max-age=600" };
   try {
