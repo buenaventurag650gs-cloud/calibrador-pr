@@ -112,7 +112,7 @@
 
   // El valor con el que hay que nombrar al cantón ante cada servicio.
   function valorFiltro(forma, ficha) {
-    if (forma === 'cod') return ficha.cod;
+    if (forma === 'cod' || forma === 'codTexto') return ficha.cod;
     if (forma === 'clave') return ficha.clave;
     if (forma === 'nombre') return ficha.nombre;
     return ficha.nombre.toUpperCase();   // "mayusculas": con tildes, como lo guarda ARESEP
@@ -121,12 +121,21 @@
   // ---- lectores, uno por tipo de servicio ----
 
   function leerArcgis(f, ficha) {
-    var s = f.servicio, v = valorFiltro(s.filtro.forma, ficha);
-    var esNum = s.filtro.forma === 'cod';
-    var lit = esNum ? v : "'" + String(v).replace(/'/g, "''") + "'";
-    var where = s.filtro.campos.map(function (c) { return c + '=' + lit; }).join(' OR ') || '1=1';
-    var campos = (f.columnas || []).map(function (c) { return c.k; });
-    var url = s.url + '?where=' + encodeURIComponent(where)
+    var s = f.servicio, campos = (f.columnas || []).map(function (c) { return c.k; });
+    var where = '1=1', extra = '';
+    if (s.filtro && s.filtro.tipo === 'bbox') {
+      /* Capas sin campo de cantón (los territorios indígenas, por ejemplo): se le pide al
+         servicio lo que cruza el recuadro del cantón. Trae de más —lo que toca el recuadro
+         sin estar en el cantón—, y eso se advierte en el alcance de la fuente. */
+      if (!ficha.bbox) throw new Error('el cantón no tiene recuadro en la base');
+      extra = '&geometry=' + encodeURIComponent(ficha.bbox.join(','))
+        + '&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects';
+    } else if (s.filtro) {
+      var v = valorFiltro(s.filtro.forma, ficha);
+      var lit = s.filtro.forma === 'cod' ? v : "'" + String(v).replace(/'/g, "''") + "'";
+      where = s.filtro.campos.map(function (c) { return c + '=' + lit; }).join(' OR ') || '1=1';
+    }
+    var url = s.url + '?where=' + encodeURIComponent(where) + extra
       + '&outFields=' + encodeURIComponent(campos.length ? campos.join(',') : '*')
       + '&returnGeometry=false&f=json';
     return conTope(url).then(function (r) { return r.json(); }).then(function (j) {
@@ -185,6 +194,12 @@
       }
       if (r.op === 'contar') {
         return { t: r.t, v: filas.filter(function (x) { return x[r.k] === r.v; }).length };
+      }
+      if (r.op === 'max' || r.op === 'min') {
+        var vals = filas.map(function (x) { return num(x[r.k]); }).filter(function (n) { return n != null; });
+        if (!vals.length) return { t: r.t, v: '—' };
+        var v = r.op === 'max' ? Math.max.apply(null, vals) : Math.min.apply(null, vals);
+        return { t: r.t, v: v.toFixed(r.dec == null ? 2 : r.dec) };
       }
       if (r.op === 'suma') {
         var tot = filas.reduce(function (a, x) { return a + (num(x[r.k]) || 0); }, 0);

@@ -297,7 +297,7 @@ window.DIAG_REQ = {
     { t: 'Grupos y personas portadoras de tradición' }
   ],
   'DAE-002.2': [
-    { t: 'Sitios arqueológicos registrados (cantidad y ubicación)' },
+    { t: 'Sitios arqueológicos registrados (cantidad y ubicación)', auto: 'mncr-sitios-arqueologicos|sitios' },
     { t: 'Bienes Inmuebles de Interés Cultural declarados (lista y declaratoria)' },
     { t: 'Inmuebles de valor histórico sin declaratoria' },
     { t: 'Estado de conservación de los bienes identificados' },
@@ -311,7 +311,7 @@ window.DIAG_REQ = {
     { t: 'Instituciones nacionales con presencia o competencia en el cantón' }
   ],
   'DAE-002.4': [
-    { t: 'Territorios indígenas dentro de los límites del cantón (sí o no)' },
+    { t: 'Territorios indígenas dentro de los límites del cantón (sí o no)', auto: 'ice-territorios-indigenas|Territorios' },
     { t: 'Territorios indígenas colindantes y relación con el cantón' },
     { t: 'Población indígena registrada en el cantón' },
     { t: 'Medidas de protección aplicables (Ley 6703 y procedimiento del Museo Nacional)' }
@@ -351,7 +351,7 @@ window.DIAG_REQ = {
     { t: 'Vacíos urbanos y terrenos subutilizados dentro del área consolidada' }
   ],
   'DAE-003.5': [
-    { t: 'Zonas homogéneas de la plataforma de valores (Hacienda, ONT)' },
+    { t: 'Zonas homogéneas de la plataforma de valores (Hacienda, ONT)', auto: 'ont-zonas-homogeneas|Zonas' },
     { t: 'Valor por metro cuadrado en cada zona' },
     { t: 'Año de la plataforma de valores vigente' },
     { t: 'Variación del valor respecto a la plataforma anterior' }
@@ -462,7 +462,7 @@ window.DIAG_REQ = {
     { t: 'Comunidades sin servicio y prácticas de disposición informal' }
   ],
   'DAE-007.5': [
-    { t: 'Empresa distribuidora y porcentaje del territorio que atiende', auto: 'aresep-electricidad|' },
+    { t: 'Empresa distribuidora y porcentaje del territorio que atiende' },
     { t: 'Cobertura eléctrica de las viviendas (%)' },
     { t: 'Alumbrado público: cobertura y estado' },
     { t: 'Capacidad de la red para nuevos desarrollos' }
@@ -479,7 +479,7 @@ window.DIAG_REQ = {
   'DAE-008.2': [
     { t: 'Sedes de salud de la CCSS en el cantón', auto: 'ccss-sedes-salud|Sedes' },
     { t: 'Hospitales y áreas de salud que atienden el cantón', auto: 'ccss-sedes-salud|Áreas' },
-    { t: 'Centros educativos por nivel (preescolar, primaria, secundaria)' },
+    { t: 'Centros educativos por nivel (preescolar, primaria, secundaria)', auto: 'mep-centros-educativos|Centros educativos' },
     { t: 'Matrícula y capacidad de los centros educativos' },
     { t: 'Radios de cobertura y comunidades mal servidas' }
   ],
@@ -542,7 +542,7 @@ window.DIAG_REQ = {
     { t: 'Relación entre las áreas productivas y las vías principales' }
   ],
   'DAE-010.3': [
-    { t: 'Valor del suelo urbano por zona homogénea (₡/m²)' },
+    { t: 'Valor del suelo urbano por zona homogénea (₡/m²)', auto: 'ont-zonas-homogeneas|Valor máximo' },
     { t: 'Valor del suelo rural por zona homogénea (₡/m²)' },
     { t: 'Zonas de mayor y menor valor del cantón' },
     { t: 'Fuente y año de los valores usados' }
