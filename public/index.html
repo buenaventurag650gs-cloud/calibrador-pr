@@ -1,10 +1,22 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-app="cielo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calibrador de perillas</title>
+<meta name="theme-color" content="#F1EEE7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Sistema visual de la familia PlanoExactoCR: papel, tinta, tipografía y radios salen de
+     familia.css (un solo archivo para todas las apps; no se copia: cambiar allá cambia acá) y cada
+     app declara solo su acento con data-app. El bloque de abajo es únicamente el respaldo para
+     cuando no hay red: el mismo papel y tinta, para que la herramienta siga legible sin conexión. -->
+<style>
+:root{--bg:#F1EEE7;--panel:#FCFBF8;--ink:#073B32;--muted:#4C5953;--line:#DCD8CE;--terra:#C8553D;--gold:#8A6A00;
+  --accent:#4189C9;--accent-ink:#fff;--accent-soft:#E3EAF1;--accent-text:#235A8A;
+  --f-display:"Public Sans","Segoe UI",Roboto,Arial,sans-serif;--f-body:"Public Sans","Segoe UI",Roboto,Arial,sans-serif}
+</style>
+<script src="https://planoexactocr.com/assets/fuentes.js"></script>
+<link rel="stylesheet" href="https://planoexactocr.com/assets/familia.css">
 <link href="fonts/fonts.css" rel="stylesheet">
 <link href="reglamentos/reglamentos.css" rel="stylesheet">
 <link href="etapas/etapas.css" rel="stylesheet">
@@ -14,24 +26,19 @@
 <style>
 /* Institutional layout: navy masthead with step tabs; one zone x perilla matrix seen four ways (Perillas, Calibrar, Prácticas y divisa, Ficha). Transect colors are data, not chrome. */
 :root{
-  --bg:#f2f4f7; --surface:#ffffff; --ink:#1b2633; --muted:#586577; --line:#d7dde5;
-  --navy:#14304f; --accent:#1f4e79; --accent-soft:#e2eaf3; --gold:#a8822a; --gold-soft:#f5ecd6;
-  --warn:#a55a12; --crit:#b42318; --ok:#2e7d4f;
-  --font:"Public Sans","Segoe UI",Roboto,Arial,sans-serif;
-  color-scheme:light;
+  /* Colores y tipografía vienen de familia.css (--bg, --panel, --ink, --muted, --line, --accent,
+     --accent-soft, --gold, --terra, --f-body, --f-display). Acá solo se nombran los papeles que
+     este código ya usaba, apuntando a los de la familia. */
+  --surface:var(--panel);
+  --head:var(--ink);                 /* color de títulos */
+  --navy:color-mix(in oklab,var(--accent) 55%,#0b1411); /* relleno oscuro (encabezados de tabla, botón activo) */
+  --warn:var(--gold); --crit:var(--terra);
+  --gold-soft:color-mix(in oklab,var(--gold) 14%,var(--panel));
+  --ok:#2e7d4f;
+  --font:var(--f-body);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0e151e; --surface:#16202c; --ink:#e5ecf4; --muted:#9aa9ba; --line:#2a3747;
-    --navy:#0a1626; --accent:#7eaedd; --accent-soft:#1b2c40; --gold:#d8b45c; --gold-soft:#3a3018;
-    --warn:#e39a52; --crit:#f07068; --ok:#6cc08b; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0e151e; --surface:#16202c; --ink:#e5ecf4; --muted:#9aa9ba; --line:#2a3747;
-  --navy:#0a1626; --accent:#7eaedd; --accent-soft:#1b2c40; --gold:#d8b45c; --gold-soft:#3a3018;
-  --warn:#e39a52; --crit:#f07068; --ok:#6cc08b; color-scheme:dark;
-}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --ok:#6cc08b } }
+:root[data-theme="dark"]{ --ok:#6cc08b }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.45}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -369,8 +376,10 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
 .usum i{font-style:normal;color:var(--gold);font-weight:700}
 .ulink{border:none;background:none;color:var(--accent);font-weight:600;cursor:pointer;padding:0;font-size:12px}
 </style>
+<link href="familia-calibra.css" rel="stylesheet">
 </head>
 <body>
+<div class="franja"></div>
 <div class="shell">
   <!-- Barra lateral: antes eran las primeras 2 filas del header (marca + controles de
        escenario, y tipo de herramienta + cantón). Se saca del header para que el proceso del
@@ -378,7 +387,7 @@ svg.ch rect[data-tip]:hover,svg.ch path[data-tip]:hover{filter:brightness(1.12)}
        transecto" no vive aquí: se movió a la subpestaña 2 · Calibrar, que es donde en
        realidad se eligen/editan los transectos. -->
   <aside class="side">
-    <div class="side-brand"><div class="seal"><i data-lucide="sliders-horizontal" class="ic" style="width:20px;height:20px"></i></div><div><h1>Calibrador de perillas</h1><p id="hdrCanton"></p></div></div>
+    <div class="side-brand"><div><h1 class="wm">CALIBRA<i>.</i></h1><p class="side-sub">Calibrador de perillas</p><p id="hdrCanton"></p></div></div>
     <span id="globalPill" class="pill side-pill"><span class="dot"></span><span id="globalTxt"></span></span>
     <div class="side-sec ctx">
       <label for="cantonSel"><i data-lucide="map-pinned" class="ic"></i>Cantón</label>
