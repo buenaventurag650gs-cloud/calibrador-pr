@@ -449,7 +449,7 @@ window.DIAG_REQ = {
     { t: 'Sistema de drenaje pluvial y puntos de inundación' }
   ],
   'DAE-007.3': [
-    { t: 'Cantidad y ubicación de hidrantes' },
+    { t: 'Cantidad y ubicación de hidrantes', auto: 'aresep-hidrantes|Hidrantes registrados' },
     { t: 'Cumplimiento de la separación exigida por el Cuerpo de Bomberos' },
     { t: 'Zonas urbanas sin cobertura de hidrantes' },
     { t: 'Presión disponible en la red para combate de incendios' }
