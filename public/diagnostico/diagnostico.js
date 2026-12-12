@@ -66,6 +66,7 @@
     if (!s.diag.dato) s.diag.dato = {};
     if (!s.diag.desarrollo) s.diag.desarrollo = {};
     if (!s.diag.fuentes) s.diag.fuentes = {};
+    if (!s.diag.abierto) s.diag.abierto = {};
     delete s.diag.rutasBus;   // quedó de cuando las rutas de bus estaban programadas aparte
     return s.diag;
   }
@@ -81,6 +82,10 @@
     if (v) d.ck[entId][i] = true; else delete d.ck[entId][i];
     guardar();
   }
+  // Qué está desplegado (un sub-ítem "DAE-001.1" o la sección "DAE-001:dev"). Por defecto todo
+  // está plegado: la estructura se ve completa y cada punto se abre cuando hay algo que mostrar.
+  function abierto(clave) { return !!st().abierto[clave]; }
+  function setAbierto(clave, v) { if (v) st().abierto[clave] = true; else delete st().abierto[clave]; guardar(); }
   function nota(entId) { return st().notas[entId] || ''; }
   function setNota(entId, v) { st().notas[entId] = v; guardar(); }
   // Desarrollo técnico de un entregable (información base y cartográfica + análisis para el
@@ -109,7 +114,8 @@
      Lo consultado se guarda en S.diag.fuentes[idFuente][códigoCantón] para no repetir la
      consulta, para que el PDF se pueda exportar sin red, y para que quede constando con qué
      fecha se consultó —que es lo que hace defendible el dato en un documento técnico. */
-  let catalogoPorEnt = null;   // entregable → fuentes que lo alimentan (se pide una sola vez)
+  let catalogoPorEnt = null;   // entregable → todas las fuentes que lo alimentan (se pide una sola vez)
+  let catalogoPorItem = null;  // 'DAE-006.2' → fuentes de ese punto; las que citan solo 'DAE-006' quedan en catalogoPorEnt
   let fichaCanton = null;      // cédula del cantón activo
 
   function baseLista() { return !!(window.PEBase); }
@@ -130,15 +136,19 @@
     if (!catalogoPorEnt) {
       try {
         const fuentes = await window.PEBase.fuentes();
-        catalogoPorEnt = {};
+        catalogoPorEnt = {}; catalogoPorItem = {};
         fuentes.forEach((f) => {
           (f.dae || []).forEach((ref) => {
             const ent = ref.split('.')[0];
             if (!catalogoPorEnt[ent]) catalogoPorEnt[ent] = [];
             if (!catalogoPorEnt[ent].some((x) => x.id === f.id)) catalogoPorEnt[ent].push(f);
+            if (ref.includes('.')) {
+              if (!catalogoPorItem[ref]) catalogoPorItem[ref] = [];
+              if (!catalogoPorItem[ref].some((x) => x.id === f.id)) catalogoPorItem[ref].push(f);
+            }
           });
         });
-      } catch (e) { catalogoPorEnt = {}; }
+      } catch (e) { catalogoPorEnt = {}; catalogoPorItem = {}; }
     }
     if (!nombre) { fichaCanton = null; return true; }
     if (!fichaVigente()) {
@@ -159,6 +169,12 @@
   }
 
   function fuentesDeEnt(entId) { return (catalogoPorEnt && catalogoPorEnt[entId]) || []; }
+  // Número de un sub-ítem: DAE-001, tercer punto → '001.3'
+  function numItem(ent, i) { return ent.id.replace(/^DAE-/, '') + '.' + (i + 1); }
+  function fuentesDeItem(ent, i) { return (catalogoPorItem && catalogoPorItem[ent.id + '.' + (i + 1)]) || []; }
+  function fuentesSueltas(ent) {
+    return fuentesDeEnt(ent.id).filter((f) => !(f.dae || []).some((r) => r.startsWith(ent.id + '.')));
+  }
 
   async function consultarFuente(f, refrescar) {
     const ficha = fichaVigente();
@@ -247,11 +263,13 @@
     </div>`;
   }
 
-  function fuentesHTML(ent, forPdf) {
-    const fs = fuentesDeEnt(ent.id);
-    if (!fs.length) return '';
-    const bloques = fs.map((f) => bloqueFuenteHTML(f, forPdf)).filter(Boolean).join('');
-    return bloques;
+  function fuentesHTML(fs, forPdf) {
+    return (fs || []).map((f) => bloqueFuenteHTML(f, forPdf)).filter(Boolean).join('');
+  }
+  // ¿Alguna de estas fuentes ya tiene su tabla armada para el cantón elegido?
+  function tablaArmada(fs) {
+    const ficha = fichaVigente(); if (!ficha) return false;
+    return (fs || []).some((f) => { const c = datosCache(f.id, ficha.cod); return c && c.ok && c.canton === ficha.nombre; });
   }
   // Dato o enlace que la persona ya consiguió para un punto puntual del checklist (no para
   // todo el entregable, como las notas): "2 340 habitantes (Censo 2022)", un link a un PDF
@@ -330,56 +348,84 @@
   }
 
   // ---------- panel principal ----------
+  /* Cada punto del checklist es un sub-ítem numerado (DAE-001 → 001.1, 001.2…) que se despliega:
+     plegado se ve solo su número, su título y unas marcas de qué trae; abierto muestra las
+     tablas que se arman solas para el cantón (del catálogo compartido), la fuente oficial y el
+     dato o enlace que la persona haya pegado. Así la estructura queda siempre completa y la
+     información aparece conforme se va montando. */
   function itemHTML(ent, i, item) {
     const on = marcado(ent.id, i);
+    const clave = numItem(ent, i);
+    const open = abierto(clave);
     const url = item.fuente ? FUENTES_URL[item.fuente] : null;
     const fuenteBtn = url
       ? `<a class="dg-fuente-tag" href="${esc(url)}" target="_blank" rel="noopener" title="Ir al sitio de ${esc(item.fuente)}">
           <i data-lucide="external-link" class="ic"></i>${esc(item.fuente)}</a>`
-      : '';
+      : (item.fuente ? `<span class="dg-fuente-tag">${esc(item.fuente)}</span>` : '');
+    const fs = fuentesDeItem(ent, i);
     const val = dato(ent.id, i);
-    const tieneDato = !!val;
-    return `<li class="dg-ck-row" data-ent="${esc(ent.id)}" data-i="${i}">
-      <label class="dg-ck${on ? ' on' : ''}">
-        <input type="checkbox" data-ent="${esc(ent.id)}" data-i="${i}"${on ? ' checked' : ''}>
-        <span>${esc(item.t)}</span>
-      </label>
-      <div class="dg-ck-meta">
-        ${fuenteBtn}
-        <button type="button" class="dg-dato-tgl${tieneDato ? ' has-dato' : ''}" data-ent="${esc(ent.id)}" data-i="${i}"
-          title="Pegar el dato o enlace conseguido para este punto">
-          <i data-lucide="link-2" class="ic"></i><span class="dg-dato-dot"></span>
-        </button>
-      </div>
-      <div class="dg-dato-box"${tieneDato ? '' : ' hidden'}>
+    const marcas = [
+      tablaArmada(fs) ? `<span class="dg-marca ok" title="Hay datos nacionales armados para este cantón"><i data-lucide="database" class="ic"></i>datos</span>` : '',
+      (fs.length && !tablaArmada(fs) && fs.every((f) => f.estado === 'pendiente')) ? `<span class="dg-marca" title="Fuente identificada, todavía sin conectar"><i data-lucide="clock" class="ic"></i>por conectar</span>` : '',
+      val ? `<span class="dg-marca" title="Tiene un dato o enlace pegado"><i data-lucide="link-2" class="ic"></i>dato</span>` : ''
+    ].join('');
+    const cuerpo = `${fuentesHTML(fs, false) || `<p class="hint dg-sub-vacio">Todavía no hay datos nacionales armados para este punto.${item.fuente ? '' : ' Se completa con información propia de la municipalidad.'}</p>`}
+      <label class="dg-notas-l">Dato o enlace conseguido para este punto
         <input type="text" class="dg-dato-input" data-ent="${esc(ent.id)}" data-i="${i}"
           placeholder="Pegá aquí el dato, el valor o el enlace que conseguiste…" value="${esc(val)}">
+      </label>`;
+    return `<li class="dg-sub${open ? ' open' : ''}${on ? ' hecho' : ''}" data-ent="${esc(ent.id)}" data-i="${i}" data-clave="${esc(clave)}">
+      <div class="dg-sub-h">
+        <input type="checkbox" class="dg-sub-ck" data-ent="${esc(ent.id)}" data-i="${i}"${on ? ' checked' : ''} aria-label="Marcar ${esc(clave)} como conseguido">
+        <button type="button" class="dg-sub-t" data-abrir="${esc(clave)}" aria-expanded="${open}">
+          <span class="dg-sub-n">${esc(clave)}</span>
+          <span class="dg-sub-txt">${esc(item.t)}</span>
+          <span class="dg-sub-marcas">${marcas}</span>
+          <i data-lucide="chevron-right" class="ic dg-chev"></i>
+        </button>
+      </div>
+      <div class="dg-sub-body"${open ? '' : ' hidden'}>
+        ${fuenteBtn ? `<div class="dg-sub-fuente">Fuente oficial: ${fuenteBtn}</div>` : ''}
+        ${cuerpo}
       </div>
     </li>`;
   }
   function entregableHTML(eje, ent) {
     const items = ent.ck.map((item, i) => itemHTML(ent, i, item)).join('');
-    const rutasHTML = fuentesHTML(ent, false);
+    const ae = avanceEntregable(ent);
+    const claveDev = ent.id + ':dev';
+    const openDev = abierto(claveDev);
+    const sueltas = fuentesHTML(fuentesSueltas(ent), false);
+    const tieneDev = !!(desarrollo(ent, 'base') || desarrollo(ent, 'analisis') || nota(ent.id));
     return `<div class="dg-ent" data-ent="${esc(ent.id)}">
-      <div class="dg-ent-h"><span class="dg-code">${esc(ent.id)}</span><h3>${esc(ent.t)}</h3></div>
+      <div class="dg-ent-h"><span class="dg-code">${esc(ent.id)}</span><h3>${esc(ent.t)}</h3>
+        <span class="dg-ent-av rgs ${dotClase(ae)}" data-av="${esc(ent.id)}">${ae.hechos}/${ae.total}</span></div>
       <p class="dg-desc">${esc(ent.desc)}</p>
       <p class="dg-fund"><i data-lucide="scale" class="ic"></i>${esc(ent.fundamento)}</p>
-      <ul class="dg-ck-list">${items}</ul>
-      ${rutasHTML}
-      <label class="dg-notas-l">Notas y hallazgos de este entregable
-        <textarea class="dg-notas" data-ent="${esc(ent.id)}" rows="2"
-          placeholder="Lo que ya se sabe o se encontró para este entregable…">${esc(nota(ent.id))}</textarea>
-      </label>
-      <div class="dg-dev">
-        <h4><i data-lucide="file-text" class="ic"></i>Desarrollo técnico</h4>
-        <label class="dg-notas-l">Información base y cartográfica
-          <textarea class="dg-dev-f" data-ent="${esc(ent.id)}" data-campo="base" rows="5"
-            placeholder="Qué fuentes y capas cartográficas responden a este entregable, por subtema…">${esc(desarrollo(ent, 'base'))}</textarea>
-        </label>
-        <label class="dg-notas-l">Análisis para el ordenamiento territorial
-          <textarea class="dg-dev-f" data-ent="${esc(ent.id)}" data-campo="analisis" rows="5"
-            placeholder="Qué implica esta información para la propuesta del plan regulador…">${esc(desarrollo(ent, 'analisis'))}</textarea>
-        </label>
+      <ul class="dg-subs">${items}</ul>
+      ${sueltas}
+      <div class="dg-extra${openDev ? ' open' : ''}">
+        <button type="button" class="dg-extra-t" data-abrir="${esc(claveDev)}" aria-expanded="${openDev}">
+          <i data-lucide="file-text" class="ic"></i><span>Desarrollo técnico y notas de ${esc(ent.id)}</span>
+          ${tieneDev ? '<span class="dg-marca"><i data-lucide="pencil" class="ic"></i>con texto</span>' : ''}
+          <i data-lucide="chevron-right" class="ic dg-chev"></i>
+        </button>
+        <div class="dg-extra-b"${openDev ? '' : ' hidden'}>
+          <label class="dg-notas-l">Notas y hallazgos de este entregable
+            <textarea class="dg-notas" data-ent="${esc(ent.id)}" rows="2"
+              placeholder="Lo que ya se sabe o se encontró para este entregable…">${esc(nota(ent.id))}</textarea>
+          </label>
+          <div class="dg-dev">
+            <label class="dg-notas-l">Información base y cartográfica
+              <textarea class="dg-dev-f" data-ent="${esc(ent.id)}" data-campo="base" rows="5"
+                placeholder="Qué fuentes y capas cartográficas responden a este entregable, por subtema…">${esc(desarrollo(ent, 'base'))}</textarea>
+            </label>
+            <label class="dg-notas-l">Análisis para el ordenamiento territorial
+              <textarea class="dg-dev-f" data-ent="${esc(ent.id)}" data-campo="analisis" rows="5"
+                placeholder="Qué implica esta información para la propuesta del plan regulador…">${esc(desarrollo(ent, 'analisis'))}</textarea>
+            </label>
+          </div>
+        </div>
       </div>
     </div>`;
   }
@@ -418,32 +464,45 @@
         <div class="rg-leg"><i>${esc(eje.fundamento)}</i></div>
         <div class="dg-fuentes">${eje.fuentes.map((f) => `<span class="chip">${esc(f)}</span>`).join('')}</div>
         <div class="dg-prog"><div class="rg-prog-bar"><span style="width:${pct}%"></span></div>
-          <span class="dg-prog-txt">${a.hechos} de ${a.total} conseguido${a.total === 1 ? '' : 's'} (${pct} %)</span></div>
+          <span class="dg-prog-txt">${a.hechos} de ${a.total} conseguido${a.total === 1 ? '' : 's'} (${pct} %)</span>
+          <button type="button" class="btn dg-desplegar" id="dgDesplegar"><i data-lucide="chevrons-up-down" class="ic"></i>Desplegar / plegar todo</button></div>
       </header>
       <div class="rg-body">
         ${eje.entregables.map((ent) => entregableHTML(eje, ent)).join('')}
         ${sintesisHTML(eje)}
       </div>`;
-    main.querySelectorAll('input[type=checkbox][data-ent]').forEach((cb) => {
+    main.querySelectorAll('input.dg-sub-ck').forEach((cb) => {
       cb.onchange = () => {
         marcar(cb.dataset.ent, +cb.dataset.i, cb.checked);
-        cb.closest('.dg-ck').classList.toggle('on', cb.checked);
+        cb.closest('.dg-sub').classList.toggle('hecho', cb.checked);
+        const ent = eje.entregables.find((x) => x.id === cb.dataset.ent);
+        const av = main.querySelector(`[data-av="${cb.dataset.ent}"]`);
+        if (ent && av) { const ae = avanceEntregable(ent); av.textContent = `${ae.hechos}/${ae.total}`; av.className = `dg-ent-av rgs ${dotClase(ae)}`; }
         actualizarProgreso(eje);
         renderSide();
       };
     });
-    main.querySelectorAll('.dg-dato-tgl').forEach((b) => {
+    // Desplegar / plegar un sub-ítem o la sección de desarrollo, sin repintar todo el panel.
+    main.querySelectorAll('[data-abrir]').forEach((b) => {
       b.onclick = () => {
-        const box = b.closest('.dg-ck-row').querySelector('.dg-dato-box');
-        const abrir = box.hasAttribute('hidden');
-        box.toggleAttribute('hidden', !abrir);
-        if (abrir) box.querySelector('.dg-dato-input').focus();
+        const clave = b.dataset.abrir, abrir = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', abrir);
+        const caja = b.closest('.dg-sub, .dg-extra');
+        caja.classList.toggle('open', abrir);
+        const cuerpo = caja.querySelector('.dg-sub-body, .dg-extra-b');
+        if (cuerpo) cuerpo.toggleAttribute('hidden', !abrir);
+        setAbierto(clave, abrir);
       };
     });
+    const btnTodo = main.querySelector('#dgDesplegar');
+    if (btnTodo) btnTodo.onclick = () => {
+      const hayCerrado = eje.entregables.some((ent) => ent.ck.some((_, i) => !abierto(numItem(ent, i))));
+      eje.entregables.forEach((ent) => ent.ck.forEach((_, i) => setAbierto(numItem(ent, i), hayCerrado)));
+      render();
+    };
     main.querySelectorAll('.dg-dato-input').forEach((inp) => {
       let t = null;
       inp.oninput = () => {
-        inp.closest('.dg-ck-row').querySelector('.dg-dato-tgl').classList.toggle('has-dato', !!inp.value);
         clearTimeout(t);
         t = setTimeout(() => setDato(inp.dataset.ent, +inp.dataset.i, inp.value), 250);
       };
@@ -549,12 +608,13 @@
       const detalle = val
         ? `<div class="dg-pdf-dato">${esc(item.fuente ? item.fuente + ': ' : 'Dato: ')}${esc(val)}</div>`
         : '';
+      const tablas = fuentesHTML(fuentesDeItem(ent, i), true);
       return `<li class="${marcado(ent.id, i) ? 'si' : 'no'}">
       <i data-lucide="${marcado(ent.id, i) ? 'check' : 'circle-dashed'}" class="ic"></i>
-      <span>${esc(item.t)}${detalle}</span></li>`;
+      <span><b class="dg-pdf-num">${esc(numItem(ent, i))}</b> ${esc(item.t)}${detalle}${tablas}</span></li>`;
     }).join('');
     const notaHTML = nota(ent.id) ? `<p class="rg-p dg-pdf-nota">${esc(nota(ent.id)).replace(/\n/g, '<br>')}</p>` : '';
-    const rutasHTML = fuentesHTML(ent, true);
+    const rutasHTML = fuentesHTML(fuentesSueltas(ent), true);
     const base = desarrollo(ent, 'base'), analisis = desarrollo(ent, 'analisis');
     const devHTML = (base || analisis) ? `<div class="dg-pdf-dev">
       <div class="rg-cap"><span>Desarrollo técnico</span>${esc(ent.t)}</div>
