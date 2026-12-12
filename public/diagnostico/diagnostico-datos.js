@@ -256,7 +256,7 @@ window.DIAG_REQ = {
     { t: 'Distritos creados después del censo, sin dato censal propio' }
   ],
   'DAE-001.2': [
-    { t: 'Población proyectada al año horizonte del plan regulador' },
+    { t: 'Población proyectada al año horizonte del plan regulador', auto: 'ccss-poblacion-distrito|proyectada a 2040' },
     { t: 'Serie de proyección por distrito (quinquenios)' },
     { t: 'Supuesto de crecimiento con que se hizo la proyección' },
     { t: 'Institución y año de la proyección usada' }
@@ -282,7 +282,7 @@ window.DIAG_REQ = {
     { t: 'Explicación de la tendencia (fecundidad, envejecimiento, migración)' }
   ],
   'DAE-001.6': [
-    { t: 'Delitos más frecuentes reportados en el cantón' },
+    { t: 'Delitos más frecuentes reportados en el cantón', auto: 'oij-delitos-cantonales|registrados en 2025' },
     { t: 'Factores de riesgo social señalados por el MSP' },
     { t: 'Factores de riesgo que dependen del espacio público (alumbrado, espacios perdidos)' },
     { t: 'Comparación con cantones vecinos o con el promedio nacional' }
