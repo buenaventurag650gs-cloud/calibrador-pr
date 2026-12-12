@@ -86,7 +86,7 @@ async function apiEscudos(url, request, env) {
      GET /api/base/fuentes   → catálogo de fuentes nacionales por cantón */
 
 const BASE_ORIGEN = "https://planoexactocr.com/data/base";
-const BASE_ARCHIVOS = new Set(["cantones", "fuentes"]);
+const BASE_ARCHIVOS = new Set(["cantones", "fuentes", "mapas"]);
 
 async function apiBase(url, request, env, nombre) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });

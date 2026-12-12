@@ -142,7 +142,9 @@
      Lo consultado se guarda en S.diag.fuentes[idFuente][códigoCantón] para no repetir la
      consulta, para que el PDF se pueda exportar sin red, y para que quede constando con qué
      fecha se consultó —que es lo que hace defendible el dato en un documento técnico. */
-  let catalogoPorEnt = null;   // entregable → fuentes que lo alimentan (se pide una sola vez)
+  let catalogoPorEnt = null;
+  let catalogoMapas = null;   // mapas del atlas ligados a cada entregable o sub-tema
+  let atlasURL = '';   // entregable → fuentes que lo alimentan (se pide una sola vez)
   let fichaCanton = null;      // cédula del cantón activo
 
   function baseLista() { return !!(window.PEBase); }
@@ -173,6 +175,15 @@
         });
       } catch (e) { catalogoPorEnt = {}; }
     }
+    /* El atlas ya dibuja, por cantón, las láminas que estos informes necesitan (red vial,
+       uso del suelo, NBI…). El archivo mapas.json de la base compartida dice cuál ilustra
+       cada punto, y acá se guarda para poder ofrecer el enlace ya centrado en el cantón. */
+    if (!catalogoMapas) {
+      try {
+        catalogoMapas = await window.PEBase.mapas();
+        atlasURL = await window.PEBase.atlasURL();
+      } catch (e) { catalogoMapas = []; }
+    }
     if (!nombre) { fichaCanton = null; return true; }
     if (!fichaVigente()) {
       fichaCanton = null;
@@ -192,6 +203,15 @@
   }
 
   function fuentesDeEnt(entId) { return (catalogoPorEnt && catalogoPorEnt[entId]) || []; }
+  // Mapas del atlas de un sub-tema: los suyos y los del entregable completo.
+  function mapasDeItem(ent, i) {
+    const ref = ent.id + '.' + (i + 1);
+    return (catalogoMapas || []).filter((m) => (m.dae || []).some((d) => d === ref || d === ent.id));
+  }
+  function enlaceAtlas(m) {
+    const canton = (S().datos || {}).canton || '';
+    return (atlasURL || '') + '?canton=' + encodeURIComponent(canton) + '&mapa=' + encodeURIComponent(m.id);
+  }
 
   async function consultarFuente(f, refrescar) {
     const ficha = fichaVigente();
@@ -383,6 +403,19 @@
         : esc(fte || '—')}</td>
     </tr>`;
   }
+  /* Las láminas del atlas que ilustran el sub-tema, como enlaces que lo abren ya centrado
+     en el cantón elegido. Es el mismo dato que alimenta el informe: el mapa 6.21 del atlas,
+     por ejemplo, es el que acompaña al DAE-006 de circulación y transporte. */
+  function mapasHTML(ent, i) {
+    const ms = mapasDeItem(ent, i);
+    if (!ms.length) return '';
+    return `<div class="dg-g-mapas"><span class="dg-g-mapas-t"><i data-lucide="map" class="ic"></i>Mapas del atlas</span>${
+      ms.map((m) => `<a class="dg-mapa-tag${m.estado === 'parcial' || m.estado === 'pendiente' ? ' media' : ''}"
+        href="${esc(enlaceAtlas(m))}" target="_blank" rel="noopener"
+        title="${esc(m.descripcion || m.nombre)}${m.estado && m.estado !== 'disponible' ? ' · en el atlas está ' + esc(m.estado) : ''}">
+        <b>${esc(m.numero)}</b>${esc(m.nombre)}</a>`).join('')}</div>`;
+  }
+
   // El grid de un entregable: una franja por sub-tema numerado y debajo sus filas.
   function gridHTML(ent) {
     const bloques = ent.ck.map((item, i) => {
@@ -397,6 +430,7 @@
             <span class="dg-sub-txt">${esc(item.t)}</span>
           </label>
           <span class="dg-g-cont${reqs.length && n === reqs.length ? ' full' : ''}">${n}/${reqs.length || '—'}</span>
+        ${mapasHTML(ent, i)}
         </td></tr>`;
       const filas = reqs.length
         ? reqs.map((r, j) => filaHTML(ent, i, j, r)).join('')
@@ -611,7 +645,9 @@
       const reqs = requisitos(ent, i);
       const legacy = dato(ent.id, i);
       const cab = `<tr class="dg-pdf-sub"><td colspan="3">
-        <b>${esc(numItem(ent, i))}</b> ${esc(item.t)}${marcado(ent.id, i) ? ' ✓' : ''}${legacy ? ` · ${esc(legacy)}` : ''}</td></tr>`;
+        <b>${esc(numItem(ent, i))}</b> ${esc(item.t)}${marcado(ent.id, i) ? ' ✓' : ''}${legacy ? ` · ${esc(legacy)}` : ''}${
+          mapasDeItem(ent, i).length ? `<span class="dg-pdf-mapas">Mapas del atlas: ${
+            mapasDeItem(ent, i).map((m) => esc(m.numero + ' ' + m.nombre)).join(' · ')}</span>` : ''}</td></tr>`;
       const filas = reqs.length
         ? reqs.map((r, j) => {
             const v = gCelda(ent.id, i, j);

@@ -249,7 +249,7 @@ window.DIAG_SINTESIS_CAMPOS = [
 window.DIAG_REQ = {
   /* ── DAE-001 Diagnóstico de Población ───────────────────────────────── */
   'DAE-001.1': [
-    { t: 'Población total del cantón y año del dato', auto: 'ccss-poblacion-distrito|habitantes' },
+    { t: 'Población total del cantón y año del dato', auto: 'inec-poblacion-distrito|habitantes' },
     { t: 'Población por distrito, en personas' },
     { t: 'Peso de cada distrito sobre el total del cantón (%)' },
     { t: 'Distrito cabecera y su peso relativo' },
@@ -263,9 +263,9 @@ window.DIAG_REQ = {
   ],
   'DAE-001.3': [
     { t: 'Población por grupo de edad (tabla)' },
-    { t: 'Población por sexo y por distrito' },
-    { t: 'Porcentaje de personas de 65 años y más', auto: 'ccss-estructura-edad|65' },
-    { t: 'Relación de dependencia (menores de 15 y mayores de 64 por cada 100 en edad de trabajar)' },
+    { t: 'Población por sexo y por distrito', auto: 'inec-poblacion-distrito|mujeres' },
+    { t: 'Porcentaje de personas de 65 años y más', auto: 'inec-poblacion-distrito|65' },
+    { t: 'Relación de dependencia (menores de 15 y mayores de 64 por cada 100 en edad de trabajar)', auto: 'inec-poblacion-distrito|dependencia' },
     { t: 'Grupo de edad más numeroso y lectura para servicios' }
   ],
   'DAE-001.4': [
@@ -319,10 +319,10 @@ window.DIAG_REQ = {
   'DAE-002.5': [
     { t: 'Distritos y principales centros poblados' },
     { t: 'Organizaciones comunales por comunidad (ADI, ASADAS, juntas, comités)' },
-    { t: 'Hogares con al menos una Necesidad Básica Insatisfecha, por distrito (%)' },
+    { t: 'Hogares con al menos una Necesidad Básica Insatisfecha, por distrito (%)', auto: 'inec-social-distrito|una carencia' },
     { t: 'Índice de Desarrollo Humano cantonal y posición en el país' },
     { t: 'Escolaridad promedio, alfabetización y asistencia educativa' },
-    { t: 'Viviendas ocupadas, desocupadas y promedio de ocupantes' }
+    { t: 'Viviendas ocupadas, desocupadas y promedio de ocupantes', auto: 'inec-social-distrito|viviendas ocupadas' }
   ],
 
   /* ── DAE-003 Uso Actual del Suelo ───────────────────────────────────── */
@@ -359,7 +359,7 @@ window.DIAG_REQ = {
 
   /* ── DAE-004 Asentamientos Informales ───────────────────────────────── */
   'DAE-004.1': [
-    { t: 'Cantidad de asentamientos informales o irregulares' },
+    { t: 'Cantidad de asentamientos informales o irregulares', auto: 'mivah-asentamientos-informales|Asentamientos' },
     { t: 'Ubicación de cada uno (distrito y referencia cartográfica)' },
     { t: 'Área ocupada por asentamiento (hectáreas)' },
     { t: 'Antigüedad aproximada del asentamiento' },
@@ -367,8 +367,8 @@ window.DIAG_REQ = {
   ],
   'DAE-004.2': [
     { t: 'Familias por asentamiento' },
-    { t: 'Personas estimadas por asentamiento' },
-    { t: 'Viviendas y condición constructiva predominante' },
+    { t: 'Personas estimadas por asentamiento', auto: 'mivah-asentamientos-informales|Población' },
+    { t: 'Viviendas y condición constructiva predominante', auto: 'mivah-asentamientos-informales|Viviendas' },
     { t: 'Hacinamiento (personas por dormitorio)' }
   ],
   'DAE-004.3': [
@@ -555,8 +555,8 @@ window.DIAG_REQ = {
   ],
   'DAE-010.5': [
     { t: 'Población económicamente activa del cantón' },
-    { t: 'Tasa de ocupación y tasa de desempleo' },
-    { t: 'Ocupación por rama de actividad' },
+    { t: 'Tasa de ocupación y tasa de desempleo', auto: 'inec-empleo-distrito|ocupada' },
+    { t: 'Ocupación por rama de actividad', auto: 'inec-empleo-distrito|terciario' },
     { t: 'Empleo formal registrado (patronos y trabajadores asegurados)' },
     { t: 'Población que trabaja fuera del cantón' }
   ],
