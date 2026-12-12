@@ -530,7 +530,7 @@ window.DIAG_REQ = {
 
   /* ── DAE-010 Diagnóstico Económico ──────────────────────────────────── */
   'DAE-010.1': [
-    { t: 'Principales actividades productivas por sector (primario, secundario, terciario)' },
+    { t: 'Principales actividades productivas por sector (primario, secundario, terciario)', auto: 'osm-actividades-economicas|identificad' },
     { t: 'Empresas por tamaño (micro, pequeña, mediana, grande)' },
     { t: 'Patentes municipales activas por actividad' },
     { t: 'Actividades emergentes y en declive' }
@@ -541,6 +541,9 @@ window.DIAG_REQ = {
     { t: 'Zonas francas, parques industriales o agroindustrias de peso' },
     { t: 'Relación entre las áreas productivas y las vías principales' }
   ],
+  // ↑ nota: "Ubicación de las concentraciones" no lleva auto porque pide dónde se agrupan,
+  // no cuántas hay; la capa de OSM se ve mejor como mapa (el que aporta el atlas) que como
+  // número suelto en esta celda.
   'DAE-010.3': [
     { t: 'Valor del suelo urbano por zona homogénea (₡/m²)', auto: 'ont-zonas-homogeneas|Valor máximo' },
     { t: 'Valor del suelo rural por zona homogénea (₡/m²)' },
