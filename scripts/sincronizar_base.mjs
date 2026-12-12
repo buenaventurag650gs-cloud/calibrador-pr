@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DESTINO = join(RAIZ, 'public', 'base');
-const ARCHIVOS = ['cantones.json', 'fuentes.json', 'pe-base.js', 'd-salud-ccss.json'];
+const ARCHIVOS = ['cantones.json', 'fuentes.json', 'pe-base.js', 'd-salud-ccss.json', 'd-poblacion-ccss.json', 'd-edad-ccss.json'];
 const ORIGEN_WEB = 'https://planoexactocr.com/data/base';
 
 async function leerDeRepo(repo, archivo) {
