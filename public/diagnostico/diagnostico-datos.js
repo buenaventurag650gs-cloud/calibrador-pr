@@ -269,8 +269,8 @@ window.DIAG_REQ = {
     { t: 'Grupo de edad más numeroso y lectura para servicios' }
   ],
   'DAE-001.4': [
-    { t: 'Población en zona urbana (personas y %)' },
-    { t: 'Población en zona rural (personas y %)' },
+    { t: 'Población en zona urbana (personas y %)', auto: 'censo2011-social-cantonal|población urbana (censo 2011)' },
+    { t: 'Población en zona rural (personas y %)', auto: 'censo2011-social-cantonal|población rural (censo 2011)' },
     { t: 'Distritos con predominio urbano y con predominio rural' },
     { t: 'Implicación para la prestación diferenciada de servicios' }
   ],
@@ -313,7 +313,7 @@ window.DIAG_REQ = {
   'DAE-002.4': [
     { t: 'Territorios indígenas dentro de los límites del cantón (sí o no)', auto: 'ice-territorios-indigenas|Territorios' },
     { t: 'Territorios indígenas colindantes y relación con el cantón' },
-    { t: 'Población indígena registrada en el cantón' },
+    { t: 'Población indígena registrada en el cantón', auto: 'censo2011-social-cantonal|población indígena' },
     { t: 'Medidas de protección aplicables (Ley 6703 y procedimiento del Museo Nacional)' }
   ],
   'DAE-002.5': [
