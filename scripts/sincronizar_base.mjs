@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DESTINO = join(RAIZ, 'public', 'base');
-const ARCHIVOS = ['cantones.json', 'fuentes.json', 'pe-base.js', 'mapas.json', 'd-inec-poblacion.json', 'd-inec-social.json', 'd-inec-empleo.json', 'd-arqueologia-mncr.json', 'd-salud-ccss.json', 'd-poblacion-ccss.json', 'd-edad-ccss.json', 'd-acueductos-asadas.json', 'd-concesiones-agua.json', 'd-electricidad.json', 'd-zmt.json', 'd-oij-delitos.json', 'd-patrimonio-bienes.json', 'd-idh-pnud.json', 'd-vitales-inec.json', 'd-censo2011-social.json'];
+const ARCHIVOS = ['cantones.json', 'fuentes.json', 'pe-base.js', 'mapas.json', 'd-inec-poblacion.json', 'd-inec-social.json', 'd-inec-empleo.json', 'd-arqueologia-mncr.json', 'd-salud-ccss.json', 'd-poblacion-ccss.json', 'd-edad-ccss.json', 'd-acueductos-asadas.json', 'd-concesiones-agua.json', 'd-electricidad.json', 'd-zmt.json', 'd-oij-delitos.json', 'd-patrimonio-bienes.json', 'd-idh-pnud.json', 'd-vitales-inec.json', 'd-censo2011-social.json', 'd-cultivos.json', 'd-valor-suelo.json'];
 const ORIGEN_WEB = 'https://planoexactocr.com/data/base';
 
 async function leerDeRepo(repo, archivo) {

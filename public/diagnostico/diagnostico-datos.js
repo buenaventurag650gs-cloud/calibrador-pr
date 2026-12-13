@@ -537,17 +537,18 @@ window.DIAG_REQ = {
     { t: 'Actividades emergentes y en declive' }
   ],
   'DAE-010.2': [
-    { t: 'Superficie destinada a uso industrial, comercial y agropecuario' },
+    { t: 'Superficie destinada a uso industrial, comercial y agropecuario', auto: 'ign-cultivos-superficie|cultivo mapeada' },
     { t: 'Ubicación de las concentraciones de actividad' },
     { t: 'Zonas francas, parques industriales o agroindustrias de peso' },
     { t: 'Relación entre las áreas productivas y las vías principales' }
   ],
   // ↑ nota: "Ubicación de las concentraciones" no lleva auto porque pide dónde se agrupan,
   // no cuántas hay; la capa de OSM se ve mejor como mapa (el que aporta el atlas) que como
-  // número suelto en esta celda.
+  // número suelto en esta celda. El auto de la primera fila solo cubre la parte agropecuaria
+  // (superficie bajo cultivo del IGN); no hay fuente abierta de m² industrial/comercial.
   'DAE-010.3': [
-    { t: 'Valor del suelo urbano por zona homogénea (₡/m²)', auto: 'ont-zonas-homogeneas|Valor máximo' },
-    { t: 'Valor del suelo rural por zona homogénea (₡/m²)' },
+    { t: 'Valor del suelo urbano por zona homogénea (₡/m²)', auto: 'ont-valor-suelo|suelo urbano' },
+    { t: 'Valor del suelo rural por zona homogénea (₡/m²)', auto: 'ont-valor-suelo|suelo rural' },
     { t: 'Zonas de mayor y menor valor del cantón' },
     { t: 'Fuente y año de los valores usados' }
   ],
