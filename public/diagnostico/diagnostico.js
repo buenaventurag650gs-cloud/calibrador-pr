@@ -275,7 +275,15 @@
     return isFinite(n) ? n : NaN;
   }
   function graficoBarrasH(filas, spec) {
+    // Dos formas de acotar qué filas entran al gráfico: "incluir_etiquetas" (lista blanca —
+    // para cuando la fuente mezcla en las mismas filas valores que no se pueden comparar en
+    // una sola escala, p. ej. conteos junto con porcentajes) o "excluir_etiqueta" (una fila a
+    // sacar, como "Total del cantón" en las tablas por distrito).
+    const excl = spec.excluir_etiqueta;
+    const incl = spec.incluir_etiquetas;
     const datos = (filas || [])
+      .filter((f) => !excl || String(f[spec.eje_x]) !== excl)
+      .filter((f) => !incl || incl.indexOf(String(f[spec.eje_x])) >= 0)
       .map((f) => ({ etiqueta: String(f[spec.eje_x] == null ? '' : f[spec.eje_x]), txt: String(f[spec.eje_y] == null ? '' : f[spec.eje_y]), v: parseNumES(f[spec.eje_y]) }))
       .filter((d) => isFinite(d.v));
     if (!datos.length) return '';
