@@ -260,6 +260,47 @@
       `<span class="dg-fte-chip"><b>${esc(r.v)}</b> ${esc(r.t)}</span>`).join('')}</div>`;
   }
 
+  /* ── Gráficos de una fuente ───────────────────────────────────────────
+     Igual que las tablas y los chips de resumen, un gráfico es declarativo: una fuente trae
+     (opcionalmente) "grafico": {tipo, eje_x, eje_y, titulo} en el catálogo compartido
+     (fuentes.json), y acá solo se dibuja a partir de cache.filas. No hay nada por entregable:
+     agregar un gráfico a un punto es agregar ese campo a su fuente en el catálogo, igual que
+     "auto". Se dibuja en SVG simple (rect/text/line, sin filtros ni degradados) para que
+     html2canvas lo capture sin sorpresas al exportar el PDF del eje. */
+  function parseNumES(v) {
+    if (v == null) return NaN;
+    if (typeof v === 'number') return v;
+    const s = String(v).trim().replace(/[\s ]/g, '').replace(/\./g, '').replace(',', '.').replace('%', '');
+    const n = parseFloat(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function graficoBarrasH(filas, spec) {
+    const datos = (filas || [])
+      .map((f) => ({ etiqueta: String(f[spec.eje_x] == null ? '' : f[spec.eje_x]), txt: String(f[spec.eje_y] == null ? '' : f[spec.eje_y]), v: parseNumES(f[spec.eje_y]) }))
+      .filter((d) => isFinite(d.v));
+    if (!datos.length) return '';
+    const max = Math.max(...datos.map((d) => d.v), 0.0001);
+    const FILA = 20, SUP = 6, INF = 2, ANCHO_ETQ = 110, ANCHO_BAR = 220, DER = 64;
+    const anchoTotal = ANCHO_ETQ + ANCHO_BAR + DER;
+    const altoTotal = SUP + datos.length * FILA + INF;
+    const barras = datos.map((d, i) => {
+      const y = SUP + i * FILA;
+      const w = Math.max(1.5, (d.v / max) * ANCHO_BAR);
+      return `<text x="${ANCHO_ETQ - 5}" y="${y + FILA / 2 + 3.5}" text-anchor="end" font-size="9.5" fill="#334155">${esc(d.etiqueta)}</text>
+        <rect x="${ANCHO_ETQ}" y="${y + 2.5}" width="${w.toFixed(1)}" height="${FILA - 7}" rx="1.5" fill="#2563eb"></rect>
+        <text x="${(ANCHO_ETQ + w + 5).toFixed(1)}" y="${y + FILA / 2 + 3.5}" font-size="9.5" fill="#1e293b">${esc(d.txt)}</text>`;
+    }).join('');
+    return `<svg viewBox="0 0 ${anchoTotal} ${altoTotal}" width="100%" style="max-width:${anchoTotal}px;display:block" xmlns="http://www.w3.org/2000/svg">${barras}</svg>`;
+  }
+  function graficoHTML(f, cache) {
+    const g = f.grafico;
+    if (!g || !cache || !(cache.filas || []).length) return '';
+    let svg = '';
+    if (g.tipo === 'barras_h') svg = graficoBarrasH(cache.filas, g);
+    if (!svg) return '';
+    return `<div class="dg-fte-graf">${g.titulo ? `<p class="dg-fte-sub">${esc(g.titulo)}</p>` : ''}${svg}</div>`;
+  }
+
   // Bloque de una fuente dentro del entregable (en pantalla y en el PDF).
   // Fuente de tipo 'enlace': no es una tabla que se consulta y se cachea, es una búsqueda
   // oficial ya armada con el nombre del cantón (SINALEVI, por ejemplo) — la persona la abre
@@ -307,6 +348,7 @@
     if (forPdf) {
       return `<div class="dg-pdf-fte">
         <p class="dg-pdf-dev-l">Tabla. ${esc(cache.titulo)} — cantón de ${esc(cache.canton)} (${(cache.filas || []).length} registros)</p>
+        ${graficoHTML(f, cache)}
         ${agrupadoHTML(cache)}
         ${tablaDatosHTML(cache, true)}
         <p class="hint" style="margin-top:4px">Fuente: ${esc(cache.fuente)} (consulta por cantón, ${esc(fecha)}).</p>
@@ -316,6 +358,7 @@
     return `<div class="dg-fte" data-fte="${esc(f.id)}">
       ${cab}
       ${resumenHTML(cache)}
+      ${graficoHTML(f, cache)}
       ${agrupadoHTML(cache)}
       ${tablaDatosHTML(cache, false)}
       <p class="hint dg-fte-fuente">Fuente: ${esc(cache.fuente)}.</p>

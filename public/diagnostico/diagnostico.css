@@ -89,6 +89,8 @@
 .dg-fte-res{display:flex;flex-wrap:wrap;gap:6px}
 .dg-fte-chip{background:var(--accent-soft);color:var(--head);border-radius:999px;padding:3px 10px;font-size:12px}
 .dg-fte-chip b{font-weight:800}
+.dg-fte-graf{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.dg-fte-graf svg{width:100%;height:auto}
 .dg-fte-fuente,.dg-fte-alcance{margin:0}
 .dg-fte-alcance{border-left:2px solid var(--line);padding-left:8px}
 .btn-link{border:none;background:none;color:var(--accent);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
