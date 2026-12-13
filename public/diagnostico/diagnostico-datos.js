@@ -320,7 +320,7 @@ window.DIAG_REQ = {
     { t: 'Distritos y principales centros poblados' },
     { t: 'Organizaciones comunales por comunidad (ADI, ASADAS, juntas, comités)' },
     { t: 'Hogares con al menos una Necesidad Básica Insatisfecha, por distrito (%)', auto: 'inec-social-distrito|una carencia' },
-    { t: 'Índice de Desarrollo Humano cantonal y posición en el país' },
+    { t: 'Índice de Desarrollo Humano cantonal y posición en el país', auto: 'idh-pnud-cantonal|indice de desarrollo humano cantonal' },
     { t: 'Escolaridad promedio, alfabetización y asistencia educativa' },
     { t: 'Viviendas ocupadas, desocupadas y promedio de ocupantes', auto: 'inec-social-distrito|viviendas ocupadas' }
   ],
