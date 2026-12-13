@@ -277,7 +277,7 @@ window.DIAG_REQ = {
   'DAE-001.5': [
     { t: 'Tasa de crecimiento promedio anual del cantón (período intercensal)', auto: 'ccss-poblacion-distrito|crecimiento' },
     { t: 'Tasa de la provincia y del país, para comparar' },
-    { t: 'Nacimientos y defunciones: tasas brutas por cada 1 000 habitantes' },
+    { t: 'Nacimientos y defunciones: tasas brutas por cada 1 000 habitantes', auto: 'vitales-inec-cantonal|nacimientos registrados en 2025' },
     { t: 'Saldo migratorio neto del cantón' },
     { t: 'Explicación de la tendencia (fecundidad, envejecimiento, migración)' }
   ],
