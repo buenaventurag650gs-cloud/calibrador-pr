@@ -67,6 +67,7 @@
     if (!s.diag.desarrollo) s.diag.desarrollo = {};
     if (!s.diag.fuentes) s.diag.fuentes = {};
     if (!s.diag.grid) s.diag.grid = {};
+    if (!s.diag.mapas) s.diag.mapas = {};
     delete s.diag.rutasBus;   // quedó de cuando las rutas de bus estaban programadas aparte
     return s.diag;
   }
@@ -211,6 +212,65 @@
   function enlaceAtlas(m) {
     const canton = (S().datos || {}).canton || '';
     return (atlasURL || '') + '?canton=' + encodeURIComponent(canton) + '&mapa=' + encodeURIComponent(m.id);
+  }
+  /* ── Imagen de un mapa del atlas, para meterla en el PDF ──────────────────────────────
+     El atlas ya sabe armar la lámina completa de cualquiera de sus mapas (con escudo, borde
+     del cantón, leyenda…) y bajarla como PNG — es lo mismo que usa la persona cuando le da
+     "Descargar" ahí. Lo único que se agregó del lado del atlas es un modo silencioso
+     (?captura=1) que, en vez de bajar el archivo, se lo manda por postMessage a quien lo
+     abrió. Acá se abre ese modo en un iframe invisible, se espera la respuesta y se guarda
+     el PNG (base64) en el plan — así el PDF se arma sin red, con la imagen ya lista, igual
+     que las tablas de las fuentes. */
+  function imgMapaCache(mapaId, cod) { return ((st().mapas[mapaId] || {})[cod]) || null; }
+  function setImgMapaCache(mapaId, cod, entrada) {
+    const d = st();
+    if (!d.mapas[mapaId]) d.mapas[mapaId] = {};
+    d.mapas[mapaId][cod] = entrada;
+    guardar();
+  }
+  function imgMapaVigente(m) {
+    const ficha = fichaVigente(); if (!ficha) return null;
+    const cache = imgMapaCache(m.id, ficha.cod);
+    return (cache && cache.canton === ficha.nombre) ? cache : null;
+  }
+  function capturarMapa(m, boton) {
+    const c = C();
+    const ficha = fichaVigente();
+    if (!ficha) { if (c.toast) c.toast('Elegí un cantón primero'); return; }
+    if (!atlasURL) { if (c.toast) c.toast('No se pudo ubicar el atlas'); return; }
+    if (boton) boton.disabled = true;
+    const sep = atlasURL.indexOf('?') >= 0 ? '&' : '?';
+    const src = atlasURL + sep + 'captura=1&canton=' + encodeURIComponent(ficha.nombre) + '&mapa=' + encodeURIComponent(m.id)
+      + '&origen=' + encodeURIComponent(location.origin);
+    const ifr = document.createElement('iframe');
+    ifr.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1400px;height:1000px;border:0';
+    ifr.src = src;
+    let listo = false, t = null;
+    const limpiar = () => { window.removeEventListener('message', onMsg); clearTimeout(t); if (ifr.parentNode) ifr.parentNode.removeChild(ifr); };
+    const onMsg = (ev) => {
+      const d = ev.data;
+      if (!d || d.tipo !== 'pe-mapa-png' || d.mapa !== m.id) return;
+      listo = true;
+      if (d.ok && d.png) setImgMapaCache(m.id, ficha.cod, { png: d.png, canton: ficha.nombre, ts: Date.now() });
+      else if (c.toast) c.toast(`No se pudo traer "${m.nombre}" del atlas${d.error ? ': ' + d.error : ''}`);
+      limpiar();
+      render();
+    };
+    window.addEventListener('message', onMsg);
+    document.body.appendChild(ifr);
+    t = setTimeout(() => {
+      if (listo) return;
+      if (c.toast) c.toast('El atlas no respondió. ¿Tenés sesión iniciada en atlas.planoexactocr.com?');
+      if (boton) boton.disabled = false;
+      limpiar();
+    }, 25000);
+  }
+  function mapaImgHTML(m, forPdf) {
+    const cache = imgMapaVigente(m);
+    if (!cache) return '';
+    const pie = `Mapa ${esc(m.numero)} · ${esc(m.nombre)} — generado del atlas de PlanoExactoCR (cantón de ${esc(cache.canton)}).`;
+    if (forPdf) return `<div class="dg-pdf-mapaimg"><img src="${cache.png}" alt="${esc(m.nombre)}"><p class="hint">${pie}</p></div>`;
+    return `<div class="dg-mapaimg"><img src="${cache.png}" alt="${esc(m.nombre)}"><p class="hint">${pie}</p></div>`;
   }
 
   async function consultarFuente(f, refrescar) {
@@ -484,11 +544,20 @@
   function mapasHTML(ent, i) {
     const ms = mapasDeItem(ent, i);
     if (!ms.length) return '';
-    return `<div class="dg-g-mapas"><span class="dg-g-mapas-t"><i data-lucide="map" class="ic"></i>Mapas del atlas</span>${
-      ms.map((m) => `<a class="dg-mapa-tag${m.estado === 'parcial' || m.estado === 'pendiente' ? ' media' : ''}"
-        href="${esc(enlaceAtlas(m))}" target="_blank" rel="noopener"
-        title="${esc(m.descripcion || m.nombre)}${m.estado && m.estado !== 'disponible' ? ' · en el atlas está ' + esc(m.estado) : ''}">
-        <b>${esc(m.numero)}</b>${esc(m.nombre)}</a>`).join('')}</div>`;
+    const etiquetas = ms.map((m) => {
+      const tiene = !!imgMapaVigente(m);
+      return `<span class="dg-mapa-wrap">
+        <a class="dg-mapa-tag${m.estado === 'parcial' || m.estado === 'pendiente' ? ' media' : ''}"
+          href="${esc(enlaceAtlas(m))}" target="_blank" rel="noopener"
+          title="${esc(m.descripcion || m.nombre)}${m.estado && m.estado !== 'disponible' ? ' · en el atlas está ' + esc(m.estado) : ''}">
+          <b>${esc(m.numero)}</b>${esc(m.nombre)}</a>
+        <button type="button" class="dg-mapa-cap" data-mapa-cap="${esc(m.id)}"
+          title="${tiene ? 'Volver a traer la imagen de este mapa para el PDF' : 'Traer este mapa del atlas como imagen para el PDF'}">
+          <i data-lucide="${tiene ? 'refresh-cw' : 'image-down'}" class="ic"></i>${tiene ? '' : 'Imagen para el PDF'}</button>
+      </span>`;
+    }).join('');
+    const imgs = ms.map((m) => mapaImgHTML(m, false)).join('');
+    return `<div class="dg-g-mapas"><span class="dg-g-mapas-t"><i data-lucide="map" class="ic"></i>Mapas del atlas</span>${etiquetas}</div>${imgs}`;
   }
 
   // El grid de un entregable: una franja por sub-tema numerado y debajo sus filas.
@@ -639,6 +708,12 @@
         render();
       };
     });
+    main.querySelectorAll('[data-mapa-cap]').forEach((b) => {
+      b.onclick = () => {
+        const m = (catalogoMapas || []).find((x) => x.id === b.dataset.mapaCap);
+        if (m) capturarMapa(m, b);
+      };
+    });
     if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
 
     /* Las fuentes del eje visible se consultan solas la primera vez, sin que la persona tenga
@@ -719,10 +794,16 @@
     const items = ent.ck.map((item, i) => {
       const reqs = requisitos(ent, i);
       const legacy = dato(ent.id, i);
+      // Los mapas de este sub-tema que ya se trajeron del atlas salen como imagen; los que
+      // todavía no, salen como el enlace de siempre (en texto, porque el PDF no tiene enlaces).
+      const todosMapas = mapasDeItem(ent, i);
+      const conImg = todosMapas.filter((m) => imgMapaVigente(m));
+      const sinImg = todosMapas.filter((m) => !conImg.includes(m));
       const cab = `<tr class="dg-pdf-sub"><td colspan="3">
         <b>${esc(numItem(ent, i))}</b> ${esc(item.t)}${marcado(ent.id, i) ? ' ✓' : ''}${legacy ? ` · ${esc(legacy)}` : ''}${
-          mapasDeItem(ent, i).length ? `<span class="dg-pdf-mapas">Mapas del atlas: ${
-            mapasDeItem(ent, i).map((m) => esc(m.numero + ' ' + m.nombre)).join(' · ')}</span>` : ''}</td></tr>`;
+          sinImg.length ? `<span class="dg-pdf-mapas">Mapas del atlas: ${
+            sinImg.map((m) => esc(m.numero + ' ' + m.nombre)).join(' · ')}</span>` : ''}</td></tr>`;
+      const mapasImgHTML = conImg.map((m) => mapaImgHTML(m, true)).join('');
       const filas = reqs.length
         ? reqs.map((r, j) => {
             const v = gCelda(ent.id, i, j);
@@ -730,7 +811,7 @@
               <td>${esc(r.fuente || item.fuente || '—')}</td></tr>`;
           }).join('')
         : '';
-      return cab + filas;
+      return cab + (mapasImgHTML ? `<tr><td colspan="3">${mapasImgHTML}</td></tr>` : '') + filas;
     }).join('');
     const gridPdf = `<div class="rg-tw"><table class="rg-tbl dg-pdf-grid">
       <thead><tr><th>Información requerida</th><th>Dato o hallazgo</th><th>Fuente</th></tr></thead>

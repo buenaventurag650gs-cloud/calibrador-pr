@@ -128,3 +128,13 @@
 .dg-mapa-tag:hover{border-color:var(--accent)}
 .dg-mapa-tag.media{opacity:.72;border-style:dashed}
 .dg-pdf-mapas{display:block;font-size:10px;color:#4a5b6b;margin-top:2px}
+.dg-mapa-wrap{display:inline-flex;align-items:center;gap:4px}
+.dg-mapa-cap{display:inline-flex;align-items:center;gap:4px;border:1px dashed var(--line);background:#fff;
+  border-radius:999px;padding:2px 8px;font-size:10.5px;color:var(--muted);cursor:pointer}
+.dg-mapa-cap:hover{border-color:var(--accent);color:var(--head)}
+.dg-mapa-cap:disabled{opacity:.5;cursor:wait}
+.dg-mapa-cap .ic{width:12px;height:12px}
+.dg-mapaimg,.dg-pdf-mapaimg{margin:8px 0 0 27px;max-width:620px}
+.dg-pdf-mapaimg{margin-left:0}
+.dg-mapaimg img,.dg-pdf-mapaimg img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+.dg-mapaimg .hint,.dg-pdf-mapaimg .hint{margin:4px 0 0}
