@@ -412,7 +412,8 @@ window.DIAG_REQ = {
     { t: 'Kilómetros de red vial cantonal y su clasificación' },
     { t: 'Estado del pavimento de la red nacional', auto: 'lanamme-puentes-rvn|Puentes' },
     { t: 'Puentes y pasos de agua, con su condición' },
-    { t: 'Vías sin pavimentar y comunidades con acceso limitado' }
+    { t: 'Vías sin pavimentar y comunidades con acceso limitado' },
+    { t: 'Puntaje del cantón en el pilar Infraestructura del Índice de Competitividad Nacional', auto: 'icn-competitividad|Infraestructura' }
   ],
   'DAE-006.2': [
     { t: 'Rutas de transporte público que sirven el cantón', auto: 'aresep-rutas-bus|Ramales' },
@@ -466,7 +467,8 @@ window.DIAG_REQ = {
     { t: 'Empresa distribuidora y porcentaje del territorio que atiende' },
     { t: 'Cobertura eléctrica de las viviendas (%)' },
     { t: 'Alumbrado público: cobertura y estado' },
-    { t: 'Capacidad de la red para nuevos desarrollos' }
+    { t: 'Capacidad de la red para nuevos desarrollos' },
+    { t: 'Puntaje del cantón en el pilar Acceso a TIC (redes de datos e internet) del Índice de Competitividad Nacional', auto: 'icn-competitividad|Acceso a TICS' }
   ],
 
   /* ── DAE-008 Servicios Comunales ────────────────────────────────────── */
@@ -482,7 +484,9 @@ window.DIAG_REQ = {
     { t: 'Hospitales y áreas de salud que atienden el cantón', auto: 'ccss-sedes-salud|Áreas' },
     { t: 'Centros educativos por nivel (preescolar, primaria, secundaria)', auto: 'mep-centros-educativos|Centros educativos' },
     { t: 'Matrícula y capacidad de los centros educativos' },
-    { t: 'Radios de cobertura y comunidades mal servidas' }
+    { t: 'Radios de cobertura y comunidades mal servidas' },
+    { t: 'Puntaje del cantón en el pilar Salud del Índice de Competitividad Nacional', auto: 'icn-competitividad|Salud' },
+    { t: 'Puntaje del cantón en el pilar Habilidades y Competencias (escolaridad y educación técnica) del Índice de Competitividad Nacional', auto: 'icn-competitividad|Habilidades y Competencias' }
   ],
   'DAE-008.3': [
     { t: 'Instalaciones deportivas (canchas, gimnasios, polideportivos)' },
@@ -534,7 +538,8 @@ window.DIAG_REQ = {
     { t: 'Principales actividades productivas por sector (primario, secundario, terciario)', auto: 'osm-actividades-economicas|identificad' },
     { t: 'Empresas por tamaño (micro, pequeña, mediana, grande)' },
     { t: 'Patentes municipales activas por actividad' },
-    { t: 'Actividades emergentes y en declive' }
+    { t: 'Actividades emergentes y en declive' },
+    { t: 'Puntaje del cantón en el pilar Dinamismo de Mercados del Índice de Competitividad Nacional', auto: 'icn-competitividad|Dinamismo de Mercados' }
   ],
   'DAE-010.2': [
     { t: 'Superficie destinada a uso industrial, comercial y agropecuario', auto: 'ign-cultivos-superficie|cultivo mapeada' },
@@ -577,7 +582,8 @@ window.DIAG_REQ = {
     { t: 'Personal técnico municipal por área (planificación, catastro, ingeniería)' },
     { t: 'Presupuesto municipal e ingresos propios' },
     { t: 'Plataformas y herramientas disponibles (SIG, catastro digital, trámites en línea)' },
-    { t: 'Experiencia previa de la municipalidad en planificación territorial' }
+    { t: 'Experiencia previa de la municipalidad en planificación territorial' },
+    { t: 'Puntaje del cantón en el pilar Instituciones (transparencia, presupuesto, trámites digitales) del Índice de Competitividad Nacional', auto: 'icn-competitividad|Instituciones' }
   ],
   'DAE-011.3': [
     { t: 'Plan de desarrollo humano local vigente' },
