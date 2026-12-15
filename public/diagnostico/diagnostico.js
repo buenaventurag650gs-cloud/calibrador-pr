@@ -36,9 +36,14 @@
    EXPORTACIÓN
 
    Cada eje se descarga por separado en PDF: portada con el escudo municipal (mismo
-   endpoint /api/escudos que usan los reglamentos) y luego los entregables de ese eje con su
-   checklist y notas, más la síntesis al final. No lleva índice ni subportadas por capítulo
-   —un eje es un documento corto—, así que el armado es más simple que el de motor.js.
+   endpoint /api/escudos que usan los reglamentos), índice con la página real de cada
+   entregable (mismo truco que motor.js: el cuerpo se dibuja primero, se anota en qué
+   página real cayó cada capítulo, y el índice se dibuja al final con esos números y luego
+   se trae al frente con doc.movePage), cada DAE numerado como capítulo (I, II, III…) y
+   luego los entregables de ese eje con su checklist y notas, más la síntesis al final.
+   No lleva subportadas con foto por capítulo —un eje es un documento corto, no hace falta
+   ese quiebre visual— así que el armado es más simple que el de motor.js, pero el índice
+   usa exactamente el mismo mecanismo de página real.
 */
 (function () {
   'use strict';
@@ -88,6 +93,9 @@
      conseguir para poder redactarlo. El valor de cada fila se guarda con la
      clave "DAE-001|0|2": entregable, número del sub-tema y número de la fila. */
   function numItem(ent, i) { return ent.id.replace(/^DAE-/, '') + '.' + (i + 1); }
+  // Numeración de capítulo para el PDF (uno por DAE del eje): I, II, III… igual que motor.js.
+  const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+  function numCap(ci) { return ROM[ci + 1] || String(ci + 1); }
   function requisitos(ent, i) { return ((window.DIAG_REQ || {})[ent.id + '.' + (i + 1)]) || []; }
   function claveCelda(entId, i, j) { return entId + '|' + i + '|' + j; }
   function gCelda(entId, i, j) { return st().grid[claveCelda(entId, i, j)] || ''; }
@@ -789,7 +797,7 @@
       </div>
     </div>`;
   }
-  function entregablePdfHTML(ent) {
+  function entregablePdfHTML(ent, ci) {
     // En el PDF el grid sale como tabla: cada sub-tema con sus datos y lo que ya se consolidó.
     const items = ent.ck.map((item, i) => {
       const reqs = requisitos(ent, i);
@@ -824,7 +832,8 @@
       ${base ? `<p class="dg-pdf-dev-l">Información base y cartográfica</p><p class="rg-p">${esc(base).replace(/\n/g, '<br>')}</p>` : ''}
       ${analisis ? `<p class="dg-pdf-dev-l">Análisis para el ordenamiento territorial</p><p class="rg-p">${esc(analisis).replace(/\n/g, '<br>')}</p>` : ''}
     </div>` : '';
-    return `<div class="dg-pdf-ent">
+    return `<div class="dg-pdf-ent" data-ent="${esc(ent.id)}" data-ci="${ci}">
+      <div class="dg-pdf-cap">Capítulo ${numCap(ci)}</div>
       <div class="rg-art"><span class="dg-code">${esc(ent.id)}</span>${esc(ent.t)}</div>
       <p class="rg-p">${esc(ent.desc)}</p>
       <p class="dg-pdf-fund">${esc(ent.fundamento)}</p>
@@ -837,10 +846,22 @@
   function sintesisPdfHTML(eje) {
     const filas = SINTESIS_CAMPOS.map((cp) => `<tr><td class="rh">${esc(cp.t)}</td>
       <td style="text-align:left">${esc(sintesis(eje.id, cp.id)).replace(/\n/g, '<br>') || '<span class="rna">Sin completar</span>'}</td></tr>`).join('');
-    return `<div class="dg-pdf-sint">
+    return `<div class="dg-pdf-sint" data-sint="1">
       <div class="rg-cap"><span>Resultados</span>Síntesis del eje</div>
       <div class="rg-tw"><table class="rg-tbl"><tbody>${filas}</tbody></table></div>
     </div>`;
+  }
+  // Índice del eje: un renglón por DAE (capítulo) más la síntesis final. La página de cada
+  // uno se completa después, cuando ya se dibujó el cuerpo y se sabe en qué página real cayó
+  // —el mismo truco de motor.js (ver buildIndexHTML/downloadPdf ahí)—, nunca una previsión.
+  function buildIndexHTML(eje) {
+    const filas = eje.entregables.map((ent, ci) =>
+      `<div class="rg-idx-row" data-pg="${esc(ent.id)}"><span class="rg-idx-n">${numCap(ci)}</span>` +
+      `<span class="rg-idx-t">${esc(ent.id)} · ${esc(ent.t)}</span><span class="rg-idx-pg"></span></div>`
+    ).join('');
+    const sint = `<div class="rg-idx-row" data-pg="sint"><span class="rg-idx-n">—</span>` +
+      `<span class="rg-idx-t">Resultados · Síntesis del eje</span><span class="rg-idx-pg"></span></div>`;
+    return `<div class="rg-idx-head"><h2>Índice</h2><p class="hint">Contenido de este eje del diagnóstico.</p></div>${filas}${sint}`;
   }
   let hyphenateEs = null;
   function hyph(html) {
@@ -852,11 +873,16 @@
       return hyphenateEs(html);
     } catch (e) { return html; }
   }
-  function groupByHeight(children, pageHpxCSS) {
+  // breakBefore(el), si se pasa, fuerza un grupo (página) nuevo justo antes de ese elemento
+  // aunque todavía quepa en la página actual —así cada DAE/capítulo arranca su propia página,
+  // igual que hace motor.js con sus capítulos—, y de paso deja que cada uno quede en una sola
+  // página-grupo para anotarle su número de página real (ver downloadEjePdf).
+  function groupByHeight(children, pageHpxCSS, breakBefore) {
     const pages = [[]]; let pageStart = 0;
     children.forEach((el) => {
       const top = el.offsetTop, bottom = top + el.offsetHeight;
-      if (pages[pages.length - 1].length && (bottom - pageStart) > pageHpxCSS) { pages.push([]); pageStart = top; }
+      const forzar = breakBefore && breakBefore(el) && pages[pages.length - 1].length;
+      if (forzar || (pages[pages.length - 1].length && (bottom - pageStart) > pageHpxCSS)) { pages.push([]); pageStart = top; }
       pages[pages.length - 1].push(el);
     });
     return pages;
@@ -961,31 +987,67 @@
       const coverHost = mkHost();
       coverHost.style.height = pageHpxCSS + 'px';
       coverHost.innerHTML = hyph(buildCoverHTML(s, eje, escudoImg));
+      // El encabezado (cantón + eje) ya no abre el cuerpo: pasa a la página del índice, igual
+      // que en motor.js, así el cuerpo empieza limpio con el primer DAE y la página 1 de cada
+      // capítulo coincide con el primer grupo que le toca.
       const head = `<header class="rg-head"><div class="ey">Diagnóstico Territorial · ${esc(s.datos.canton || '')}</div><h2>${esc(eje.t)}</h2><p class="hint">${esc(eje.resumen)}</p></header>`;
       const body = eje.entregables.map(entregablePdfHTML).join('') + sintesisPdfHTML(eje);
       const host = mkHost();
-      host.innerHTML = hyph(head) + hyph(body);
-      // Tiene que estar en el documento ANTES de medir: offsetTop/offsetHeight salen todos en
+      host.innerHTML = hyph(body);
+      const idxHost = mkHost();
+      idxHost.innerHTML = hyph(head) + buildIndexHTML(eje);
+      // Tienen que estar en el documento ANTES de medir: offsetTop/offsetHeight salen todos en
       // 0 en un elemento fuera del árbol de layout, y entonces groupByHeight metería todo el
       // eje en un solo grupo (el recorte genérico de addCanvas lo partiría igual, pero a ciegas,
       // dejando páginas casi en blanco en vez de cortar entre entregables).
       document.body.appendChild(host); renderHosts.push(host);
+      document.body.appendChild(idxHost); renderHosts.push(idxHost);
       if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
       await av.paso('Midiendo dónde cae cada corte de página…', 20, FRASES[2]);
       await new Promise((r) => setTimeout(r, 60));
-      const pages = groupByHeight(Array.from(host.children), pageHpxPlan);
+      // Cada DAE (y la síntesis) fuerza su propia página: así el índice puede apuntar a una
+      // página real y no a una previsión, y el documento queda más ordenado por capítulos.
+      const pages = groupByHeight(Array.from(host.children), pageHpxPlan,
+        (el) => el.classList.contains('dg-pdf-ent') || el.classList.contains('dg-pdf-sint'));
+      const idxPages = groupByHeight(Array.from(idxHost.children), pageHpxPlan).filter((p) => p.length);
+      const IDX = idxPages.length || 1;
       const {jsPDF} = window.jspdf; const doc = new jsPDF({ unit: 'mm', format: 'letter', orientation: 'portrait' });
-      await av.paso('Dibujando la portada…', 25, 'Sellando la portada con el escudo');
+      await av.paso('Dibujando la portada…', 15, 'Sellando la portada con el escudo');
       const coverCanvas = await renderPage(coverHost);
       addCanvas(doc, coverCanvas, true);
+      // El cuerpo se dibuja primero (el índice va al final y luego se trae al frente) para que
+      // cada capítulo quede numerado con la página real que le tocó, no con una prevista —
+      // mismo truco que usa motor.js con sus capítulos de reglamento.
+      const paginaDe = {};
       for (let gi = 0; gi < pages.length; gi++) {
         if (av.cancelado) { c.toast('Generación cancelada'); return; }
-        await av.paso(`Dibujando la página ${doc.getNumberOfPages() + 1}…`, 30 + 60 * (gi / pages.length), FRASES[gi % FRASES.length]);
+        await av.paso(`Dibujando la página ${doc.getNumberOfPages() + 1}…`, 25 + 55 * (gi / pages.length), FRASES[gi % FRASES.length]);
         const pageHost = mkHost();
         pages[gi].forEach((el) => pageHost.appendChild(el.cloneNode(true)));
         const canvas = await renderPage(pageHost);
         addCanvas(doc, canvas, false);
+        const primero = pages[gi][0];
+        if (primero && primero.dataset && primero.dataset.ent) paginaDe[primero.dataset.ent] = doc.getNumberOfPages() - (Math.ceil(canvas.height / Math.round(pageHpxCSS * SCALE)) - 1);
+        if (primero && primero.dataset && primero.dataset.sint) paginaDe.sint = doc.getNumberOfPages() - (Math.ceil(canvas.height / Math.round(pageHpxCSS * SCALE)) - 1);
       }
+      // Ahora sí se conoce la página real de cada DAE: se completa el índice con su número,
+      // sumando las páginas que el propio índice va a ocupar por delante.
+      idxHost.querySelectorAll('.rg-idx-row[data-pg]').forEach((row) => {
+        const n = paginaDe[row.dataset.pg];
+        row.querySelector('.rg-idx-pg').textContent = n != null ? 'pág. ' + (n + IDX) : '';
+      });
+      await av.paso('Dibujando el índice…', 85, 'Numerando los capítulos');
+      for (let gi = 0; gi < idxPages.length; gi++) {
+        if (av.cancelado) { c.toast('Generación cancelada'); return; }
+        const pageHost = mkHost();
+        idxPages[gi].forEach((el) => pageHost.appendChild(el.cloneNode(true)));
+        const canvas = await renderPage(pageHost);
+        addCanvas(doc, canvas, false);
+      }
+      // El índice quedó al final; se trae al frente, justo después de la portada, moviendo
+      // siempre la última página a la posición 2 (jsPDF reubica la página entera).
+      for (let k = 0; k < IDX; k++) doc.movePage(doc.getNumberOfPages(), 2);
+      doc.setPage(doc.getNumberOfPages());
       await av.paso('Cerrando el documento…', 97, 'Listo para firmar');
       const name = `PR_${(s.datos.canton || 'canton').replace(/[^\wÁÉÍÓÚÑáéíóúñ]+/g, '_')}_-_Diagnostico_${eje.id}.pdf`;
       const paginas = doc.getNumberOfPages();

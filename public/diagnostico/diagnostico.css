@@ -62,8 +62,8 @@
 .dg-g-fte{font-size:11.5px;color:var(--muted)}
 .dg-g-fte a{color:var(--accent-text);font-weight:700;text-decoration:none}
 .dg-g-fte a:hover{text-decoration:underline}
-.dg-pdf-grid td{font-size:11px;padding:4px 7px}
-.dg-pdf-sub>td{background:#eef2f6;font-size:11.5px}
+.dg-pdf-grid td{font-size:11px;padding:6px 9px}
+.dg-pdf-sub>td{background:#eef2f6;font-size:11.5px;padding:8px 9px}
 
 .dg-notas-l{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
 .dg-notas{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;color:var(--ink);background:var(--bg);resize:vertical;min-height:44px}
@@ -110,14 +110,20 @@
 .dg-sint:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 
 /* ---------- Solo PDF (dentro de .rg-pdf-render) ---------- */
-.dg-pdf-ent{margin:0 0 6px}
-.dg-pdf-fund{font-size:11px;color:#586577;margin:2px 0 8px;font-style:italic}
+/* Cada DAE abre su propia página (ver groupByHeight con breakBefore en downloadEjePdf), así
+   que el margen inferior ya no separa un capítulo del siguiente en la misma hoja; se deja de
+   todos modos para que, si algún visor junta dos grupos, no queden pegados. */
+.dg-pdf-ent{margin:0 0 26px;padding-top:6px}
+/* Rótulo "Capítulo I" encima del código DAE, como en los reglamentos (mismo estilo visual que
+   .rg-sub-n, pero en línea porque acá no hay subportada con foto). */
+.dg-pdf-cap{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text,#1f4e79);margin:0 0 6px}
+.dg-pdf-fund{font-size:11px;color:#586577;margin:4px 0 14px;font-style:italic}
 .dg-pdf-dato{margin-top:2px;font-size:11px;color:#2e7d4f;font-weight:600}
-.dg-pdf-nota{background:#f6f8fb;border-radius:8px;padding:8px 12px;font-size:12.5px}
+.dg-pdf-nota{background:#f6f8fb;border-radius:8px;padding:10px 14px;margin:14px 0 0;font-size:12.5px}
 .dg-pdf-sint .rg-tbl td.rh{width:30%}
-.dg-pdf-dev{margin-top:10px;padding-top:4px}
-.dg-pdf-dev-l{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#586577;margin:10px 0 2px}
-.dg-pdf-dev-l:first-of-type{margin-top:4px}
+.dg-pdf-dev{margin-top:18px;padding-top:8px}
+.dg-pdf-dev-l{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#586577;margin:14px 0 3px}
+.dg-pdf-dev-l:first-of-type{margin-top:6px}
 /* Láminas del atlas que ilustran cada sub-tema: el mismo mapa que después acompaña al informe. */
 .dg-g-mapas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:7px 0 0 27px}
 .dg-g-mapas-t{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
