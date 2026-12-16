@@ -334,7 +334,7 @@ window.DIAG_REQ = {
     { t: 'Verificación de campo realizada (fecha y cobertura)' }
   ],
   'DAE-003.2': [
-    { t: 'Áreas Silvestres Protegidas en el cantón (nombre, categoría, superficie)' },
+    { t: 'Áreas Silvestres Protegidas en el cantón (nombre, categoría, superficie)', auto: 'sinac-areas-protegidas|tocan el cantón' },
     { t: 'Patrimonio Natural del Estado identificado' },
     { t: 'Zona Marítimo Terrestre, si el cantón es costero' },
     { t: 'Corredores biológicos y otras figuras de manejo' }
@@ -621,7 +621,7 @@ window.DIAG_REQ = {
     { t: 'Leyes o decretos específicos para este territorio' },
     { t: 'Áreas silvestres protegidas que tocan el cantón (parques, refugios, zonas protectoras)', auto: 'sinac-areas-protegidas|tocan el cantón' },
     { t: 'Zona Marítimo Terrestre dentro del cantón (zona pública y restringida)', auto: 'zmt-cantones|pública' },
-    { t: 'Declaratorias de patrimonio histórico-arquitectónico' },
+    { t: 'Declaratorias de patrimonio histórico-arquitectónico', auto: 'patrimonio-bienes-culturales|declarados' },
     { t: 'Limitaciones registrales de alcance cantonal' },
     { t: 'Conflictos de límites cantonales o distritales pendientes' }
   ]
