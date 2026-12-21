@@ -489,19 +489,19 @@ window.DIAG_REQ = {
     { t: 'Puntaje del cantón en el pilar Habilidades y Competencias (escolaridad y educación técnica) del Índice de Competitividad Nacional', auto: 'icn-competitividad|Habilidades y Competencias' }
   ],
   'DAE-008.3': [
-    { t: 'Instalaciones deportivas (canchas, gimnasios, polideportivos)' },
-    { t: 'Salones comunales y su administración' },
+    { t: 'Instalaciones deportivas (canchas, gimnasios, polideportivos)', auto: 'osm-facilidades-comunales|Instalaciones deportivas' },
+    { t: 'Salones comunales y su administración', auto: 'osm-facilidades-comunales|Salones comunales' },
     { t: 'Estado de las instalaciones y uso actual' },
     { t: 'Comité cantonal de deportes y su programación' }
   ],
   'DAE-008.4': [
     { t: 'Bibliotecas públicas y su ubicación' },
-    { t: 'Museos, casas de la cultura y centros culturales' },
+    { t: 'Museos, casas de la cultura y centros culturales', auto: 'osm-facilidades-comunales|Espacios culturales' },
     { t: 'Programación cultural permanente' },
     { t: 'Entidad que administra cada espacio' }
   ],
   'DAE-008.5': [
-    { t: 'Mercado municipal: ubicación, puestos y condición' },
+    { t: 'Mercado municipal: ubicación, puestos y condición', auto: 'osm-facilidades-comunales|Mercados' },
     { t: 'Ferias del agricultor: sitio, días y cantidad de puestos' },
     { t: 'CEN-CINAI y centros de cuido (ubicación y capacidad)' },
     { t: 'Demanda no cubierta de servicios de cuido' }
