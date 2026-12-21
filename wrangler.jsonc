@@ -1,14 +1,21 @@
 {
   // Calibrador de perillas: sitio estático servido por Cloudflare Workers (static assets),
-  // más un script propio (worker.js) que agrega el endpoint /api/escudos para la portada
-  // del PDF de los reglamentos. El binding ASSETS es lo que le permite al script servir
-  // los archivos de ./public y leer escudos.json.
+  // más un script propio (worker.js) que agrega /api/escudos, /api/base y /api/fuente, y
+  // el candado de cuentas (correo + clave, aprobación manual) — ver worker.js y
+  // app-acceso.js. run_worker_first hace que el script corra antes de servir cualquier
+  // archivo estático, para que el candado alcance a todo el sitio.
   "name": "calibrador-perillas",
   "compatibility_date": "2026-11-01",
   "main": "worker.js",
   "assets": {
     "directory": "./public",
     "not_found_handling": "single-page-application",
-    "binding": "ASSETS"
-  }
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  // Misma base D1 que planoexactocr (binding DB): guarda la tabla calibrador_usuarios,
+  // para que el admin de planoexactocr.com la pueda activar desde su panel.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "planoexactocr-usuarios" }
+  ]
 }
