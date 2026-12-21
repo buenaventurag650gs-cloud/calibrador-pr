@@ -558,7 +558,7 @@ window.DIAG_REQ = {
     { t: 'Fuente y año de los valores usados' }
   ],
   'DAE-010.4': [
-    { t: 'Cantidad de fincas y tamaño promedio' },
+    { t: 'Cantidad de fincas y tamaño promedio', auto: 'cenagro-fincas|fincas agropecuarias' },
     { t: 'Tenencia de la tierra (propia, arrendada, en posesión)' },
     { t: 'Transacciones y tendencia reciente del mercado' },
     { t: 'Fraccionamiento de fincas y presión de urbanización' }
