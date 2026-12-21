@@ -258,16 +258,16 @@ window.DIAG_REQ = {
   ],
   'DAE-001.2': [
     { t: 'Población proyectada al año horizonte del plan regulador', auto: 'ccss-poblacion-distrito|proyectada a 2040' },
-    { t: 'Serie de proyección por distrito (quinquenios)' },
+    { t: 'Serie de proyección por distrito (quinquenios)', auto: 'ccss-poblacion-distrito|proyectada a 2050' },
     { t: 'Supuesto de crecimiento con que se hizo la proyección' },
     { t: 'Institución y año de la proyección usada' }
   ],
   'DAE-001.3': [
-    { t: 'Población por grupo de edad (tabla)' },
+    { t: 'Población por grupo de edad (tabla)', auto: 'ccss-estructura-edad|menores de 15 años' },
     { t: 'Población por sexo y por distrito', auto: 'inec-poblacion-distrito|mujeres' },
     { t: 'Porcentaje de personas de 65 años y más', auto: 'inec-poblacion-distrito|65' },
     { t: 'Relación de dependencia (menores de 15 y mayores de 64 por cada 100 en edad de trabajar)', auto: 'inec-poblacion-distrito|dependencia' },
-    { t: 'Grupo de edad más numeroso y lectura para servicios' }
+    { t: 'Grupo de edad más numeroso y lectura para servicios', auto: 'ccss-estructura-edad|de 15 a 64 años' }
   ],
   'DAE-001.4': [
     { t: 'Población en zona urbana (personas y %)', auto: 'censo2011-social-cantonal|población urbana (censo 2011)' },
@@ -336,7 +336,7 @@ window.DIAG_REQ = {
   'DAE-003.2': [
     { t: 'Áreas Silvestres Protegidas en el cantón (nombre, categoría, superficie)', auto: 'sinac-areas-protegidas|tocan el cantón' },
     { t: 'Patrimonio Natural del Estado identificado' },
-    { t: 'Zona Marítimo Terrestre, si el cantón es costero' },
+    { t: 'Zona Marítimo Terrestre, si el cantón es costero', auto: 'zmt-cantones|Zona restringida' },
     { t: 'Corredores biológicos y otras figuras de manejo' }
   ],
   'DAE-003.3': [
@@ -464,7 +464,7 @@ window.DIAG_REQ = {
     { t: 'Comunidades sin servicio y prácticas de disposición informal' }
   ],
   'DAE-007.5': [
-    { t: 'Empresa distribuidora y porcentaje del territorio que atiende' },
+    { t: 'Empresa distribuidora y porcentaje del territorio que atiende', auto: 'aresep-electricidad|operador eléctrico principal' },
     { t: 'Cobertura eléctrica de las viviendas (%)' },
     { t: 'Alumbrado público: cobertura y estado' },
     { t: 'Capacidad de la red para nuevos desarrollos' },
@@ -554,7 +554,7 @@ window.DIAG_REQ = {
   'DAE-010.3': [
     { t: 'Valor del suelo urbano por zona homogénea (₡/m²)', auto: 'ont-valor-suelo|suelo urbano' },
     { t: 'Valor del suelo rural por zona homogénea (₡/m²)', auto: 'ont-valor-suelo|suelo rural' },
-    { t: 'Zonas de mayor y menor valor del cantón' },
+    { t: 'Zonas de mayor y menor valor del cantón', auto: 'ont-valor-suelo|Valor máximo' },
     { t: 'Fuente y año de los valores usados' }
   ],
   'DAE-010.4': [
