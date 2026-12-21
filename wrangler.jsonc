@@ -1,12 +1,22 @@
 {
   // Calibrador de perillas: sitio estático servido por Cloudflare Workers (static assets),
   // más un script propio (worker.js) que agrega /api/escudos, /api/base y /api/fuente, y
-  // el candado de cuentas (correo + clave, aprobación manual) — ver worker.js y
-  // app-acceso.js. run_worker_first hace que el script corra antes de servir cualquier
-  // archivo estático, para que el candado alcance a todo el sitio.
+  // el candado de acceso por correo (enlace de un solo uso, activación manual desde el
+  // admin de PlanoExactoCR) — ver worker.js y app-acceso.js. run_worker_first hace que el
+  // script corra antes de servir cualquier archivo estático, para que el candado alcance
+  // a todo el sitio.
   "name": "calibrador-perillas",
   "compatibility_date": "2026-11-01",
   "main": "worker.js",
+  // Sin la dirección pública *.workers.dev, para que no haya una segunda puerta de entrada
+  // al sitio además del dominio propio.
+  "workers_dev": false,
+  // Dominio del panel al que apuntan los avisos, y correo que los recibe. La llave
+  // RESEND_API_KEY va aparte, como variable secreta en el panel de Cloudflare.
+  "vars": {
+    "DOMINIO": "planoexactocr.com",
+    "AVISOS_A": "planoexactocr@gmail.com"
+  },
   "assets": {
     "directory": "./public",
     "not_found_handling": "single-page-application",
