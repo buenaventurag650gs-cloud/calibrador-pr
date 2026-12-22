@@ -430,7 +430,7 @@ window.DIAG_REQ = {
   /* ── DAE-006 Circulación y Transporte ───────────────────────────────── */
   'DAE-006.1': [
     { t: 'Kilómetros de red vial nacional por ruta', auto: 'mopt-red-vial-nacional|Kilómetros' },
-    { t: 'Kilómetros de red vial cantonal y su clasificación', cand: 'MOPT/CONAVI (Decreto de Clasificación de la Red Vial Cantonal)' },
+    { t: 'Kilómetros de red vial cantonal y su clasificación', cand: 'se revisó el nodo de MOPT en el SNIT (CONAVI y Secretaría de Planificación Sectorial): solo publican la Red Vial Nacional (ya conectada) y planes de conservación vial, no la clasificación cantonal del Decreto; puede que solo exista como documento por cantón, no como capa geoespacial' },
     { t: 'Estado del pavimento de la red nacional', auto: 'lanamme-puentes-rvn|Puentes' },
     { t: 'Puentes y pasos de agua, con su condición' },
     { t: 'Vías sin pavimentar y comunidades con acceso limitado' },
@@ -439,7 +439,7 @@ window.DIAG_REQ = {
   'DAE-006.2': [
     { t: 'Rutas de transporte público que sirven el cantón', auto: 'aresep-rutas-bus|Ramales' },
     { t: 'Empresas operadoras y su concesión', auto: 'aresep-rutas-bus|Operadores' },
-    { t: 'Frecuencias y horarios de las rutas principales', cand: 'ARESEP (la misma concesión de aresep-rutas-bus trae horarios)' },
+    { t: 'Frecuencias y horarios de las rutas principales', cand: 'se revisó el nodo del Consejo de Transporte Público (CTP) en el SNIT: publica el trazado de las rutas y las paradas, pero no frecuencias ni horarios como dato geoespacial' },
     { t: 'Ubicación de las paradas y su condición (caseta, señalización)', propio: true },
     { t: 'Comunidades sin servicio de transporte público' }
   ],
@@ -463,10 +463,10 @@ window.DIAG_REQ = {
     { t: 'Abonados y cobertura de la población (%)', auto: 'aresep-acueductos-comunales|abonados reportados' },
     { t: 'Fuentes de agua y caudal concesionado', auto: 'minae-concesiones-agua|l/s otorgados en total' },
     { t: 'Capacidad remanente del sistema y zonas con racionamiento', propio: true },
-    { t: 'Calidad del agua suministrada (potable o no potable)', cand: 'AyA (informes de potabilidad / IGAP)' }
+    { t: 'Calidad del agua suministrada (potable o no potable)', cand: 'AyA (informes de potabilidad / IGAP); el AyA no tiene nodo propio con capas en el SNIT (solo aparece a través de ARESEP, que regula mas no mide potabilidad), habría que ver si el IGAP se publica en otro sitio' }
   ],
   'DAE-007.2': [
-    { t: 'Cobertura de alcantarillado sanitario (%)', cand: 'AyA' },
+    { t: 'Cobertura de alcantarillado sanitario (%)', cand: 'AyA; mismo caso — sin nodo propio en el SNIT' },
     { t: 'Planta de tratamiento: existencia, capacidad y estado', propio: true },
     { t: 'Porcentaje de viviendas con tanque séptico', cand: 'INEC (censo de vivienda)' },
     { t: 'Sistema de drenaje pluvial y puntos de inundación', propio: true }
@@ -486,7 +486,7 @@ window.DIAG_REQ = {
   ],
   'DAE-007.5': [
     { t: 'Empresa distribuidora y porcentaje del territorio que atiende', auto: 'aresep-electricidad|operador eléctrico principal' },
-    { t: 'Cobertura eléctrica de las viviendas (%)', cand: 'ICE/CNFL o INEC (censo de vivienda)' },
+    { t: 'Cobertura eléctrica de las viviendas (%)', cand: 'ICE/CNFL o INEC (censo de vivienda); el ICE no tiene nodo con capas en el SNIT' },
     { t: 'Alumbrado público: cobertura y estado', propio: true },
     { t: 'Capacidad de la red para nuevos desarrollos', propio: true },
     { t: 'Puntaje del cantón en el pilar Acceso a TIC (redes de datos e internet) del Índice de Competitividad Nacional', auto: 'icn-competitividad|Acceso a TICS' }
@@ -595,7 +595,7 @@ window.DIAG_REQ = {
   /* ── DAE-011 Político Institucional ─────────────────────────────────── */
   'DAE-011.1': [
     { t: 'Instituciones públicas con competencia en el territorio y qué les corresponde' },
-    { t: 'Concejos municipales de distrito, si existen', cand: 'TSE/IFAM' },
+    { t: 'Concejos municipales de distrito, si existen', cand: 'TSE/IFAM; el TSE no tiene nodo con capas propias en el SNIT (la división territorial se publica por el IGN)' },
     { t: 'Federación o liga de municipalidades a la que pertenece el cantón', cand: 'IFAM' },
     { t: 'Traslape de competencias detectado', propio: true }
   ],
@@ -608,8 +608,8 @@ window.DIAG_REQ = {
   ],
   'DAE-011.3': [
     { t: 'Plan de desarrollo humano local vigente', propio: true },
-    { t: 'Políticas y planes nacionales que afectan el cantón (PNDU, planes regionales)', cand: 'MIDEPLAN' },
-    { t: 'Planes sectoriales con incidencia territorial', cand: 'MIDEPLAN' },
+    { t: 'Políticas y planes nacionales que afectan el cantón (PNDU, planes regionales)', cand: 'MIDEPLAN; sin nodo con capas en el SNIT, son documentos de planificación, no datos geoespaciales' },
+    { t: 'Planes sectoriales con incidencia territorial', cand: 'MIDEPLAN; mismo caso' },
     { t: 'Proyectos de inversión pública previstos en el cantón', cand: 'MIDEPLAN (SNIP/BPIP)' }
   ],
   'DAE-011.4': [
