@@ -1598,8 +1598,123 @@ const GLOS=[
  // Alertas
  ['Alertas de coherencia','Alertas de coherencia','Reglas que detectan contradicciones entre perillas o con el gradiente. Las críticas impiden aplicar la norma; las de revisión piden ajustar.',null,null],
  ['Reglas que se verifican','Alertas de coherencia','Cada zona se revisa con estas reglas; además, las perillas con dirección deben respetar el gradiente.','D01 + D05 ≤ 100 · C02 − 2 × E02 ≥ 3 m · E01 + E02 < fondo · fondo ÷ frente ≤ C03 · construible ÷ viviendas ≥ 45 m² · C05 ÷ 10 ≥ C04 · espacio público requerido ≤ cesión · D08 ≥ D03 · C09 ≥ C04 · demanda de agua ≤ disponibilidad',null],
+ /* Términos normativos: el vocabulario jurídico que usa el articulado de los reglamentos.
+    A diferencia de las demás categorías, que explican el sistema de perillas y el proceso,
+    estos términos tienen efecto legal: son los que el Reglamento de Generalidades publica
+    como definiciones oficiales del plan (token {{glosario}} en reglamentos/motor.js). Por
+    eso se redactan como definición y no como explicación didáctica. Lo que ya está definido
+    arriba como parámetro urbanístico (lote mínimo, cobertura, retiros, derecho de vía) no se
+    repite acá. */
+ // Suelo, predio y estructura predial
+ ['Predio','Términos normativos','Porción de terreno delimitada por linderos, con independencia de su condición registral. Es el objeto sobre el que recaen los parámetros de la zona.',null,null],
+ ['Lote','Términos normativos','Predio resultante de un fraccionamiento, apto para edificar, con frente a vía pública o a la franja de acceso que el plan admita.',null,'C01'],
+ ['Parcela','Términos normativos','Predio resultante de un fraccionamiento con fines agrícolas, pecuarios, forestales o mixtos, cuyo destino es productivo y no urbano.',null,null],
+ ['Finca','Términos normativos','Inmueble inscrito en el Registro Nacional bajo un número de folio real.',null,null],
+ ['Finca madre','Términos normativos','Finca original de la que se desprenden los lotes o parcelas de un fraccionamiento. Varios parámetros se calculan sobre ella y no sobre el lote resultante.',null,'C04'],
+ ['Manzana','Términos normativos','Superficie edificable delimitada en todos sus lados por vía pública.',null,'F05'],
+ ['Línea de propiedad','Términos normativos','Lindero del predio con la vía pública. Marca dónde termina el dominio privado y empieza el derecho de vía.',null,null],
+ ['Línea de construcción','Términos normativos','Límite a partir del cual se puede edificar dentro del predio, una vez aplicado el retiro frontal.',null,'E01'],
+ ['Alineamiento','Términos normativos','Acto municipal que fija, para un predio concreto, la línea de construcción y las afectaciones que le aplican.',null,null],
+ ['Antejardín','Términos normativos','Franja entre la línea de propiedad y la línea de construcción. Es espacio privado de uso restringido: no se edifica y actúa como transición entre la calle y el edificio.',null,'E01'],
+ ['Área urbanizable','Términos normativos','Suelo donde el plan admite fraccionamiento con fines urbanísticos y urbanización, por contar con aptitud y con soporte de servicios.',null,null],
+ ['Área no urbanizable','Términos normativos','Suelo donde el plan no admite urbanización, por su valor ambiental o productivo, por amenaza natural o por falta de soporte.',null,null],
+ ['Uso no conforme','Términos normativos','Actividad o edificación existente y legalmente establecida antes del plan, que la zonificación nueva ya no permitiría. Su régimen lo fija el Reglamento de Generalidades.',null,'K03'],
+ // Fraccionamiento y urbanización
+ ['Fraccionamiento','Términos normativos','División de una finca en dos o más partes, con o sin apertura de vías.',null,null],
+ ['Fraccionamiento simple','Términos normativos','División que no requiere apertura de vías ni obras de urbanización, porque los predios resultantes enfrentan vía pública existente.',null,'C06'],
+ ['Fraccionamiento con fines urbanísticos','Términos normativos','División destinada a generar lotes para edificar, que requiere obras de infraestructura y cesión de áreas públicas.',null,'C06'],
+ ['Segregación','Términos normativos','Desprendimiento de una porción de una finca madre, que pasa a inscribirse como finca independiente.',null,'C05'],
+ ['Urbanización','Términos normativos','Fraccionamiento con apertura de vías y dotación de infraestructura, que se entrega con obras recibidas y áreas públicas cedidas.',null,null],
+ ['Fraccionador','Términos normativos','Persona física o jurídica que promueve un fraccionamiento y responde por el cumplimiento de sus condiciones.',null,null],
+ ['Servidumbre','Términos normativos','Franja de paso sobre un predio en favor de otro. No es vía pública y no otorga por sí sola frente a vía.',null,null],
+ ['Franja de acceso','Términos normativos','Faja de terreno que comunica un lote interior con la vía pública, cuando el plan admite esa solución.',null,'C02'],
+ ['Plano catastrado','Términos normativos','Plano inscrito en el Catastro Nacional que define la forma, el área y los linderos de un predio.',null,null],
+ ['Condominio','Términos normativos','Régimen de propiedad en que coexisten fincas filiales de dominio individual y bienes comunes de dominio compartido.',null,null],
+ ['Conjunto residencial','Términos normativos','Agrupación de viviendas en un mismo predio con áreas de uso común, bajo un diseño de sitio aprobado como unidad.',null,null],
+ // Edificación
+ ['Edificación','Términos normativos','Obra construida, techada o no, destinada a albergar personas, bienes o actividades.',null,null],
+ ['Edificabilidad','Términos normativos','Cantidad de construcción que un predio admite, resultado de aplicar cobertura, coeficiente de aprovechamiento y altura.',null,'D02'],
+ ['Área de construcción','Términos normativos','Suma de la superficie cubierta de todos los niveles de una edificación, medida según las reglas del Reglamento de Construcciones.',null,'D02'],
+ ['Obra nueva','Términos normativos','Edificación levantada donde no existía construcción, o reconstrucción total de una existente.',null,null],
+ ['Ampliación','Términos normativos','Obra que aumenta el área de construcción o la altura de una edificación existente.',null,null],
+ ['Remodelación','Términos normativos','Obra que modifica la distribución o los acabados de una edificación sin aumentar su área.',null,null],
+ ['Demolición','Términos normativos','Derribo total o parcial de una edificación, que requiere permiso municipal.',null,null],
+ ['Adosamiento','Términos normativos','Construcción que apoya su pared sobre el lindero con el predio vecino, eliminando el retiro lateral en ese costado.',null,'E01'],
+ ['Fachada','Términos normativos','Plano exterior de una edificación que enfrenta la vía pública o un espacio abierto.',null,'E05'],
+ ['Tapia','Términos normativos','Cerramiento opaco de un predio sobre la línea de propiedad.',null,'E05'],
+ ['Toldo','Términos normativos','Elemento móvil de tela o material liviano que se proyecta desde la fachada para dar sombra.',null,'E05'],
+ ['Pórtico','Términos normativos','Galería cubierta y abierta a la calle, formada por la edificación, que amplía el espacio peatonal bajo techo.',null,'E05'],
+ ['Vitrina','Términos normativos','Superficie acristalada de la fachada que permite ver el interior del local desde la acera.',null,'E05'],
+ ['Vivienda unifamiliar','Términos normativos','Edificación destinada a una sola unidad habitacional en un predio.',null,null],
+ ['Unidad habitacional','Términos normativos','Conjunto de espacios con acceso independiente, destinado a la residencia permanente de un grupo familiar.',null,'C04'],
+ // Trámite y control
+ ['Permiso de construcción','Términos normativos','Autorización municipal previa a toda obra, que verifica el cumplimiento del plan y de la normativa constructiva.',null,'K01'],
+ ['Visado','Términos normativos','Acto municipal que aprueba un plano de fraccionamiento o urbanización antes de su inscripción en el Catastro.',null,'K01'],
+ ['Certificado de uso de suelo','Términos normativos','Documento municipal que indica si una actividad es permitida, condicionada o prohibida en un predio según la zona.',null,'B01'],
+ ['Profesional responsable','Términos normativos','Persona incorporada al colegio profesional que firma los planos y responde técnica y legalmente por la obra.',null,null],
+ ['Autoridad competente','Términos normativos','Institución a la que el ordenamiento asigna la decisión sobre una materia concreta, sea la Municipalidad o un ente nacional.',null,null],
+ ['Fiscalización','Términos normativos','Verificación municipal, en campo o documental, del cumplimiento del plan y de las condiciones de un permiso.',null,null],
+ // Vialidad
+ ['Vía pública','Términos normativos','Bien de dominio público destinado al tránsito, que comprende calzada, aceras, franjas verdes y demás elementos dentro del derecho de vía.',null,'F02'],
+ ['Calzada','Términos normativos','Parte de la vía pública destinada a la circulación de vehículos.',null,'F03'],
+ ['Acera','Términos normativos','Franja de la vía pública entre la línea de propiedad y la calzada, destinada al tránsito peatonal seguro y accesible.',null,'F06'],
+ ['Cordón y caño','Términos normativos','Elemento que delimita la calzada y conduce las aguas pluviales a lo largo de la vía.',null,'F03'],
+ ['Cuneta','Términos normativos','Zanja lateral de la vía que recoge y conduce la escorrentía, propia de las vías sin cordón y caño.',null,'F03'],
+ ['Red vial cantonal','Términos normativos','Conjunto de calles locales, caminos vecinales y caminos no clasificados cuya administración corresponde a la Municipalidad.',null,'F01'],
+ ['Red vial nacional','Términos normativos','Rutas primarias, secundarias, terciarias y de travesía bajo administración del MOPT.',null,'F04'],
+ ['Camino vecinal','Términos normativos','Camino público que da acceso directo a fincas y enlaza caseríos con la red vial nacional, con bajos volúmenes de tránsito.',null,'F01'],
+ ['Camino no clasificado','Términos normativos','Camino público que no entra en las demás categorías, como sendas y veredas; puede estar en uso o en desuso.',null,'F01'],
+ ['Alameda','Términos normativos','Vía pública de movilidad no motorizada que da acceso a viviendas.',null,'F01'],
+ ['Bulevar','Términos normativos','Vía vehicular con mediana central arborizada y alto valor paisajístico.',null,'F01'],
+ ['Ochava','Términos normativos','Recorte en diagonal de la esquina de un predio o de una edificación, que despeja la visibilidad en la intersección.',null,null],
+ ['Vado','Términos normativos','Paso a nivel que salva el desnivel entre la acera y la calzada, sea peatonal o vehicular.',null,'F06'],
+ ['Bolardo','Términos normativos','Poste bajo y fijo que impide el paso de vehículos sobre la acera sin obstruir el tránsito peatonal.',null,null],
+ ['Capa de rodamiento','Términos normativos','Superficie sobre la que circulan los vehículos, construida según el tratamiento que la zona exige.',null,'F08'],
+ ['Rasante','Términos normativos','Nivel de la superficie terminada de la vía, que sirve de referencia para los niveles de la edificación.',null,null],
+ ['Mobiliario urbano','Términos normativos','Elementos instalados en el espacio público para su uso y servicio: bancas, basureros, luminarias, paradas, señalización y similares.',null,'I06'],
+ // Movilidad
+ ['Peatón','Términos normativos','Persona que se desplaza a pie, incluida la que usa silla de ruedas o ayudas técnicas para su movilidad.',null,'F06'],
+ ['Movilidad activa','Términos normativos','Desplazamiento con propulsión humana, a pie o en bicicleta, que el plan ubica en los primeros lugares de la prioridad.',null,'F06'],
+ ['Micromovilidad','Términos normativos','Desplazamiento en dispositivos livianos de propulsión humana o electroasistida, como bicicletas, monopatines y patinetas.',null,'F06'],
+ ['Pirámide de movilidad','Términos normativos','Orden de prioridad en el uso del espacio público: primero quien camina, luego la movilidad activa, el transporte público, el de carga y por último el vehículo particular.',null,'F06'],
+ // Espacio público, ambiente y paisaje
+ ['Espacio público','Términos normativos','Bien de dominio público de libre acceso destinado al encuentro, la recreación y la circulación: parques, plazas, áreas verdes y vías.',null,'I01'],
+ ['Área verde','Términos normativos','Superficie de uso público predominantemente permeable y arbolada, inalienable e imprescriptible cuando proviene de cesión.',null,'C08'],
+ ['Facilidades comunales','Términos normativos','Terrenos e instalaciones cedidos o destinados a equipamiento de uso colectivo: salones, canchas, centros de cuido y similares.',null,'I02'],
+ ['Accesibilidad universal','Términos normativos','Condición que permite a toda persona, con o sin discapacidad, usar el entorno y los servicios en igualdad de condiciones.',null,'F06'],
+ ['Área de protección','Términos normativos','Franja a lo largo de cauces, nacientes y cuerpos de agua donde la ley prohíbe la corta y la edificación.',null,'H01'],
+ ['Aguas residuales','Términos normativos','Aguas cuya calidad ha sido alterada por el uso, que requieren tratamiento antes de su disposición.',null,'G03'],
+ ['Alcantarillado sanitario','Términos normativos','Red que recoge y conduce las aguas residuales hasta su planta de tratamiento.',null,'G03'],
+ ['Alcantarillado pluvial','Términos normativos','Red que recoge y conduce la escorrentía de lluvia.',null,'G04'],
+ ['Tanque séptico','Términos normativos','Sistema individual de tratamiento primario de aguas residuales, admisible donde no hay alcantarillado sanitario y el suelo lo permite.',null,'G03'],
+ ['Paisaje','Términos normativos','Territorio tal como lo percibe la población, resultado de sus elementos naturales y construidos y de su relación visual.',null,'H06'],
+ ['Patrimonio histórico-arquitectónico','Términos normativos','Inmuebles de valor histórico, arquitectónico o cultural, cuya tutela corresponde al Ministerio de Cultura y Juventud conforme a la Ley N.º 7555.',null,'H07'],
+ ['Patrimonio arqueológico','Términos normativos','Vestigios materiales de ocupaciones anteriores, propiedad del Estado conforme a la Ley N.º 6703, cuya tutela corresponde al Museo Nacional.',null,'H07'],
+ ['Contaminación visual','Términos normativos','Alteración del paisaje por elementos que desmejoran el aspecto del espacio público, en especial la publicidad no regulada.',null,'E08'],
+ ['Publicidad exterior','Términos normativos','Todo anuncio, rótulo, manta o valla que pueda apreciarse desde la vía pública.',null,'E08'],
+ ['Rótulo','Términos normativos','Elemento que identifica una actividad o exhibe un mensaje, sujeto a área, altura y ubicación según la zona.',null,'E08'],
+ ['Valla','Términos normativos','Estructura publicitaria de gran formato, independiente de la edificación, cuyas dimensiones se gradúan según la velocidad de la vía que enfrenta.',null,'E08'],
+ // Gestión del suelo
+ ['Gentrificación','Términos normativos','Desplazamiento de la población residente de menores ingresos por el encarecimiento del suelo que sigue a una mejora urbana.',null,'J03'],
+ ['Renovación urbana','Términos normativos','Intervención sobre áreas urbanas deterioradas, defectuosas o en decadencia, para conservarlas, rehabilitarlas o remodelarlas.',null,'J02'],
+ ['Área urbana disfuncional','Términos normativos','Sector urbano cuya parcelación, edificación o falta de servicios lo hace adverso a la seguridad, la salubridad o el bienestar general.',null,'J02'],
+ ['Asentamiento informal','Términos normativos','Ocupación de hecho, sin título ni planificación previa, que carece total o parcialmente de servicios básicos.',null,null],
+ ['Asentamiento irregular','Términos normativos','Asentamiento que, teniendo algún respaldo documental, incumple la normativa urbanística o registral aplicable.',null,null],
+ ['Gestión del suelo','Términos normativos','Conjunto de instrumentos con que la Municipalidad orienta el uso y la transformación del suelo, más allá de la sola zonificación.',null,'J01'],
  // Siglas
  ['ASADA','Siglas','Asociación administradora de sistemas de acueducto comunal.',null,null],
+ ['ARESEP','Siglas','Autoridad Reguladora de los Servicios Públicos.',null,null],
+ ['CCSS','Siglas','Caja Costarricense de Seguro Social.',null,null],
+ ['CFIA','Siglas','Colegio Federado de Ingenieros y de Arquitectos de Costa Rica.',null,null],
+ ['IFAM','Siglas','Instituto de Fomento y Asesoría Municipal.',null,null],
+ ['INEC','Siglas','Instituto Nacional de Estadística y Censos.',null,null],
+ ['MCJ','Siglas','Ministerio de Cultura y Juventud.',null,null],
+ ['MEP','Siglas','Ministerio de Educación Pública.',null,null],
+ ['MIDEPLAN','Siglas','Ministerio de Planificación Nacional y Política Económica.',null,null],
+ ['MINAE','Siglas','Ministerio de Ambiente y Energía.',null,null],
+ ['MIVAH','Siglas','Ministerio de Vivienda y Asentamientos Humanos.',null,null],
+ ['MOPT','Siglas','Ministerio de Obras Públicas y Transportes.',null,null],
+ ['ONT','Siglas','Órgano de Normalización Técnica del Ministerio de Hacienda.',null,null],
  ['AyA','Siglas','Instituto Costarricense de Acueductos y Alcantarillados.',null,null],
  ['ASP','Siglas','Área silvestre protegida.',null,null],
  ['CNE','Siglas','Comisión Nacional de Prevención de Riesgos y Atención de Emergencias.',null,null],
@@ -1723,7 +1838,7 @@ function renderGraficos(){
 })();
 
 // ===== glosario =====
-const GCAT_IC={'Proceso del plan regulador':'route','Transecto y zonas':'milestone','Estructura del sistema':'grid-2x2','Parámetros urbanísticos':'ruler','Usos del suelo':'layers','Prácticas incentivables':'coins','Instrumentos de gestión':'scale','Resultados y fórmulas':'calculator','Alertas de coherencia':'triangle-alert','Siglas':'type'};
+const GCAT_IC={'Proceso del plan regulador':'route','Transecto y zonas':'milestone','Estructura del sistema':'grid-2x2','Parámetros urbanísticos':'ruler','Usos del suelo':'layers','Prácticas incentivables':'coins','Instrumentos de gestión':'scale','Resultados y fórmulas':'calculator','Alertas de coherencia':'triangle-alert','Términos normativos':'gavel','Siglas':'type'};
 function glosRef(r){
   if(!r) return '';
   if(r==='ZONES') return zchips(ZID);
@@ -2083,7 +2198,7 @@ if(STANDALONE&&window.LZString){
     }catch(e){ setTimeout(()=>toast('El enlace no trae un escenario válido'),400); }
   }
 }
-window.CAL={get S(){return S},get ZONES(){return ZONES},get ZID(){return ZID},get ZBY(){return ZBY},get store(){return store},P,PBY,NUM,TXT,BLOQUES,BIDX,USOS,USO_CODES,DERIVED,V,applies,tplOf,nf,esc,ic,chip,zchips,results,totals,usoCount,save,toast,copyText,isInc,incz,setView,setNav,provOf};
+window.CAL={get S(){return S},get ZONES(){return ZONES},get ZID(){return ZID},get ZBY(){return ZBY},get store(){return store},P,PBY,NUM,TXT,BLOQUES,BIDX,USOS,USO_CODES,DERIVED,GLOS,V,applies,tplOf,nf,esc,ic,chip,zchips,results,totals,usoCount,save,toast,copyText,isInc,incz,setView,setNav,provOf};
 window.__buildBooklet=buildBooklet; window.__preload=preloadPdfIcons;
 
 renderCanton(); renderLegend(); renderScenarios(); apply();

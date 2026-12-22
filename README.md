@@ -11,6 +11,7 @@ No necesita servidor ni base de datos: todo corre en el navegador y los escenari
 - `public/participacion/participacion.js` — **Participación ciudadana**: los momentos de participación por etapa, la audiencia pública y la matriz de respuestas.
 - `public/participacion/participacion.css` — estilos de esa sección.
 - `scripts/probar_etapas.mjs` — pruebas de la pestaña de etapas en un navegador simulado (necesita `npm install jsdom`).
+- `scripts/probar_reglamentos.mjs` — pruebas de los diez borradores: que cada perilla citada exista, que las referencias `{{art:}}` apunten a un artículo real, que cada reglamento conecte las perillas que el catálogo le asigna y que el motor no deje tokens sin resolver.
 - `public/reglamentos/textos.js` — **texto base de los reglamentos** (aquí se cargan los borradores).
 - `public/reglamentos/motor.js` — conecta el texto con las perillas, el editor y la descarga en Word.
 - `public/reglamentos/reglamentos.css` — estilos de la sección Reglamentos.
@@ -143,13 +144,26 @@ La primera página siempre es una portada: nombre de la municipalidad, escudo de
 
 El texto de los borradores es propio: lo redactó el equipo y acá se conecta a las perillas. El campo `fuente` de cada reglamento no es una atribución: se usa solo cuando hay una advertencia que dar sobre el contenido, y queda vacío cuando no hace falta.
 
-Estado de los borradores:
-- 01 Zonificación: redactado.
-- 02 Fraccionamiento y Urbanizaciones: redactado.
-- 03 Mapa Oficial: redactado. Las tablas de inventario (bienes públicos, vialidad, zonas de interés municipal) son propias de cada cantón y quedan como `[[ ]]` para incorporarlas como anexo.
-- 04 Renovación Urbana e Instrumentos de Gestión del Suelo: redactado. El listado de proyectos de renovación urbana (RUA/RUV/RUU) es propio de cada cantón y queda como `[[ ]]`.
-- 05 Reglamento de Construcciones: redactado, a partir del Reglamento de Construcciones del INVU.
-- Los demás: se puede crear un esqueleto desde las perillas mientras llega el texto base.
+Estado de los borradores: **los diez están redactados** y entre todos conectan las 83 perillas del catálogo.
+
+- 00 Generalidades: fundamento jurídico, jerarquía de fuentes, vigencia, trámites, situaciones existentes, incentivos, comisión territorial, seguimiento, sanciones y terminología.
+- 01 Zonificación y Forma Urbana.
+- 02 Fraccionamiento y Urbanizaciones.
+- 03 Mapa Oficial. Las tablas de inventario (bienes públicos, vialidad, zonas de interés municipal) son propias de cada cantón y quedan como `[[ ]]` para incorporarlas como anexo.
+- 04 Renovación Urbana e Instrumentos de Gestión del Suelo. El listado de proyectos (RUA/RUV/RUU) es propio de cada cantón y queda como `[[ ]]`.
+- 05 Construcciones, a partir del Reglamento de Construcciones del INVU.
+- 06 Vialidad y Movilidad. El más extenso: cruza la clase de vía (mínimos de calzada y acera) con la zona del transecto (derecho de vía total y franja verde); el derecho de vía exigible es el mayor de los dos.
+- 07 Espacio Público y Paisaje. Dotación por habitante, infraestructura verde, uso y conservación, arbolado, paisaje y patrimonio.
+- 08 Publicidad Exterior. Condiciones por tipología de rótulo y vallas graduadas según la velocidad de la vía.
+- 09 Audiencia Pública. Distingue la audiencia del artículo 17 (del plan) de la consulta de un proyecto cuya zona la exige.
+
+### El glosario es la fuente única de las definiciones
+
+El capítulo de terminología del reglamento 00 **no está escrito en `textos.js`**: se arma con el token `{{glosario:categorías|Título}}` a partir de `GLOS`, el glosario de la herramienta (`index.html`), que el calibrador expone en `window.CAL.GLOS`. Así una definición se corrige en un solo lugar y llega a la pantalla y al articulado a la vez; antes el riesgo era que el glosario dijera una cosa y el reglamento otra.
+
+El glosario tiene 207 términos en once categorías. La categoría **Términos normativos** (88) es la que tiene efecto legal: es el vocabulario jurídico que usa el articulado (lote, acera, antejardín, visado, uso no conforme…), redactado como definición y no como explicación didáctica. Las categorías que describen la herramienta misma —*Alertas de coherencia* y *Resultados y fórmulas*— quedan fuera de los reglamentos por no tener efecto normativo; la lista de las que sí entran está en `GLOS_NORM`, al inicio de `motor.js`.
+
+Al agregar una categoría nueva al glosario hay que darle su ícono en `GCAT_IC`, o la sección se pinta sin él.
 
 Nota de estilo: desde noviembre 2026 la pestaña de Reglamentos tiene un diseño más moderno (tarjetas, barra lateral con insignias, tablas con cebra, reglas de color en encabezados). El host que arma `downloadPdf()` (clase `.rg-pdf-render` en `reglamentos.css`) fija su propia paleta clara —no hereda el tema oscuro de la pantalla— y reemplaza cada `color-mix()` por su color plano equivalente, porque `html2canvas` 1.4.1 no soporta ni el tema oscuro vía variables heredadas ni esa función CSS; sin esto el texto salía gris claro y las cajas oscuras eran ilegibles sobre el fondo blanco del PDF cuando se generaba desde una pantalla en modo oscuro.
 

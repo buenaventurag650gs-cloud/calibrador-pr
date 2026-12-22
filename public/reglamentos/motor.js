@@ -16,6 +16,8 @@
        {{zonas}}                  tabla de zonas del transecto
        {{usos}}                   resumen de la tabla de usos por zona
        {{practicas}}              tabla de prácticas incentivables
+       {{glosario}}               definiciones tomadas del glosario de la herramienta
+       {{glosario:Siglas}}        solo esas categorías del glosario, separadas por coma
    - [[...]] = texto por completar (se resalta en amarillo).
    - Líneas que empiezan con "|" forman una tabla fija; la primera fila es el encabezado.
 */
@@ -27,7 +29,11 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const clone=o=>JSON.parse(JSON.stringify(o));
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
 const TOK=/\{\{([^{}]+)\}\}|\[\[([^\[\]]*)\]\]/g;
-const BLOCK=/^(tabla:|ficha$|zonas$|usos$|practicas$)/;
+const BLOCK=/^(tabla:|ficha$|zonas$|usos$|practicas$|glosario$|glosario:)/;
+/* Categorías del glosario que son definiciones del plan y pueden ir en un reglamento.
+   Quedan fuera «Alertas de coherencia» y «Resultados y fórmulas», que describen cómo
+   funciona la herramienta y no tienen efecto normativo. */
+const GLOS_NORM=['Términos normativos','Transecto y zonas','Parámetros urbanísticos','Usos del suelo','Prácticas incentivables','Instrumentos de gestión','Siglas'];
 const FICHA_DEF=['A05','A03','B01','B02','B03','F05','C01','C02','C03','C04','C09','D01','D05','D03','D08','D02','D07','E01','E02','E03','E05','E06','F01'];
 const NOMBRES={'00':'Generalidades','01':'Zonificación','02':'Fraccionamiento y Urbanizaciones','03':'Mapa Oficial','04':'Renovación Urbana','05':'Construcciones','06':'Vialidad y Movilidad','07':'Espacio Público y Paisaje','08':'Publicidad Exterior','09':'Audiencia Pública'};
 /* Escudos municipales: endpoint del propio Worker (ver worker.js y public/escudos.json).
@@ -174,6 +180,22 @@ function blockTok(tok,ctx){
     const lab={S:'Permitidos',C:'Condicionados',N:'Prohibidos'};
     const rows=['S','C','N'].map(ch=>[{t:'Usos '+lab[ch].toLowerCase(),k:'tx',rh:true},...c.ZID.map(z=>({t:String(c.usoCount(z,ch)),k:'v'}))]);
     return {k:'tbl',cap:caption(cap||'Resumen de la tabla de usos por zona (número de actividades)'),head:[{t:'Condición'},...zoneHead(c.ZID)],rows,src:['B01','B02','B03']};
+  }
+  /* Capítulo de terminología armado desde el glosario de la herramienta, para que el
+     reglamento y el glosario no se desincronicen: lo que se corrige en un lado llega al
+     otro. El argumento son las categorías del glosario a incluir, separadas por coma
+     (sin argumento, las normativas). Las categorías que describen la herramienta misma
+     —alertas de coherencia, resultados y fórmulas— no entran en un texto legal. */
+  if(k==='glosario'){
+    const G=c.GLOS||[];
+    const cats=arg?arg.split(',').map(x=>x.trim()).filter(Boolean):GLOS_NORM;
+    const plano=t=>String(t==null?'':t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const quiere=cats.map(plano);
+    const items=G.filter(g=>quiere.includes(plano(g[1])))
+      .sort((a,b)=>String(a[0]).localeCompare(String(b[0]),'es'));
+    if(!items.length) return {k:'p',runs:[{t:'(el glosario no tiene términos en: '+cats.join(', ')+')',k:'err'}]};
+    const rows=items.map(g=>[{t:g[0],k:'tx',rh:true},{t:g[2]+(g[3]?' '+g[3]:''),k:'tx'}]);
+    return {k:'tbl',cap:caption(cap||'Definiciones utilizadas en los reglamentos'),head:[{t:'Término'},{t:'Definición'}],rows,glos:true};
   }
   if(k==='practicas'){
     const ZS=['T3','T4','T5','T6'];

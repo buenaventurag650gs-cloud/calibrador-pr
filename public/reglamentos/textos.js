@@ -1699,3 +1699,177 @@ Toda audiencia pública debe registrarse mediante grabación de audio, video o a
 }
 ]
 };
+
+/* 00 Generalidades.
+   Es el paraguas de los otros nueve: fija el fundamento jurídico, la jerarquía de fuentes, la
+   vigencia, quién aplica e interpreta el plan, qué pasa con lo que ya existía, y el órgano
+   que acompaña su aplicación. Conecta las cinco perillas del bloque de gestión que ningún
+   otro reglamento tenía como propias: K01 tipo de trámite, K02 estudios requeridos, K03
+   situaciones existentes, K04 indicadores de seguimiento y J05 incentivos.
+
+   El capítulo de terminología NO se escribe acá: se arma con {{glosario}} desde el glosario
+   de la herramienta. Así una definición se corrige en un solo lugar y llega a la pantalla y
+   al reglamento a la vez; antes el riesgo era que el glosario dijera una cosa y el articulado
+   otra. Las categorías que describen la herramienta misma —alertas de coherencia, resultados
+   y fórmulas— quedan fuera por no tener efecto normativo (ver GLOS_NORM en motor.js). */
+window.REG_BASE['00'] = {
+id: '00',
+t: 'Reglamento de Generalidades',
+fuente: 'La conformación de la comisión territorial, los plazos de trámite y las metas de los indicadores de seguimiento son decisiones propias de cada municipalidad.',
+caps: [
+{ t: 'Generalidades y fundamento',
+  x: `Que el artículo 169 de la Constitución Política pone la administración de los intereses y servicios locales a cargo del Gobierno Municipal, y que el artículo 15 de la Ley de Planificación Urbana N.º 4240 reconoce expresamente la competencia y autoridad de las municipalidades para planificar y controlar el desarrollo urbano dentro de su territorio.
+Que el artículo 13 del Código Municipal N.º 7794 atribuye al Concejo Municipal fijar la política y las prioridades de desarrollo, dictar sus reglamentos y adoptar medidas de ordenamiento urbano; que el artículo 1 de la Ley de Construcciones encarga a las municipalidades velar por la seguridad, salubridad, comodidad y belleza de las vías públicas y de las edificaciones; y que el artículo 28 de la Ley Orgánica del Ambiente N.º 7554 les asigna responsabilidad sobre el ordenamiento territorial.
+Que el plan regulador del cantón de {{canton}} es un instrumento técnico-jurídico que ordena el territorio, da seguridad jurídica a las personas administradas y permite a la Municipalidad ejercer sus competencias de planificación, regulación y control.
+Que toda regulación territorial busca armonizar los derechos individuales con la obligación institucional de garantizar el bienestar colectivo; es propio de ella que ciertas expectativas particulares no queden plenamente satisfechas, por lo que el plan procura maximizar los beneficios compartidos y minimizar los impactos negativos.
+Que el presente reglamento establece las disposiciones comunes a todos los reglamentos del plan, de modo que lo que es general no deba repetirse en cada uno de ellos.`,
+  arts: [
+  { id: 'objetivos-plan', t: 'Objetivos del plan regulador', x: `Son objetivos del plan regulador del cantón de {{canton}}:
+a) Instaurar un modelo de gestión del territorio que procure la utilización óptima del suelo, resguarde los espacios de protección ambiental y prevenga los efectos del cambio climático.
+b) Proteger y promover el aprovechamiento de los espacios e inmuebles de interés histórico, arquitectónico y paisajístico.
+c) Asegurar la dotación de servicios públicos y equipamientos de salud, educación y demás necesidades de la población actual y futura.
+d) Promover una red vial eficiente que mejore la conectividad y la accesibilidad del cantón e incentive la movilidad sostenible.
+e) Regular la ocupación de los espacios vulnerables a amenazas naturales y de las áreas de protección ambiental, y establecer los mecanismos para recuperarlos.
+f) Impulsar mecanismos de gestión del desarrollo que minimicen las externalidades negativas de la construcción y garanticen el respeto del modelo de ocupación propuesto.
+g) Fortalecer la participación activa y democrática de los distintos actores sociales en la implementación y modificación del plan.` },
+  { id: 'jerarquia-fuentes', t: 'Jerarquía de fuentes normativas', x: `Para efectos del ordenamiento territorial y de la planificación y gestión urbana en el cantón, rige el siguiente orden de prelación:
+a) La Constitución Política.
+b) Los tratados internacionales.
+c) Las leyes especiales en la materia: Ley de Planificación Urbana, Ley de Construcciones, Código Municipal y sus concordantes.
+d) El resto de las normas con rango de ley.
+e) Los decretos ejecutivos, con primacía de las disposiciones especiales sobre la materia.
+f) El plan regulador del cantón de {{canton}} y sus reglamentos.
+g) El resto de la normativa infralegal.
+h) Supletoriamente, los reglamentos emitidos por el INVU conforme al Transitorio II de la Ley de Planificación Urbana.
+Por haberse elaborado este plan en consideración del marco jurídico de mayor jerarquía, su aplicación es directa por parte de la persona funcionaria municipal, sin que se requiera verificar caso por caso la viabilidad jurídica de la norma aplicada.` },
+  { id: 'ambito-plan', t: 'Ámbito de aplicación y reglamentos que lo integran', x: `El plan regulador se aplica en la totalidad del territorio del cantón de {{canton}}, salvo que un reglamento en particular acote su alcance.
+Integran el plan los reglamentos que exige el artículo 21 de la Ley de Planificación Urbana —Zonificación y Forma Urbana, Fraccionamiento y Urbanizaciones, Mapa Oficial, Renovación Urbana y Construcciones— y, adicionalmente, los reglamentos de Generalidades, Vialidad y Movilidad, Espacio Público y Paisaje, Publicidad Exterior y Audiencia Pública.
+Forman parte integral del plan los mapas oficiales, las tablas de parámetros por zona, la tabla de usos y los anexos técnicos que cada reglamento identifique.` },
+  { id: 'zonas-transecto', t: 'Zonificación por transecto', x: `El plan organiza el territorio mediante un gradiente de zonas que va de lo más natural a lo más urbano, y asigna a cada zona un juego común de parámetros con valores distintos. Las zonas del plan son las siguientes:
+{{zonas}}
+La estrategia de gestión de cada zona expresa la actitud del plan ante el desarrollo en ella: fomentar, controlar, condicionar, restringir o prohibir. Los parámetros de cada zona constan en el Reglamento de Zonificación y Forma Urbana y en los demás reglamentos según su materia.` }
+  ]
+},
+{ t: 'Aplicación, interpretación y vigencia',
+  arts: [
+  { id: 'aplicacion-plan', t: 'Aplicación del plan regulador', x: `La administración y aplicación del plan corresponde a las dependencias municipales relacionadas con las materias que cada reglamento regula, y es responsabilidad de la persona funcionaria encargada, quien puede solicitar el criterio de la comisión territorial a que se refiere el capítulo correspondiente de este reglamento.
+Ninguna dependencia municipal puede otorgar visados, permisos de construcción, licencias comerciales ni recibir obras que contravengan el plan.` },
+  { id: 'interpretacion-plan', t: 'Interpretación del plan regulador', x: `Las regulaciones de este plan procuran ser suficientemente específicas, claras y detalladas para que no sea necesaria su interpretación. Cada reglamento, capítulo y artículo cuenta con las consideraciones que fundamentan sus disposiciones.
+Cuando resulte necesario interpretar un punto no previsto, la persona funcionaria encargada elabora una propuesta que se eleva a conocimiento del Concejo Municipal, el cual resuelve a partir del dictamen de la comisión territorial.
+Ante discrepancia entre dos reglamentos del plan, prevalece la disposición más específica en la materia de que se trate y, en materia de seguridad, la más restrictiva.` },
+  { id: 'vigencia-plan', t: 'Vigencia y revisión del plan', x: `El plan regulador tiene una vigencia proyectada de veinte años a partir de su publicación oficial, con revisiones parciales cada cinco años para evaluar su pertinencia, eficacia y coherencia con las condiciones territoriales, ambientales, sociales, económicas y normativas del cantón.
+El cumplimiento del plazo de vigencia no implica por sí solo la derogatoria del plan: en ausencia de una actualización formal, el instrumento continúa siendo válido y de acatamiento obligatorio hasta que sea modificado, actualizado o sustituido mediante los procedimientos legales correspondientes.
+Toda modificación debe cumplir el procedimiento del artículo 17 de la Ley de Planificación Urbana N.º 4240, incluida la audiencia pública regulada en su propio reglamento.` }
+  ]
+},
+{ t: 'Trámites y estudios',
+  x: `Que no todas las solicitudes requieren el mismo nivel de análisis: una obra menor en una zona consolidada y un proyecto de gran escala en una zona condicionada no pueden seguir la misma ruta, por lo que el plan gradúa el tipo de trámite y los estudios exigibles según la zona en que se ubica el predio.`,
+  arts: [
+  { id: 'tipo-tramite', t: 'Tipo de trámite según la zona', x: `El tipo de trámite aplicable en cada zona es el siguiente:
+{{tabla:K01|Tipo de trámite por zona}}
+Los trámites se clasifican en:
+a) Directo: la solicitud se resuelve por verificación del cumplimiento de los parámetros de la zona.
+b) Con condiciones: la autorización queda sujeta al cumplimiento verificable de condiciones expresas, que deben constar en el acto de aprobación.
+c) Plan parcial o planificación de detalle: la solicitud requiere, previamente, la aprobación de un instrumento de detalle conforme al Reglamento de Renovación Urbana e Instrumentos de Gestión del Suelo.
+d) Con audiencia: la solicitud requiere consulta previa conforme al Reglamento de Audiencia Pública.` },
+  { id: 'estudios-requeridos', t: 'Estudios requeridos según la zona', x: `Los estudios técnicos exigibles para tramitar una solicitud en cada zona son los siguientes:
+{{tabla:K02|Estudios requeridos por zona}}
+La Municipalidad no puede exigir estudios adicionales a los previstos en esta tabla y en la normativa nacional, salvo que un criterio técnico fundamentado acredite una condición particular del predio que lo justifique; ese criterio debe notificarse a la persona solicitante junto con el requerimiento.
+Los estudios presentados conservan su validez por el plazo que indique la normativa sectorial aplicable o, en su defecto, por el que fije la Municipalidad mediante acuerdo.` },
+  { id: 'requisitos-comunes', t: 'Requisitos comunes de toda solicitud', x: `Toda solicitud relacionada con el uso o la transformación del suelo debe acompañarse, al menos, del plano catastrado del predio, del certificado de uso de suelo cuando corresponda y de la documentación técnica que exija el reglamento aplicable a la materia.
+La información aportada se presume veraz y su falsedad acarrea la nulidad del acto que con base en ella se dicte, sin perjuicio de las responsabilidades que correspondan.` }
+  ]
+},
+{ t: 'Situaciones existentes',
+  x: `Que un plan nuevo se aplica sobre un territorio ya ocupado, y que negar toda continuidad a lo existente sería tan inviable como permitir que lo existente se amplíe indefinidamente en contra del modelo adoptado; por eso el plan distingue entre reconocer lo que ya está y autorizar su crecimiento.`,
+  arts: [
+  { id: 'situaciones-existentes', t: 'Régimen de las situaciones existentes', x: `La regla aplicable a las edificaciones, los fraccionamientos y las actividades existentes a la entrada en vigencia del plan es la siguiente, según la zona:
+{{tabla:K03|Situaciones existentes por zona}}
+Se entiende por uso no conforme la actividad o edificación existente y legalmente establecida antes del plan que la zonificación nueva ya no permitiría.` },
+  { id: 'uso-no-conforme', t: 'Continuidad del uso no conforme', x: `El uso no conforme puede continuar en las condiciones en que fue autorizado, con las siguientes limitaciones:
+a) No puede ampliarse en área, altura ni intensidad, salvo que la ampliación lo acerque al cumplimiento de los parámetros de la zona.
+b) No puede sustituirse por otro uso igualmente no conforme.
+c) Si cesa por un plazo continuo mayor al que fije la Municipalidad mediante acuerdo, pierde esa condición y el predio queda sujeto plenamente a los parámetros de la zona.
+d) Si la edificación se destruye en una proporción mayor a la que fije la Municipalidad, su reconstrucción debe ajustarse al plan vigente.
+[[Fijar el plazo de cese y el porcentaje de destrucción a partir de los cuales el uso no conforme pierde su condición.]]` },
+  { id: 'derechos-adquiridos', t: 'Proyectos aprobados antes de la vigencia', x: `Se respetan las aprobaciones, visados y permisos otorgados válidamente antes de la entrada en vigencia del plan, por el plazo de vigencia que les sea propio. Vencido ese plazo sin que la obra se haya iniciado, la solicitud debe ajustarse al plan vigente.
+Los rótulos, las obras y las actividades existentes que este plan sujeta a adecuación disponen del plazo que fije cada reglamento para ponerse a derecho.` }
+  ]
+},
+{ t: 'Incentivos urbanísticos',
+  x: `Que el plan no actúa solo por prohibición: reconoce que ciertas prácticas de interés público —vivienda asequible, conservación, infraestructura verde, movilidad— merecen un beneficio urbanístico a cambio, y que ese intercambio debe quedar reglado para que sea verificable y no discrecional.`,
+  arts: [
+  { id: 'incentivos', t: 'Incentivos aplicables por zona', x: `Los incentivos urbanísticos a que puede acceder un proyecto en cada zona son los siguientes:
+{{tabla:J05|Incentivos por zona}}
+El beneficio concreto que cada incentivo otorga sobre los parámetros de edificabilidad se desarrolla en el Reglamento de Zonificación y Forma Urbana y en el Reglamento de Construcciones; las prácticas que dan derecho a él y su factor de cambio, en el Reglamento de Renovación Urbana e Instrumentos de Gestión del Suelo.` },
+  { id: 'practicas-incentivables', t: 'Prácticas incentivables', x: `Las prácticas que dan derecho a incentivo, su tipo, su prioridad y el beneficio que generan en cada zona son las siguientes:
+{{practicas}}
+El acceso a un incentivo requiere acuerdo expreso de la Municipalidad, en el que consten la práctica comprometida, el beneficio otorgado y la forma de verificar su cumplimiento. El incumplimiento de la práctica comprometida deja sin efecto el beneficio y obliga a ajustar la obra a los parámetros ordinarios de la zona.` }
+  ]
+},
+{ t: 'Comisión territorial',
+  x: `Que la aplicación y el control del plan es un esfuerzo combinado entre el Concejo Municipal, las personas funcionarias y los grupos organizados del cantón, y que conviene dar a esa colaboración una estructura estable en lugar de resolverla caso por caso.`,
+  arts: [
+  { id: 'creacion-comision', t: 'Creación y propósito', x: `Créase la comisión territorial del cantón de {{canton}} como comisión permanente del Concejo Municipal, conforme al artículo 13 inciso m) del Código Municipal y al artículo 59 de la Ley de Planificación Urbana, como instancia consultiva en la que personas funcionarias, regidurías y vecinas participan en la elaboración de interpretaciones, informes y dictámenes vinculados a la gestión urbana y a la aplicación del plan.
+Su propósito es crear una estructura en la que tanto las personas funcionarias como las vecinas puedan apoyarse para tomar decisiones sobre el ordenamiento y el uso del territorio. La Municipalidad debe garantizarle apoyo administrativo, espacio físico y las demás condiciones necesarias para su operación.` },
+  { id: 'funciones-comision', t: 'Funciones', x: `Son funciones de la comisión territorial:
+a) Colaborar con la dependencia municipal de planificación en la interpretación del plan.
+b) Servir de puente de comunicación entre la Municipalidad y la comunidad para quejas y denuncias.
+c) Sugerir al Concejo Municipal modificaciones, suspensiones o derogatorias, totales o parciales, del plan.
+d) Atender las denuncias sobre construcciones sin permiso o que incumplan los reglamentos, y velar por que sean verificadas y fiscalizadas.
+e) Divulgar las normas del plan y sus posibles modificaciones entre los distintos públicos del cantón.
+f) Las demás que le asigne el Concejo Municipal mediante acuerdo.
+Cada persona integrante es responsable de conocer el plan, sus reglamentos, mapas y anexos.` },
+  { id: 'conformacion-comision', t: 'Conformación y selección', x: `La comisión se integra con representación del Concejo Municipal, de la dependencia municipal de planificación, de los concejos de distrito y de la comunidad, de modo que ninguna de esas representaciones alcance por sí sola la mayoría.
+Las personas representantes del Concejo Municipal y de los concejos de distrito se eligen con el cambio de gobierno local, conforme a los procedimientos de las comisiones municipales. La persona funcionaria es designada por la Alcaldía. Las personas representantes de la comunidad se eligen por postulación, acompañada de una nota que exponga las razones del interés; los únicos requisitos son ser habitante comprobado del cantón y mayor de edad.
+Nadie puede asumir doble representación en un mismo período. Los puestos pueden ser reelectos.
+[[Precisar el número de integrantes por cada representación, según el tamaño del Concejo y la cantidad de distritos del cantón.]]` },
+  { id: 'remocion-funcionamiento', t: 'Remoción y funcionamiento', x: `Ante falta de ética o irresponsabilidad comprobada de una persona integrante, las representaciones del Concejo Municipal pueden anular su membresía; tratándose de representantes de concejos de distrito o de la administración, solicitan un nuevo nombramiento, y tratándose de representantes de la comunidad, anuncian la vacante para una nueva postulación.
+La comisión sesiona regularmente, no necesariamente de forma periódica, para analizar los asuntos en que las personas funcionarias o administradas pidan apoyo. Cuenta con una coordinación y una secretaría, nombradas anualmente entre sus integrantes. Las decisiones y votaciones se rigen por el Código Municipal.
+La comisión puede consultar a personas expertas y convocar asambleas territoriales en casos que requieran la opinión de las personas afectadas.` },
+  { id: 'fiscales-territoriales', t: 'Fiscales territoriales', x: `Son fiscales territoriales las personas habitantes del cantón, mayores de edad, registradas ante la comisión, que de forma voluntaria vigilan el cumplimiento del plan. La comisión les proporciona una guía sencilla de las principales normas que debe cumplir la infraestructura en cada zona.
+Cuando detecten una irregularidad deben comunicarla por escrito a la comisión, para que la Municipalidad ejecute las acciones administrativas de comprobación. Cualquier persona habitante del cantón tiene derecho a ser fiscal territorial.` }
+  ]
+},
+{ t: 'Administración y seguimiento',
+  x: `Que un plan sin seguimiento no se puede evaluar ni corregir, y que la revisión quinquenal exige haber medido algo durante esos cinco años; por eso el plan fija desde su inicio qué se va a medir y con qué meta.`,
+  arts: [
+  { id: 'dependencia-responsable', t: 'Dependencia responsable', x: `La dependencia municipal de planificación urbana es responsable de administrar el plan, llevar su expediente, mantener actualizados los mapas y el inventario de bienes públicos, atender las consultas de las personas administradas y preparar los informes de seguimiento.
+Debe mantener el plan y sus anexos disponibles para consulta pública, en formato físico y electrónico.` },
+  { id: 'plan-quinquenal', t: 'Plan quinquenal', x: `La Municipalidad formula y remite al INVU el plan quinquenal de aplicación del plan regulador, en el que programa las obras, los estudios y las acciones necesarias para implementarlo, con su fuente de financiamiento.
+El plan quinquenal es el instrumento que vincula el plan regulador con el presupuesto municipal y con el plan de desarrollo cantonal.` },
+  { id: 'indicadores-seguimiento', t: 'Indicadores de seguimiento', x: `El seguimiento del plan se realiza mediante los siguientes indicadores y metas, por zona:
+{{tabla:K04|Indicadores de seguimiento por zona}}
+La dependencia responsable levanta y publica anualmente el valor de cada indicador, y lo incorpora al informe que sirve de base a la revisión quinquenal prevista en el artículo {{art:vigencia-plan}}. Cuando un indicador se aparte sostenidamente de su meta, el informe debe señalar si la causa es de aplicación o de diseño de la norma, y recomendar al Concejo Municipal el ajuste que corresponda.
+[[Definir, para cada indicador, la fuente de la que se obtiene el dato y la periodicidad de su levantamiento, de modo que la medición sea repetible por una administración distinta a la que formuló el plan.]]` }
+  ]
+},
+{ t: 'Procedimientos y sanciones',
+  arts: [
+  { id: 'sanciones-plan', t: 'Sanciones', x: `La infracción a las normas del plan da lugar a las medidas administrativas que la Municipalidad está facultada para imponer: multa, suspensión de la obra, clausura y demolición, según corresponda a la gravedad del incumplimiento.
+Además de las infracciones contempladas en el artículo 89 de la Ley de Construcciones, se considera infracción el incumplimiento de las regulaciones establecidas en cualquiera de los reglamentos que integran el plan.
+Al tener conocimiento de un incumplimiento, la Municipalidad levanta el informe correspondiente y notifica a la persona infractora para que se ponga a derecho, y comunica a las instituciones nacionales competentes en materia de tránsito, salud o ambiente cuando el hecho recaiga en su ámbito. Cuando el hecho pueda configurar responsabilidad civil o penal, lo pone en conocimiento de la autoridad judicial.` },
+  { id: 'responsabilidad-funcionarios', t: 'Responsabilidad de las personas funcionarias', x: `Las personas funcionarias municipales que intervienen en la tramitación de consultas, visados y permisos responden ante las instancias superiores de la Municipalidad y pueden ser corregidas disciplinariamente cuando falten al cumplimiento de las disposiciones de este plan o a las instrucciones que deben acatar en el desempeño de sus tareas, sin perjuicio de las demás responsabilidades que correspondan.` },
+  { id: 'recursos-plan', t: 'Recursos administrativos', x: `Toda resolución que dicten las dependencias municipales en aplicación de este plan admite los recursos que regula el Código Municipal.` }
+  ]
+},
+{ t: 'Terminología aplicable',
+  x: `Que la aplicación uniforme del plan depende de que sus términos signifiquen lo mismo para quien lo redacta, quien lo aplica y quien lo cumple, y que esa terminología es común a todos los reglamentos y por eso se publica una sola vez en este.`,
+  arts: [
+  { id: 'definiciones', t: 'Definiciones utilizadas en los reglamentos', x: `Para la aplicación de este plan y de los reglamentos que lo integran, rigen las siguientes definiciones:
+{{glosario:Términos normativos|Definiciones utilizadas en los reglamentos}}
+Los términos no definidos acá se entienden en el sentido que les dé la normativa nacional aplicable y, en su defecto, en su sentido técnico usual.` },
+  { id: 'definiciones-sistema', t: 'Términos del sistema de zonificación', x: `El plan emplea además los siguientes términos propios de su sistema de zonificación por transecto, de los parámetros que fija por zona y de los instrumentos de gestión que habilita:
+{{glosario:Transecto y zonas,Parámetros urbanísticos,Usos del suelo,Prácticas incentivables,Instrumentos de gestión|Términos del sistema de zonificación}}` },
+  { id: 'acronimos', t: 'Acrónimos utilizados en los reglamentos', x: `{{glosario:Siglas|Acrónimos utilizados en los reglamentos}}` }
+  ]
+},
+{ t: 'Disposiciones finales',
+  arts: [
+  { id: 'supletoriedad-00', t: 'Normas supletorias', x: `En todo lo no previsto expresamente en los reglamentos de este plan, la Municipalidad recurre supletoriamente a las normas que el INVU y las demás instituciones competentes hayan establecido en la materia, conforme al orden de prelación del artículo {{art:jerarquia-fuentes}}.` },
+  { id: 'vigencia-00', t: 'Vigencia y derogatoria', x: `El presente reglamento rige a partir de su publicación en el Diario Oficial La Gaceta, conforme al artículo 17 de la Ley de Planificación Urbana N.º 4240, y deroga las disposiciones reglamentarias municipales anteriores en las materias que regula, en todo lo que se le opongan.
+[[Incorporar los transitorios que requiera el cantón, en particular los plazos de adecuación de las situaciones existentes y la fecha de la primera medición de los indicadores de seguimiento.]]` }
+  ]
+}
+]
+};
