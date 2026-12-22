@@ -12,6 +12,7 @@ No necesita servidor ni base de datos: todo corre en el navegador y los escenari
 - `public/participacion/participacion.css` — estilos de esa sección.
 - `scripts/probar_etapas.mjs` — pruebas de la pestaña de etapas en un navegador simulado (necesita `npm install jsdom`).
 - `scripts/probar_reglamentos.mjs` — pruebas de los diez borradores: que cada perilla citada exista, que las referencias `{{art:}}` apunten a un artículo real, que cada reglamento conecte las perillas que el catálogo le asigna y que el motor no deje tokens sin resolver.
+- `scripts/probar_diagnostico.mjs` — pruebas de las conexiones automáticas del Diagnóstico (`auto: 'fuente|texto'` en `diagnostico-datos.js`): corre el mismo motor que usa la app (`PEBase.consultar`) contra los datos reales de archivo (`d-*.json`) para varios cantones de prueba (San José, Puntarenas, Talamanca), y confirma que cada fila realmente encuentra su dato. Las fuentes que dependen de un servicio en vivo (OSM/Overpass, WFS, ArcGIS) no se pueden probar sin red desde este sandbox; se listan aparte como "sin verificar", no como fallo.
 - `public/reglamentos/textos.js` — **texto base de los reglamentos** (aquí se cargan los borradores).
 - `public/reglamentos/motor.js` — conecta el texto con las perillas, el editor y la descarga en Word.
 - `public/reglamentos/reglamentos.css` — estilos de la sección Reglamentos.
