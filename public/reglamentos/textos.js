@@ -1248,3 +1248,454 @@ El presente reglamento rige a partir de su publicación en el Diario Oficial La 
 }
 ]
 };
+
+/* 07 Espacio Público y Paisaje.
+   Reúne tres materias que suelen ir sueltas: el espacio público como dotación (cuánto le
+   toca a cada habitante y cómo se conecta en red), su uso y conservación cotidiana (parques,
+   permisos, arbolado), y la lectura del territorio desde el paisaje y el patrimonio. Las
+   perillas propias son I01 (m² por habitante), I04 (infraestructura verde), I03 (arbolado
+   urbano), I06 (uso comercial del espacio público), H06 (paisaje) y H07 (patrimonio). Las
+   disposiciones de acera, bolardos, rampas y rotura de pavimento NO se repiten acá: son del
+   Reglamento de Vialidad y Movilidad, y este reglamento remite a él. El inventario de
+   espacios públicos, de hitos paisajísticos y de bienes patrimoniales es propio de cada
+   cantón y queda como [[ ]]. */
+window.REG_BASE['07'] = {
+id: '07',
+t: 'Reglamento de Espacio Público y Paisaje',
+fuente: 'El inventario de parques y espacios públicos, el catálogo de especies para arborización, los hitos paisajísticos y la lista de bienes patrimoniales son propios de cada cantón y deben incorporarse como anexo.',
+caps: [
+{ t: 'Disposiciones generales',
+  x: `Que el artículo 50 de la Constitución Política reconoce el derecho de toda persona a un ambiente sano y ecológicamente equilibrado, y que el espacio público es el soporte físico donde ese derecho se ejerce de forma colectiva.
+Que los parques, jardines, paseos y demás espacios públicos a que se refiere el artículo 16 de la Ley de Planificación Urbana N.º 4240 son bienes de dominio público, de libre acceso para la población, y deben conservarse conforme a su destino.
+Que el espacio público no es únicamente el remanente que queda entre las edificaciones: es una dotación que debe medirse, planificarse y conectarse en red, de modo que cada habitante del cantón de {{canton}} tenga acceso real a áreas verdes y de encuentro a una distancia caminable.
+Que el paisaje y el patrimonio cultural son componentes del ordenamiento territorial que condicionan la forma de las edificaciones y del espacio público, y que su protección requiere identificar previamente qué cuencas visuales, hitos y bienes se busca proteger.
+Que la conservación efectiva de estos bienes depende tanto de la actuación municipal como de la corresponsabilidad de las personas usuarias, por lo que este reglamento regula ambas.`,
+  arts: [
+  { id: 'objeto-espacio-publico', t: 'Objeto y ámbito de aplicación', x: `El presente reglamento tiene por objeto regular la dotación, el diseño, el uso, el mantenimiento, la conservación y el aprovechamiento responsable de los parques y demás espacios públicos del cantón de {{canton}}, incluidos su infraestructura, equipamiento urbano, arbolado, flora y fauna, así como la protección del paisaje y del patrimonio cultural y arqueológico.
+Su ámbito comprende todos los espacios públicos ubicados dentro del cantón que sean propiedad de la Municipalidad, sea registralmente o por el principio de inmatriculación, y aquellos destinados al uso público.
+Procura, además, fomentar la corresponsabilidad y la participación de la ciudadanía en la protección, vigilancia y adecuada utilización de estos espacios, promoviendo el sentido de apropiación y pertenencia comunitaria.` },
+  { id: 'derechos-deberes-usuarias', t: 'Derechos y deberes de las personas usuarias', x: `Las personas usuarias tienen derecho al uso y disfrute de los parques y espacios públicos de acuerdo con su naturaleza, respetando el destino para el que fueron designados.
+Deben cumplir las disposiciones de este reglamento y las que figuren en sitio mediante rótulos y señales sobre usos y prohibiciones, así como acatar las indicaciones del personal municipal competente y de la Fuerza Pública, quienes deben estar debidamente identificados.
+Toda persona es responsable de la vigilancia, la seguridad y el buen uso de estas instalaciones.` },
+  { id: 'deberes-municipalidad-ep', t: 'Deberes de la Municipalidad', x: `La Municipalidad debe procurar la seguridad, el buen uso, el mantenimiento y la protección adecuada de los parques y demás espacios públicos, mediante la realización de las obras, labores y actividades necesarias, incluida la gestión ante el ente responsable del alumbrado público para su iluminación.
+Se exceptúan los espacios públicos originados en fraccionamientos o urbanizaciones, en cuyo caso corresponde a la persona fraccionadora o urbanizadora entregarlos a la Municipalidad con ese servicio ya instalado.` },
+  { id: 'responsabilidad-danos-ep', t: 'Responsabilidad por uso inadecuado', x: `Quien cause daños de cualquier tipo a la flora, la fauna, el mobiliario urbano, la infraestructura o cualquier otro elemento existente en los espacios públicos queda obligado a su reparación, de manera que los elementos dañados se devuelvan a su estado original o a mejor condición, o bien al pago de la indemnización económica correspondiente según los precios de mercado vigentes y el criterio técnico del área municipal responsable.
+Lo anterior es independiente de las demás sanciones aplicables y de la responsabilidad civil y penal que corresponda.` },
+  { id: 'autoridad-responsable-ep', t: 'Autoridad responsable y acciones de control', x: `La fiscalización del cumplimiento de este reglamento corresponde a la Policía Municipal y a la Fuerza Pública, en el ámbito de sus respectivas competencias, quienes elaboran los informes sobre los incumplimientos detectados y los remiten a la Alcaldía Municipal para el trámite respectivo.
+El personal de vigilancia de los parques y espacios públicos, o el que la Municipalidad designe para tales fines, cuenta con el respaldo de la Policía Municipal y puede levantar los informes correspondientes. Se requiere la intervención de la Policía Municipal o de la Fuerza Pública para retirar del espacio público a las personas que, con sus actos u omisiones, violenten el orden público, limiten el acceso inclusivo a estas áreas o incumplan las disposiciones de este reglamento.` }
+  ]
+},
+{ t: 'Dotación y red de espacio público',
+  x: `Que la cantidad de espacio público por habitante es un indicador de calidad urbana que debe fijarse por zona y verificarse en cada proyecto, y que su distribución importa tanto como su cantidad: un solo parque grande no sustituye una red de espacios accesibles a pie desde toda el área urbana.`,
+  arts: [
+  { id: 'estandar-espacio-publico', t: 'Estándar de espacio público por habitante', x: `La dotación mínima de área verde y espacio público por habitante exigible en cada zona es la siguiente:
+{{tabla:I01|Espacio público por habitante, por zona}}
+Este estándar se verifica en los procesos de urbanización y de planificación de detalle, y orienta la priorización de la inversión municipal en adquisición, habilitación y mejora de espacios públicos. La cesión de áreas públicas que corresponde a cada proyecto se rige por el Reglamento de Fraccionamiento y Urbanizaciones.
+[[Incorporar aquí, como anexo, el inventario de parques y espacios públicos del cantón, con su ubicación, distrito, área, tipo y estado, y el cálculo del déficit o superávit por distrito respecto del estándar de esta tabla.]]` },
+  { id: 'infraestructura-verde', t: 'Infraestructura verde urbana', x: `La infraestructura verde urbana es la red interconectada de espacios verdes y azules, públicos y privados, que presta servicios ecosistémicos dentro del área urbana: regulación del escurrimiento pluvial, mitigación de la isla de calor, conectividad para la fauna urbana y espacio de recreación.
+El porcentaje del área de cada zona que debe integrarse a esa red y su representación cartográfica son los siguientes:
+{{tabla:I04|Infraestructura verde urbana, por zona}}
+Los corredores de esta red se apoyan en las áreas de protección de cauces y nacientes, en las franjas verdes de la vialidad y en las áreas de cesión de los proyectos, de modo que formen trazados continuos y no fragmentos aislados.
+[[Incorporar aquí, como anexo, el mapa de la red de infraestructura verde del cantón, identificando corredores existentes, corredores propuestos y los puntos donde la red se interrumpe.]]` },
+  { id: 'tipos-espacio-publico', t: 'Tipos de espacio público', x: `Para efectos de este reglamento, el espacio público del cantón comprende:
+a) Parques municipales e infantiles, plazas y áreas verdes de uso público.
+b) Canchas e instalaciones deportivas de uso público al aire libre.
+c) Paseos, bulevares, alamedas, aceras y franjas verdes integradas al perfil de la vía.
+d) Áreas de protección de cauces y nacientes en suelo de dominio público.
+e) Terrenos municipales destinados a equipamiento o a futura habilitación como espacio público.
+La identificación de cada uno de estos bienes se realiza en el Mapa Oficial, conforme a su propio reglamento.` }
+  ]
+},
+{ t: 'Uso y aprovechamiento del espacio público',
+  arts: [
+  { id: 'uso-espacio-publico-actividades', t: 'Uso del espacio público para actividades', x: `La Municipalidad determina, respetando el ancho mínimo de circulación peatonal y vehicular establecido en el Reglamento de Vialidad y Movilidad, el permiso de uso del espacio público para actividades urbanas tales como ferias, conciertos, ferias del libro e intervenciones de urbanismo táctico.` },
+  { id: 'horarios-uso', t: 'Horarios de uso', x: `La definición del horario de uso de los parques corresponde a la dependencia municipal competente en materia de parques y ornato.
+[[Fijar aquí el horario de apertura y cierre de los parques municipales infantiles, y el criterio para valorar el horario de los demás parques según su uso y según los convenios que suscriba la Municipalidad.]]` },
+  { id: 'administracion-espacios', t: 'Administración de espacios públicos', x: `Previo aval de la Alcaldía Municipal y mediante convenio aprobado por el Concejo Municipal, la administración de un espacio público puede estar a cargo de organizaciones legalmente constituidas —asociaciones, fundaciones, asociaciones de desarrollo comunal o integral— o de personas físicas mayores de edad, comités de seguridad ciudadana de barrios organizados, juntas o grupos de vecinos próximos al espacio.
+Quien asuma esa administración no puede variar el horario ni la disposición de uso del espacio, salvo autorización expresa de la dependencia municipal competente.` },
+  { id: 'huertos-comunitarios', t: 'Huertos comunitarios', x: `Se permiten huertos comunitarios en las áreas dispuestas para ese fin. Las autorizaciones se otorgan a grupos o asociaciones de carácter comunitario legalmente organizadas, mediante convenio con la Municipalidad y previo criterio técnico de la unidad municipal competente. Su administración y mantenimiento quedan a cargo de la organización autorizada.` },
+  { id: 'actividades-no-permitidas', t: 'Actividades no permitidas', x: `Por su condición de bienes de dominio y uso público, estos espacios no pueden ser objeto de usos privativos cuya finalidad, contenido o características constituyan detrimento de su naturaleza y destino. En consecuencia, no se permite:
+a) La instalación permanente o prolongada de cualquier clase de industria, comercio, restaurante o puesto de venta en parques y espacios públicos, salvo lo autorizado conforme al artículo {{art:uso-comercial-ep}}.
+b) Acampar, instalar tiendas de campaña, ingresar o permanecer con vehículos, salvo en los lugares habilitados para ello.
+c) Lavar vehículos, lavar o tender ropa, o utilizar el agua de las bocas de riego para fines distintos de aquellos a los que fue destinada.
+d) La ingesta, el expendio y la venta de bebidas alcohólicas y de drogas de uso no autorizado.
+e) Las actividades de carácter lucrativo de interés privado que no cuenten con autorización municipal.
+f) Los actos que atenten contra la moral y las buenas costumbres.
+Las actividades y espectáculos públicos y el uso de atracciones mecánicas requieren aprobación expresa del Concejo Municipal, previa recomendación de las dependencias municipales competentes en materia de parques y de patentes.` },
+  { id: 'autorizacion-uso', t: 'Autorización del uso de las instalaciones', x: `Toda actividad de carácter público, de interés general, filantrópico, benéfico o de interés comunal comprobado requiere autorización del Concejo Municipal, previa gestión de las dependencias municipales de patentes y de planificación urbana. La solicitud debe presentarse mediante el formulario correspondiente, con la antelación que fije la Municipalidad, e indicar:
+a) Nombre y calidades de la persona solicitante; tratándose de persona jurídica, la persona física responsable, su número de cédula y la certificación de cédula jurídica.
+b) Descripción de la actividad.
+c) Fecha y duración.
+d) Croquis con la distribución de las actividades, respetando en todo momento las zonas enzacatadas.
+e) Número estimado de personas participantes.
+Para actividades y espectáculos públicos, atracciones mecánicas, conciertos, ferias, turnos, topes y demás actividades lucrativas se exige, además: el plan de manejo de residuos sólidos y de limpieza diaria y de cierre del evento; la disposición de aguas residuales y de las redes mecánica y eléctrica; las pólizas de responsabilidad civil y daños a terceros a nombre de la Municipalidad; y la licencia municipal cuando corresponda.
+[[Fijar los plazos mínimos de anticipación con que debe presentarse cada tipo de solicitud.]]` },
+  { id: 'uso-comercial-ep', t: 'Uso comercial del espacio público', x: `Las categorías de comercio al aire libre admisibles en aceras, plazas y bulevares, la proporción del espacio que pueden ocupar y el ancho libre que debe quedar para la circulación peatonal son los siguientes:
+{{tabla:I06|Uso comercial del espacio público, por zona}}
+En las vías, parques y plazas, la Municipalidad puede otorgar permisos temporales y revocables, mediante acuerdo del Concejo Municipal, para aprovecharlos con determinados fines, incluidos los privados y de lucro, tales como cafeterías, floristerías, casetas, servicios bancarios y servicios sanitarios. Estas concesiones deben respaldarse en programas integrales de renovación y embellecimiento del espacio público, y en ningún caso pueden reducir el ancho libre de circulación por debajo del que fija esta tabla.` },
+  { id: 'canon-uso', t: 'Canon por uso temporal con fines lucrativos', x: `La autorización para el uso temporal de parques y demás espacios públicos con fines lucrativos está sujeta al pago del canon correspondiente, conforme a las tarifas aprobadas por la Municipalidad.
+Cuando no exista tarifa específica para la actividad solicitada, la Municipalidad determina el monto con base en criterios técnicos y financieros que consideren el área ocupada, la duración, el tipo de evento, la afectación al espacio público y los costos de administración, limpieza y restauración que pudiera generar.
+Los recursos recaudados por este concepto se destinan prioritariamente al mantenimiento, conservación, mejoramiento y recuperación de los parques y demás espacios públicos del cantón.` }
+  ]
+},
+{ t: 'Protección del espacio público',
+  arts: [
+  { id: 'proteccion-general-ep', t: 'Protección general', x: `Toda persona usuaria está obligada a no dañar y a proteger los elementos que integran los espacios públicos, sea fauna, flora o cualquier otro elemento biótico o abiótico, así como el mobiliario de instalación temporal o permanente, bancas, muros, toldos y monumentos, y los instrumentos, equipos y medios con los que se les da mantenimiento o se prestan los servicios de telecomunicaciones, alumbrado, agua y vigilancia.` },
+  { id: 'proteccion-flora-fauna', t: 'Protección de la flora y la fauna', x: `Toda iniciativa de arborización en los espacios públicos del cantón debe responder a las disposiciones legales vigentes y ser concordante con el plan de arborización municipal, previo aval de la dependencia municipal de gestión ambiental. La corta y la poda de árboles en zonas públicas, estrictamente necesarias, solo pueden ser realizadas por la dependencia municipal a cargo de esa gestión o por las empresas contratadas para ese fin, sin perjuicio de los convenios que la Municipalidad suscriba.
+Para la conservación de la flora y la fauna no se permite:
+a) Manipular árboles y plantas, salvo que lo haga la Municipalidad mediando criterio técnico.
+b) Cortar flores, ramas o especies vegetales; talar, podar, arrancar o partir árboles; grabar o arrancar sus cortezas; o aplicar pinturas que los dañen.
+c) Verter sobre los árboles y las zonas verdes productos tóxicos de cualquier clase.
+d) Arrojar en zonas verdes y jardines residuos, plásticos, grasas, productos fermentables o cualquier elemento que pueda dañar la flora.
+e) Encender fuego en lugares no autorizados expresamente, y encender petardos o fuegos artificiales sin la autorización de las entidades competentes.
+f) Cazar, espantar, inquietar o perseguir animales, o tolerar que animales domésticos bajo custodia propia los persigan o dañen.
+g) Portar utensilios o armas destinadas a la caza, o hacer ejercicios de tiro.
+h) Causar daños o arrojar objetos y desperdicios a las fuentes que alberguen fauna.
+i) Desnaturalizar el crecimiento normal de los árboles, salvo cuando exista afectación al alcantarillado, aceras, tendido eléctrico, alumbrado, visibilidad de las señales de tránsito u otras obras de infraestructura, o riesgo para las personas usuarias.
+Las personas propietarias de mascotas deben disponer adecuadamente de sus deposiciones.
+Cuando se sustituyan árboles, debe procurarse que las especies sean autóctonas de la zona, mediando criterio técnico o conforme al plan de arborización municipal.` },
+  { id: 'proteccion-entorno', t: 'Protección del entorno', x: `En orden a la protección de la estética, el ambiente, la tranquilidad y el decoro propios de las aceras, parques, jardines y zonas verdes, no se permite:
+a) Causar molestias o daños a las personas, o perturbar de cualquier forma la tranquilidad pública.
+b) Causar daños o deterioros a plantas, árboles, bancas y demás elementos del mobiliario urbano.
+c) Dificultar el paso de personas o interrumpir la accesibilidad, la permanencia temporal y la circulación.
+d) Circular en patineta, patines, bicicleta, motocicleta o cualquier otro vehículo de diversión o deporte en los parques, en los lugares no destinados específicamente a ese fin, salvo los de uso de personas con discapacidad.
+e) Hacer acrobacias en gradas, rampas, aceras y bulevares, o en cualquier sitio no diseñado expresamente para ello, donde se ponga en riesgo la integridad física de las personas usuarias.
+f) Consumir, distribuir o vender bebidas alcohólicas o drogas.
+g) Hacer necesidades fisiológicas, permanecer bajo los efectos del alcohol o las drogas, o pasar la noche en estos espacios.
+h) Realizar actos que atenten contra el decoro y las buenas costumbres.` },
+  { id: 'proteccion-mobiliario', t: 'Protección del mobiliario urbano', x: `El mobiliario urbano de los parques y espacios públicos —bancas, ranchos, juegos infantiles, basureros, fuentes, señalización, faroles, infraestructura de telecomunicaciones y elementos decorativos— debe mantenerse en adecuado estado de conservación. Quien lo deteriore o destruya, intencionalmente o por uso inadecuado, debe resarcir los daños y perjuicios causados. En relación con su conservación:
+a) No se permite el uso de bancas de forma contraria a su utilización normal, ni arrancarlas, trasladarlas, agruparlas desordenadamente, escribir en ellas, rayarlas, pintarlas o ensuciarlas.
+b) Debe respetarse el rango de edad permitido para cada juego infantil según su señalización, y no se permite su uso de forma distinta a la normal. El uso de los juegos debe manejarse de forma inclusiva, sin restringir el acceso de ninguna persona. Su cumplimiento es responsabilidad de las personas encargadas de los menores.
+c) Los residuos deben depositarse en los colectores establecidos. No se permite manipular, mover, incendiar, volcar o arrancar los depósitos de residuos, ni hacer inscripciones o adherir elementos sobre ellos.
+d) En faroles, reflectores, esculturas, murales, bebederos, fuentes, infraestructura de telecomunicaciones, cámaras de vigilancia, mallas, portones y cerramientos no se permite escalar, subirse, columpiarse, pintar, escribir ni realizar cualquier acto que ensucie, deteriore o menoscabe su uso.
+e) No se permite utilizar el mobiliario urbano para la colocación de propaganda o publicidad, salvo en los casos que autorice expresamente el Reglamento de Publicidad Exterior.` },
+  { id: 'cerramientos-perimetrales', t: 'Cerramientos perimetrales de parques', x: `La Alcaldía Municipal, previo informe técnico del área competente, puede disponer el cierre perimetral de un parque municipal, siempre que se garantice su uso público común con acceso inclusivo y cómodo en las horas habituales de visita.
+Todo cierre debe hacerse con malla, reja o verja que mantenga visibilidad hacia el interior, a efecto de permitir la vigilancia desde el exterior, observando la razonabilidad y la proporcionalidad con los fines públicos que el bien satisface.` }
+  ]
+},
+{ t: 'Arbolado urbano y franjas verdes',
+  x: `Que el arbolado urbano cumple funciones de sombra, confort térmico, calidad del aire y hábitat para la fauna urbana, y que su plantación sin criterio técnico termina rompiendo aceras, interfiriendo con el tendido aéreo o introduciendo especies que no prosperan en el sitio, razón por la cual este reglamento lo somete al plan de arborización municipal.`,
+  arts: [
+  { id: 'arbolado-urbano', t: 'Arbolado urbano', x: `Las especies, la distribución y la cobertura de copa exigibles al arbolado urbano en cada zona son las siguientes:
+{{tabla:I03|Arbolado urbano, por zona}}
+Toda intervención sobre el arbolado urbano debe ajustarse al plan de gestión del arbolado público municipal vigente. Bajo el tendido eléctrico y de telecomunicaciones rigen las restricciones de especie y distancia establecidas en el Reglamento de Vialidad y Movilidad.
+[[Incorporar aquí, como anexo, el catálogo de especies recomendadas para el cantón, distinguiendo las aptas para franja verde estrecha, para franja amplia y para bajo tendido aéreo, con indicación de cuáles son nativas.]]` },
+  { id: 'franjas-verdes', t: 'Franjas verdes', x: `Las franjas verdes con arborización que genere sombra sobre las aceras deben incluirse en el diseño del espacio público, con el fin de mitigar la radiación solar, mejorar la calidad ambiental y proporcionar confort térmico a la persona que camina.
+Estas franjas deben funcionar además como elemento de seguridad física entre la calzada y la acera, evitando la circulación peatonal en el borde del tráfico rodado. Su ancho por zona es el establecido en el Reglamento de Vialidad y Movilidad.` },
+  { id: 'franjas-esquinas', t: 'Franjas verdes en las esquinas', x: `La franja verde debe interrumpirse 2,00 m antes del inicio del arco de curvatura de la esquina, y la arborización 8,00 m antes de ese mismo punto.
+En la longitud comprendida entre la interrupción de la arborización y la de la franja verde puede colocarse vegetación enana, setos, arbustos, mobiliario urbano u otros elementos cuya altura no supere los 60 cm, de modo que no se comprometa la visibilidad en la intersección.` },
+  { id: 'vegetacion-franjas', t: 'Vegetación en las franjas verdes', x: `Las especies arbóreas deben ser congruentes con el plan de arborización vigente. Al menos el 50 % de las especies de plantas polinizadoras utilizadas en las franjas verdes debe ser nativo de la zona.
+Las características de tamaño, forma y crecimiento deben ser tales que los árboles utilizados no alteren la infraestructura existente y, en particular, que sus raíces no rompan la acera.` },
+  { id: 'arborizacion-mobiliario', t: 'Arborización y mobiliario en el espacio público', x: `Para plantar árboles o instalar mobiliario urbano —bancas, basureros, casetas de parada de autobús, postes de alumbrado, pasamanos y barreras de protección— en el espacio público se observan los siguientes lineamientos:
+a) El paso libre entre la línea de propiedad y el elemento a instalar no puede ser menor de 1,80 m.
+b) En las esquinas debe respetarse una distancia libre de 8,00 m en ambas direcciones.
+c) En vías de más de 12,00 m de sección total debe reservarse siempre superficie para arbolado, en grupos o en alineación.
+d) Debe predominar el uso de especies nativas y endémicas, aptas para la conservación del suelo y que favorezcan la subsistencia de la avifauna.
+e) Los proyectos de arborización y reforestación deben diseñarse y ejecutarse minimizando el riesgo para la salud y la seguridad de las personas.
+f) La alineación del mobiliario y del arbolado debe concentrarse siempre del mismo lado de la acera, preferentemente sobre la zona verde o a 0,50 m desde el cordón de caño, dejando libre y continuo un ancho de acera no inferior a 1,80 m.
+g) El diseño debe considerar las condiciones climáticas locales, de modo que el tejido vegetal y el urbano se integren.
+La evaluación de las propuestas de arborización y de mobiliario urbano corresponde a las dependencias municipales de planificación urbana y de gestión ambiental, que se pronuncian para el otorgamiento de los permisos.` }
+  ]
+},
+{ t: 'Paisaje',
+  x: `Que el paisaje es el resultado de la percepción del territorio y no un elemento accesorio, y que su protección exige identificar previamente qué se protege: las cuencas visuales desde los recorridos y miradores de uso público, las cumbres y los bordes que definen el perfil del cantón, y los hitos construidos o naturales que la población reconoce como propios.`,
+  arts: [
+  { id: 'criterios-paisaje', t: 'Criterios de protección del paisaje', x: `Las cuencas visuales, cumbres e hitos que se protegen en cada zona, y los criterios de intervención aplicables, son los siguientes:
+{{tabla:H06|Paisaje: cuencas visuales, cumbres e hitos por zona}}
+Estos criterios condicionan la altura, la volumetría y el emplazamiento de las edificaciones en los términos del Reglamento de Construcciones y del Reglamento de Zonificación y Forma Urbana, y orientan el diseño del espacio público y de la publicidad exterior.
+[[Incorporar aquí, como anexo, el inventario de hitos paisajísticos del cantón: miradores y recorridos escénicos de uso público, cumbres y bordes que definen el perfil del cantón, e hitos naturales y construidos reconocidos por la población, con su ubicación y el criterio de protección aplicable a cada uno.]]` },
+  { id: 'contaminacion-visual', t: 'Contaminación visual', x: `Con el fin de evitar la contaminación visual en los parques y demás espacios públicos, la Municipalidad debe prevenir y sancionar las siguientes acciones:
+a) Las obras o instalaciones que perjudiquen el paisaje o desmejoren el aspecto general de los espacios públicos del cantón, conforme a la Ley de Construcciones, la Ley de Planificación Urbana, la Ley Orgánica del Ambiente y este plan.
+b) La instalación de rótulos y vallas publicitarias comerciales, torres y antenas en áreas de parques, áreas de protección de ríos, orillas de calles y demás espacios a que se refiere este reglamento. Los rótulos solo pueden colocarse conforme al Reglamento de Publicidad Exterior y, cuando corresponda, mediante convenio con la Municipalidad.
+La realización de murales o grafitis debe coordinarse con la dependencia municipal de gestión ambiental, previo estudio orientado a la mejora del paisaje.
+Cuando se detecte alguna de estas situaciones, la Municipalidad ordena la eliminación de los elementos descritos. Son responsables solidarios por la infracción la persona funcionaria que autorice la acción y la empresa que coloque, pague o subvencione la publicidad exhibida; a cualquiera de ellas, o a todas en conjunto, puede ordenárseles la eliminación de los elementos y el pago de la indemnización que corresponda.` }
+  ]
+},
+{ t: 'Patrimonio cultural y arqueológico',
+  x: `Que la Ley de Patrimonio Histórico-Arquitectónico de Costa Rica N.º 7555 y la Ley sobre Patrimonio Nacional Arqueológico N.º 6703 asignan al Estado la tutela de estos bienes, y que corresponde al plan regulador identificarlos dentro del cantón y fijar las condiciones de intervención en su entorno inmediato.`,
+  arts: [
+  { id: 'bienes-patrimoniales', t: 'Bienes y sitios a proteger', x: `Los bienes inmuebles y sitios de valor patrimonial y arqueológico identificados en el cantón, y los criterios de intervención aplicables en cada zona, son los siguientes:
+{{tabla:H07|Patrimonio cultural y arqueológico, por zona}}
+La declaratoria de patrimonio histórico-arquitectónico corresponde al Ministerio de Cultura y Juventud conforme a la Ley N.º 7555, y la tutela del patrimonio arqueológico al Museo Nacional de Costa Rica conforme a la Ley N.º 6703. La inclusión de un bien en este reglamento no sustituye esas declaratorias ni las condiciona, pero obliga a la Municipalidad a considerarlo en el otorgamiento de permisos.
+[[Incorporar aquí, como anexo, la lista de bienes inmuebles de valor patrimonial del cantón y de sitios arqueológicos registrados, con su ubicación, condición de declaratoria y estado de conservación.]]` },
+  { id: 'hallazgos-arqueologicos', t: 'Hallazgos durante la obra', x: `Cuando durante la ejecución de cualquier obra, pública o privada, aparezcan vestigios arqueológicos, la persona responsable debe suspender de inmediato los trabajos en el sector del hallazgo y dar aviso al Museo Nacional de Costa Rica y a la Municipalidad, conforme a la Ley N.º 6703. Las obras solo pueden reanudarse conforme a lo que disponga la autoridad competente.` },
+  { id: 'entorno-patrimonial', t: 'Intervenciones en el entorno de bienes patrimoniales', x: `Las intervenciones en el espacio público contiguo a un bien patrimonial —pavimentos, mobiliario, iluminación, arbolado y publicidad— deben diseñarse de modo que no compitan visualmente con el bien ni alteren su percepción desde los recorridos de uso público.
+La instalación de rótulos en edificaciones, sectores o elementos declarados patrimonio histórico o cultural se rige por el Reglamento de Publicidad Exterior y requiere la autorización expresa de la entidad competente.` }
+  ]
+},
+{ t: 'Elementos asociados y obras en el espacio público',
+  arts: [
+  { id: 'aceras-rampas-ep', t: 'Aceras, rampas y bolardos', x: `Las aceras de los parques y espacios públicos deben cumplir, en cuanto a medidas, acabados y retiros, lo estipulado en el Reglamento de Vialidad y Movilidad y en el Reglamento de Construcciones de este plan.
+Los espacios públicos, aceras, parques, calles, puentes peatonales y plazas deben disponer de rampas para el acceso universal conforme al Reglamento de Vialidad y Movilidad y a la Ley N.º 7600. La instalación de postes de seguridad o bolardos se rige igualmente por el Reglamento de Vialidad y Movilidad.` },
+  { id: 'estacionamiento-aceras', t: 'Estacionamiento sobre aceras', x: `No se permite el estacionamiento de vehículos sobre las aceras. Cuando existan o se diseñen estacionamientos contiguos a una acera, debe separarse físicamente la acera del espacio de estacionamiento.` },
+  { id: 'afectacion-via-ep', t: 'Afectación de la vía pública y rotura de superficies', x: `Cuando una persona física, institución o empresa pública o privada requiera romper o afectar la vía pública —acera, cordón y caño u otros elementos— para el desarrollo de sus actividades, debe solicitar el permiso correspondiente a la Municipalidad, adjuntando el cronograma de los trabajos y el compromiso escrito de reparar los daños causados. Los trabajos no pueden iniciarse hasta que el permiso sea otorgado.
+La rotura de la superficie de rodamiento, las cajas y pozos de registro y las autorizaciones de obra en el espacio público vial se rigen por el Reglamento de Vialidad y Movilidad.` },
+  { id: 'infraestructura-ep', t: 'Instalación de infraestructura en el espacio público', x: `Las redes de telecomunicaciones instaladas en el espacio público deben ajustarse a la normativa nacional vigente.
+La instalación de quioscos, cicloparqueos y elementos similares requiere autorización municipal y debe respetar el ancho libre de circulación peatonal establecido en el artículo {{art:uso-comercial-ep}} y en el Reglamento de Vialidad y Movilidad.` }
+  ]
+},
+{ t: 'Disposiciones finales',
+  arts: [
+  { id: 'incumplimientos-ep', t: 'Incumplimientos', x: `Cuando se incumplan las obligaciones dispuestas en el artículo 84 del Código Municipal, la Municipalidad cobra trimestralmente al munícipe los montos actualizados anualmente correspondientes a las multas del artículo 83 de ese mismo cuerpo legal.` },
+  { id: 'debido-proceso-ep', t: 'Debido proceso', x: `La Municipalidad debe velar de oficio por el cumplimiento de las disposiciones de este reglamento e iniciar el procedimiento sancionatorio en los casos en que detecte una infracción, cumpliendo con la garantía constitucional del debido proceso.` },
+  { id: 'vigencia-07', t: 'Normas supletorias y vigencia', x: `Para las normas técnicas y demás disposiciones asociadas que no se encuentren en este reglamento, la Municipalidad recurre supletoriamente a la legislación nacional vigente y a las normas del INVU.
+El presente reglamento rige a partir de su publicación en el Diario Oficial La Gaceta, conforme al artículo 17 de la Ley de Planificación Urbana N.º 4240, y deroga las anteriores disposiciones reglamentarias municipales en esta materia en todo lo que se le opongan.` }
+  ]
+}
+]
+};
+
+/* 08 Publicidad Exterior.
+   Una sola perilla propia, E08, pero que carga con todo: qué tipo de rótulo se admite en cada
+   zona, con qué área máxima y a qué distancia. El texto fija las condiciones técnicas y el
+   procedimiento, y remite a esa tabla para lo que cambia de zona a zona. Los montos de la
+   licencia y los plazos de trámite son decisiones tarifarias de cada municipalidad y quedan
+   como [[ ]]: ponerlos como cifra fija sería inventar la hacienda del cantón. */
+window.REG_BASE['08'] = {
+id: '08',
+t: 'Reglamento de Publicidad Exterior',
+fuente: 'Los montos de la licencia, los plazos de trámite y el inventario de rótulos existentes son propios de cada cantón y deben definirse conforme a su normativa tarifaria.',
+caps: [
+{ t: 'Disposiciones generales',
+  x: `Que corresponde a la Municipalidad regular la publicidad exterior dentro de su jurisdicción, conforme al artículo 4 inciso a) y al artículo 13 inciso d) del Código Municipal, a los artículos 29, 78 y 79 de la Ley de Construcciones, a los artículos 15 y 70 de la Ley de Planificación Urbana N.º 4240 y al artículo 71 de la Ley Orgánica del Ambiente N.º 7554.
+Que la publicidad exterior incide directamente sobre el paisaje urbano y rural, sobre la seguridad vial y sobre la percepción de los bienes patrimoniales, por lo que su regulación busca un equilibrio entre la obra urbano-arquitectónica, el mensaje publicitario y el entorno paisajístico.
+Que la intensidad admisible de la publicidad no puede ser la misma en todo el territorio: debe graduarse según el carácter de cada zona del transecto, admitiéndose en las zonas comerciales y restringiéndose en las zonas de valor natural, paisajístico o residencial.`,
+  arts: [
+  { id: 'objeto-publicidad', t: 'Objeto', x: `El presente reglamento tiene por objeto regular y administrar la publicidad exterior y los rótulos en el cantón de {{canton}}, con el fin de lograr un equilibrio entre la obra urbano-arquitectónica, el mensaje publicitario y el entorno paisajístico como medio de comunicación, información e identificación.` },
+  { id: 'alcance-publicidad', t: 'Alcance', x: `Se rige por este reglamento la exhibición exterior de anuncios, rótulos, letreros, avisos, mantas publicitarias y vallas —en adelante, rótulos— en todo el cantón. Comprende no solo las vías públicas, sino también las áreas de antejardín y cualquier espacio donde se ubique un rótulo que pueda ser apreciado desde la vía pública.
+Queda excluida la señalización vial oficial aprobada por las instituciones competentes y los rótulos que no puedan ser apreciados desde la vía pública.
+Toda publicidad móvil, aérea o temporal —incluida la instalada sobre vehículos, remolques, plataformas móviles, aeronaves no tripuladas, globos cautivos, estructuras desmontables, ferias y festivales— requiere autorización municipal y debe cumplir las disposiciones de este reglamento.` },
+  { id: 'superficie-rotulo', t: 'Cómputo de la superficie del rótulo', x: `Se entiende por superficie del rótulo la parte que encierra la imagen o el texto que lo conforman, independientemente de su forma de soporte. Los elementos de iluminación del rótulo forman parte de él para efectos de este cálculo.
+Si el rótulo está pintado sobre un área mayor, como una fachada o una tapia, se computa el área rectangular que abarque todo el mensaje exhibido. En todos los casos se toma en cuenta el número de caras que tenga el rótulo.` }
+  ]
+},
+{ t: 'Publicidad admisible por zona',
+  x: `Que la zona del transecto en que se ubica un rótulo determina qué tipo de publicidad resulta compatible con el carácter del sector, y que esa graduación es la que permite proteger el paisaje sobre las rutas y en las zonas de valor natural sin impedir la identificación de los establecimientos comerciales.`,
+  arts: [
+  { id: 'publicidad-por-zona', t: 'Tipo, área máxima y distancia según la zona', x: `El tipo de rótulo admisible, su área máxima y la distancia exigible en cada zona son los siguientes:
+{{tabla:E08|Publicidad exterior admisible por zona}}
+En las zonas donde solo se admiten rótulos de funcionamiento, estos identifican la actividad que se desarrolla en el mismo inmueble y no pueden exhibir publicidad de terceros.
+Los rótulos deben colocarse paralelos a la fachada, a una altura no menor de 2,50 m, y no pueden sobrepasar el nivel máximo de la precinta. Pueden colocarse sobre la precinta de la edificación, pero no sobre los techos.
+[[Precisar, zona por zona, el área máxima en metros cuadrados y la cantidad de rótulos admitidos por patentado, siguiendo el criterio: área reducida y un solo rótulo de funcionamiento en las zonas rurales y de valor natural; área mayor en las zonas centrales y corredores comerciales.]]` },
+  { id: 'centros-comerciales', t: 'Proyectos de centros comerciales', x: `En los proyectos de centros comerciales se exige que la propuesta de rótulos de la fachada venga diseñada como parte del proyecto, con la firma del profesional responsable.
+Se permite un único espacio para refundir todos los rótulos que se ubiquen en la fachada, sin perjuicio de un rótulo independiente en el terreno cuando cumpla las normas de este reglamento.` },
+  { id: 'mobiliario-publicidad', t: 'Publicidad en mobiliario urbano y paradas', x: `En la modalidad de mobiliario urbano, el elemento debe ubicarse a una distancia mínima de 15,00 m del vértice o esquina de la calle. El área de publicidad no puede sobrepasar los 2,60 m de altura, con una superficie máxima de 2,20 m² por cada espacio publicitario.
+En los sitios de parada de autobús y escampaderos solo se permiten 2,20 m² de publicidad. La publicidad adosada al mobiliario urbano requiere autorización previa de la Municipalidad y, cuando el mobiliario se ubique frente a la red vial nacional, debe observar lo dispuesto en la normativa del MOPT sobre publicidad en el derecho de vía.` }
+  ]
+},
+{ t: 'Condiciones técnicas de instalación',
+  arts: [
+  { id: 'rotulos-independientes', t: 'Rótulos independientes', x: `Se entiende por rótulo independiente aquel cuya estructura se sostiene por medios propios y no depende de la edificación. Debe cumplir:
+a) Área máxima de 0,50 m² por cada metro lineal de frente del local o establecimiento, sin superar el máximo que para la zona fija el artículo {{art:publicidad-por-zona}}.
+b) Altura total de la estructura no mayor a 12,00 m.
+c) No invadir, sobresalir ni proyectarse sobre el espacio público, ni traspasar la línea de propiedad.
+d) En zonas peatonales, garantizar una altura libre mínima de 2,60 m desde el nivel de piso hasta el punto más bajo del rótulo o de su estructura.
+e) No obstaculizar la visibilidad ni generar riesgo cuando se ubique próximo a intersecciones, accesos vehiculares o pasos peatonales.` },
+  { id: 'rotulos-marquesina', t: 'Rótulos bajo marquesina, alero o cubierta', x: `Los rótulos suspendidos bajo marquesina, alero, techo o estructura similar deben cumplir:
+a) Área máxima de 0,75 m² por rótulo.
+b) Borde inferior a una altura mínima de 2,40 m desde el nivel de piso terminado, que se eleva a 2,60 m en zonas de alto tránsito peatonal.
+c) Instalación perpendicular a la fachada y alineada con la marquesina, para garantizar uniformidad visual.
+d) No generar deslumbramiento hacia el espacio público ni hacia las propiedades vecinas, conforme a los límites de luminancia que establezca la normativa técnica aplicable.` },
+  { id: 'rotulos-adosados', t: 'Rótulos adosados a la fachada', x: `Los rótulos paralelos al plano del muro, fijados directamente a la estructura del edificio, deben cumplir:
+a) Área máxima de 0,50 m² por cada metro lineal de frente del local.
+b) Quedar completamente dentro de la línea de propiedad, sin sobresalir hacia la vía pública.
+c) No requerir estructuras independientes ni causar afectaciones a la fachada o a elementos patrimoniales.
+d) En edificaciones de valor histórico, armonizar en diseño, color y proporción con los criterios de la entidad competente y con lo dispuesto en el Reglamento de Espacio Público y Paisaje.` },
+  { id: 'requisitos-tecnicos-rotulos', t: 'Requisitos técnicos y responsabilidad', x: `Todo rótulo que por sus dimensiones o posición se considere peligroso por las cargas a que está sometido, o por cualquier otra razón de seguridad, debe fijarse mediante anclajes de metal, pernos o tornillos de expansión. No se permite que sea clavado a listones. En zonas urbanas solo se autoriza el empleo de metal y de postes de concreto en el levantamiento de estructuras.
+El profesional responsable que firme la solicitud o los planos constructivos del rótulo responde por su estabilidad y por el riesgo estructural. Los daños a terceros ocasionados por el desprendimiento total o parcial del rótulo son responsabilidad de la persona propietaria, quien debe contar con póliza de daños a terceros.` },
+  { id: 'publicidad-digital', t: 'Publicidad digital', x: `Los dispositivos de comunicación visual digitales quedan sujetos a las mismas condiciones de área, altura y ubicación que los rótulos análogos de su misma tipología, y además a las siguientes:
+a) No se permiten animaciones, efectos intermitentes o estroboscópicos que distraigan a quienes conducen o caminan.
+b) El brillo debe ajustarse a los límites que establezca la normativa técnica aplicable, con reducción automática en horario nocturno.
+c) No se permite ningún contenido que pueda confundirse con una señal de tránsito.
+[[Fijar los valores máximos de luminancia diurna y nocturna admisibles, conforme a la norma técnica que adopte la Municipalidad.]]` }
+  ]
+},
+{ t: 'Prohibiciones',
+  arts: [
+  { id: 'prohibiciones-ubicacion', t: 'Prohibiciones de ubicación', x: `Ningún rótulo puede invadir el espacio público, incluidas aceras, calzadas, ciclovías, zonas verdes, mobiliario urbano y servidumbres de uso público. Queda prohibida su instalación en:
+a) Parques públicos y áreas recreativas.
+b) Árboles, áreas forestales y zonas de protección ambiental.
+c) Jardines, plazas y elementos de ornato municipal.
+d) El derecho de vía de carreteras, calles y caminos.
+e) Postes de alumbrado, energía, telecomunicaciones y señales de tránsito.
+f) Estructuras de iluminación pública, puentes peatonales y pasarelas.
+g) Monumentos, esculturas, fuentes y mobiliario urbano especial.
+h) Linderos de colindancia con otros predios, y fachadas a colindancia proyectadas al predio vecino.
+Se exceptúa el rótulo adosado al mobiliario urbano que haya sido previamente autorizado por la Municipalidad, conforme al artículo {{art:mobiliario-publicidad}}.` },
+  { id: 'prohibiciones-seguridad', t: 'Prohibiciones por seguridad y visibilidad', x: `No se permiten rótulos que:
+a) Obstruyan la visibilidad de las señales de tránsito, intersecciones, semáforos o pasos peatonales; deben distanciarse al menos 3,00 m de los rótulos de señalamiento y nomenclatura vial en cualquier dirección, o la distancia mayor que resulte necesaria.
+b) Presenten iluminación intermitente o estroboscópica, concentraciones intensas de luz, reflexiones o contrastes que perturben la visibilidad de quienes conducen o transitan.
+c) Se mantengan en estado de deterioro, corrosión, inestabilidad estructural o con cables expuestos.
+d) Generen riesgo por desprendimiento, sobrepeso o materiales inflamables no protegidos.
+e) Sobrepasen la altura permitida de un tercio del ancho del derecho de vía.
+f) Se adhieran mediante métodos improvisados como cintas, amarras o sogas que no garanticen seguridad estructural, o que cuelguen de barandas, balcones, rejas o ventanas hacia el espacio público.
+g) Presenten extensiones eléctricas visibles, transformadores expuestos o cualquier instalación que incumpla la normativa eléctrica nacional.
+Tampoco se permiten los rótulos perpendiculares a las fachadas sobre aceras, salvo los suspendidos bajo marquesina conforme al artículo {{art:rotulos-marquesina}}.` },
+  { id: 'prohibiciones-patrimonio', t: 'Prohibiciones en áreas patrimoniales', x: `No se permite instalar rótulos en edificaciones, sectores o elementos declarados patrimonio histórico o cultural, salvo autorización expresa de la entidad competente.
+Queda prohibida la instalación de rótulos que alteren la composición arquitectónica de inmuebles en zonas consolidadas o de valor urbano, conforme a los criterios de paisaje y patrimonio del Reglamento de Espacio Público y Paisaje.` },
+  { id: 'prohibiciones-tapias', t: 'Prohibición en tapias', x: `Quedan prohibidas las tapias con rótulos publicitarios de cualquier clase. Solo se permiten aquellas utilizadas como cerramiento durante el proceso constructivo de una obra, siempre que cuenten con el permiso de construcción aprobado; pueden construirse en línea de propiedad, colocarse únicamente al iniciar la etapa de construcción y deben removerse al finalizar la obra, junto con la publicidad que contengan.
+Cuando los paneles de la tapia tengan iluminación, los reflectores solo pueden colocarse dentro de la línea de propiedad.
+Se exceptúan de esta prohibición las expresiones artísticas en que la visibilidad de la marca no supere el 5 % de la superficie.` },
+  { id: 'contenidos-prohibidos', t: 'Contenidos prohibidos y cantidad máxima', x: `No se permiten mensajes que promuevan actividades ilícitas o contravengan leyes especiales, ni contenidos ofensivos, discriminatorios o que promuevan la violencia.
+Cada establecimiento puede instalar un máximo de dos rótulos exteriores, independientemente de su tipología, salvo que un criterio técnico justifique una excepción, y siempre dentro del máximo que para la zona fija el artículo {{art:publicidad-por-zona}}.` }
+  ]
+},
+{ t: 'Vallas publicitarias',
+  x: `Que el riesgo y el impacto de una valla dependen de la velocidad a la que es leída, razón por la cual su área, su altura y la separación entre vallas se gradúan según la velocidad permitida en la vía que enfrentan, y no de manera uniforme.`,
+  arts: [
+  { id: 'vallas-velocidad', t: 'Área, altura y separación según la velocidad de la vía', x: `La instalación de vallas se rige por los siguientes lineamientos, tomando como punto de partida la velocidad permitida en la vía:
+|# Condiciones de la valla según la velocidad permitida en la vía
+| Velocidad permitida | Área máxima | Separación mínima entre vallas | Altura total máxima | Ángulo de visibilidad
+| De 60 a 100 km/h | 50 m² | 100 m | 18 m sobre la calzada | 20° sobre su eje
+| De 40 a menos de 60 km/h | 30 m² | 50 m | 12 m sobre la calzada | 30° sobre su eje
+| Menos de 40 km/h | 15 m² | 50 m | 9 m sobre la calzada | 35° sobre su eje
+La separación mínima se mide entre vallas de un mismo sentido de vía. Debe respetarse además un retiro mínimo respecto de rotondas, pasos a desnivel, puentes vehiculares o peatonales, túneles, curvas peligrosas, intersecciones, cruces viales y accesos, según lo determine la Dirección General de Ingeniería de Tránsito o la Municipalidad, previo estudio técnico.
+Ninguna valla puede invadir el derecho de vía, en forma terrestre ni aérea, por lo que la base de la estructura que soporta el anuncio debe ubicarse en su totalidad dentro de la propiedad privada. El retiro respecto de los predios vecinos colindantes debe ser, como mínimo, igual a la altura total de la valla.` },
+  { id: 'vallas-disposicion', t: 'Disposición y criterios técnicos', x: `Las vallas frente a carreteras pueden instalarse de forma individual, en estructuras en V de dos caras —tándem horizontal o vertical— o en doble tándem de cuatro caras.
+Cuando una estructura en V se instale en vías de dos o más sentidos en contrario, se prohíbe la instalación de otra valla enfrente de ella; para colocar otra valla debe respetarse igualmente la separación mínima que fija el artículo {{art:vallas-velocidad}}.
+Independientemente de la imagen, solo se permite un máximo de diez palabras por mensaje.
+Solo se autoriza el empleo de estructuras multiposte o uniposte de metal y de postes de concreto. El uso de maderas tratadas con preservantes o de postes plásticos se autoriza únicamente en zonas de alta salinidad.` }
+  ]
+},
+{ t: 'Licencias',
+  arts: [
+  { id: 'licencia-rotulos', t: 'Licencia', x: `Para colocar o fijar cualquier rótulo, con excepción de los expresamente exentos en este reglamento, debe solicitarse la autorización municipal correspondiente. La licencia es solicitada por la persona titular de la actividad comercial, del establecimiento o del inmueble donde se pretenda ubicar el rótulo. Cuando el rótulo esté adosado al mobiliario urbano, en los casos autorizados, el permiso lo solicita la persona interesada directa.
+La autorización para la instalación de rótulos es un trámite independiente de la licencia comercial o patente municipal y está sujeta al pago de los tributos, tasas o derechos que correspondan. La Municipalidad puede gestionar en un mismo documento de cobro los tributos de la patente comercial y los de la instalación de rótulos, siempre que se desglosen de forma independiente los montos de cada concepto.` },
+  { id: 'cobro-licencia', t: 'Cobro y precio de la licencia', x: `Las personas propietarias de los inmuebles o patentadas de los negocios donde se instalen rótulos, y las empresas que vendan o alquilen espacios para publicidad, pagan un impuesto anual dividido en cuatro tractos trimestrales, calculado como un porcentaje del salario mínimo que contemple la relación de puestos de la Municipalidad al primer día de enero de cada año, según el tipo de rótulo instalado. Para que una licencia surta efecto es indispensable que su importe haya sido cancelado.
+[[Fijar el porcentaje del salario mínimo aplicable a cada tipo de rótulo: adosado a fachada, con soporte independiente en propiedad privada, con iluminación incorporada, en predios sin edificaciones contiguos a vías públicas, y vallas. El porcentaje corresponde al rótulo de mayor tamaño de cada categoría y se aplica proporcionalmente a los demás.]]` },
+  { id: 'exencion-licencia', t: 'Exención del pago', x: `Están exentos del pago de la licencia los rótulos de interés público previamente reconocidos como tales por la Municipalidad, por cumplir exclusivamente una finalidad pública de provecho evidente para la comunidad, siempre que no exhiban publicidad.
+Se incluyen en esta categoría los rótulos de nomenclatura de calles, avenidas, predios, parques o plazas, las placas de ubicación de sitios históricos, las placas de homenaje y los rótulos guía de indicación de servicios públicos.` },
+  { id: 'plazo-licencia', t: 'Plazo y renovación', x: `La licencia para la colocación de rótulos tiene la vigencia que fije la Municipalidad, vencida la cual debe solicitarse su renovación o procederse a la remoción total del rótulo.
+La renovación procede previa inspección municipal del estado del rótulo. Si se constatan cambios no autorizados posteriores a su colocación, malas condiciones por falta de mantenimiento o incumplimiento de este reglamento, no se autoriza la renovación hasta que la situación se ponga a derecho.
+[[Fijar el plazo de vigencia de la licencia y el plazo de resolución del trámite, conforme al artículo 80 del Código Municipal.]]` }
+  ]
+},
+{ t: 'Régimen sancionatorio y disposiciones finales',
+  arts: [
+  { id: 'sanciones-rotulos', t: 'Sanciones', x: `Cuando un rótulo haya sido modificado en incumplimiento de este reglamento, o se encuentre en mal estado por falta de cuidado y conservación, la Municipalidad puede ordenar su retiro o remoción conforme a las siguientes reglas:
+a) Tratándose de rótulos con licencia municipal, la cancelación de la licencia sigue el debido proceso: la dependencia municipal competente notifica a la persona permisionaria y le otorga un término de tres a quince días hábiles, según la situación, para corregir la anomalía, advirtiéndole que en caso de incumplimiento se ordenará la cancelación de la licencia y la demolición del rótulo a su costo. De no hacerlo, la Municipalidad lo ejecuta y le cobra el costo más un cincuenta por ciento en concepto de multa.
+b) Tratándose de rótulos que no requirieron licencia, la Municipalidad puede ordenar su retiro o demolición a costa de la persona propietaria cuando incumplan este reglamento, se encuentren abandonados o en estado de deterioro evidente, o puedan confundirse con señales de tránsito. Antes de aplicar la sanción se notifica a la persona infractora para que, dentro del plazo improrrogable de tres días hábiles, corrija la infracción.
+c) Tratándose de tapias publicitarias o vallas construidas sin permiso, la Municipalidad queda facultada para desmantelarlas y cobrar a la persona propietaria el costo del desmantelamiento más un cincuenta por ciento. Se notifica por una sola vez y, de no desmantelarla la persona propietaria dentro de los cinco días hábiles siguientes, la Municipalidad procede a hacerlo.
+Lo anterior es sin perjuicio de lo dispuesto en el artículo 386 inciso 2) del Código Penal y en el artículo 14 de la Ley N.º 6890.` },
+  { id: 'rotulos-existentes', t: 'Rótulos existentes', x: `Las disposiciones de este reglamento rigen para las licencias nuevas desde su entrada en vigencia. Los rótulos existentes legalizados ante la Municipalidad deben ponerse a derecho y ajustarse a este reglamento dentro del plazo que se fije al efecto.
+[[Fijar el plazo de adecuación de los rótulos existentes, contado a partir de la entrada en vigencia del plan.]]` },
+  { id: 'vigencia-08', t: 'Vigencia', x: `El presente reglamento rige a partir de su publicación en el Diario Oficial La Gaceta, conforme al artículo 17 de la Ley de Planificación Urbana N.º 4240, y deroga las anteriores disposiciones reglamentarias municipales en materia de rótulos y publicidad exterior en todo lo que se le opongan.` }
+  ]
+}
+]
+};
+
+/* 09 Audiencia Pública.
+   No tiene perillas propias: no es un reglamento que gradúe parámetros por zona, sino el
+   procedimiento del artículo 17 de la Ley 4240. La única perilla que lo toca es K01, que dice
+   qué trámites llegan a audiencia, y por eso se cita en el capítulo de ámbito. Conviene
+   distinguir dos audiencias que suelen confundirse: la del plan regulador y sus
+   modificaciones, que es la del artículo 17, y la de un proyecto concreto cuya zona exige
+   consulta según K01. El reglamento regula ambas y las diferencia. */
+window.REG_BASE['09'] = {
+id: '09',
+t: 'Reglamento de Audiencia Pública',
+caps: [
+{ t: 'Disposiciones generales',
+  x: `Que el artículo 17 de la Ley de Planificación Urbana N.º 4240 exige convocar a audiencia pública antes de aprobar, modificar o derogar un plan regulador o sus reglamentos, y que ese acto es un requisito de validez del procedimiento, no una formalidad.
+Que el artículo 5 del Código Municipal N.º 7794 establece la participación ciudadana y la democracia como principios de la gestión municipal, y que la participación en la planificación territorial es un proceso continuo del que la audiencia pública es el hito formal, y no su totalidad.
+Que el acceso oportuno a la información es condición de una participación efectiva: sin documentos disponibles y comprensibles con antelación suficiente, la audiencia se convierte en un trámite sin contenido.
+Que la participación debe ser accesible para todas las personas, por lo que este reglamento habilita las modalidades presencial, virtual e híbrida y dispone medidas para reducir las barreras físicas, tecnológicas y comunicacionales.`,
+  arts: [
+  { id: 'objeto-audiencia', t: 'Objeto', x: `El presente reglamento tiene por objeto regular la organización, convocatoria, desarrollo y seguimiento de las audiencias públicas relacionadas con la formulación, modificación, actualización, evaluación y revisión de los instrumentos de ordenamiento territorial del cantón de {{canton}}, garantizando la participación ciudadana efectiva, el acceso a la información pública y la transparencia en la toma de decisiones.` },
+  { id: 'naturaleza-audiencia', t: 'Naturaleza de la audiencia pública', x: `La audiencia pública se desarrolla en el marco de una sesión extraordinaria del Concejo Municipal, de conformidad con el Código Municipal y la Ley de Planificación Urbana. Durante esa sesión únicamente se conocen los asuntos relacionados con el instrumento de ordenamiento territorial sometido a consulta.` },
+  { id: 'ambito-audiencia', t: 'Ámbito de aplicación', x: `Las disposiciones de este reglamento son de aplicación obligatoria en los procesos de consulta pública, participación ciudadana y audiencia pública relacionados con la formulación, revisión, modificación, actualización, evaluación o aprobación de:
+a) El plan regulador del cantón y sus reglamentos.
+b) Las modificaciones parciales o integrales del plan.
+c) Las evaluaciones quinquenales del plan.
+d) Los planes maestros urbanos y los planes parciales o de planificación de detalle.
+e) Los planes de movilidad y de espacio público.
+f) Los instrumentos de planificación ambiental asociados al ordenamiento territorial.
+g) Cualquier otro instrumento territorial cuya aprobación requiera consulta pública conforme al ordenamiento jurídico.
+Lo anterior es sin perjuicio de la consulta que corresponda a un proyecto concreto cuando la zona en que se ubica así lo exija, conforme al artículo {{art:audiencia-proyectos}}.` },
+  { id: 'principios-audiencia', t: 'Principios', x: `Las audiencias públicas se rigen por los siguientes principios:
+a) Participación ciudadana: garantiza el derecho de las personas a intervenir de manera informada y efectiva en los procesos de planificación territorial.
+b) Transparencia: asegura que la información, los procedimientos y los resultados sean accesibles, verificables y comprensibles.
+c) Publicidad: garantiza la adecuada difusión de las convocatorias, documentos, actividades y resultados.
+d) Acceso a la información: procura que toda persona pueda acceder oportunamente a la información necesaria para comprender, analizar y formular observaciones.
+e) Inclusión y accesibilidad: promueve la participación efectiva de todas las personas, eliminando barreras físicas, tecnológicas, comunicacionales o culturales.
+f) Equidad territorial: procura la participación equilibrada de los distintos distritos, comunidades y sectores potencialmente afectados.
+g) Buena fe: las personas participantes y las autoridades actúan con respeto, honestidad y apego a los fines legítimos del proceso.
+h) Rendición de cuentas: la Administración informa sobre los resultados de la participación y sobre la consideración otorgada a las observaciones recibidas.
+i) Desarrollo sostenible: orienta la decisión hacia el equilibrio entre las dimensiones ambiental, social, económica y cultural.` },
+  { id: 'modalidades-audiencia', t: 'Modalidades de participación', x: `Las audiencias públicas pueden realizarse en modalidad presencial, mediante la asistencia física de las personas participantes en el lugar definido por la Municipalidad; virtual, mediante plataformas tecnológicas que permitan la participación remota; o híbrida, combinando simultáneamente ambos mecanismos.
+La Municipalidad debe procurar la modalidad híbrida, por ser la que facilita la participación del mayor número posible de personas.` },
+  { id: 'audiencia-proyectos', t: 'Proyectos sujetos a consulta', x: `Además de la audiencia que corresponde a los instrumentos de planificación, determinadas zonas sujetan la aprobación de un proyecto a consulta previa. El tipo de trámite aplicable en cada zona es el siguiente:
+{{tabla:K01|Tipo de trámite por zona}}
+Cuando la zona exija audiencia para un proyecto concreto, se aplican las reglas de convocatoria, desarrollo y seguimiento de este reglamento en lo que resulten compatibles, sin que esa consulta sustituya ni interrumpa la audiencia del artículo 17 de la Ley N.º 4240 cuando esta proceda.` }
+  ]
+},
+{ t: 'Convocatoria y acceso a la información',
+  arts: [
+  { id: 'convocatoria', t: 'Convocatoria', x: `La audiencia pública se convoca mediante acuerdo del Concejo Municipal o en cumplimiento de una disposición legal expresa.
+La convocatoria debe publicarse con una antelación mínima de quince días hábiles a la fecha de realización de la audiencia, por los siguientes medios:
+a) El Diario Oficial La Gaceta.
+b) El sitio web institucional de la Municipalidad.
+c) Las redes sociales oficiales de la Municipalidad.
+d) Cualquier otro medio que garantice amplia divulgación, incluidos los medios de alcance local en los distritos alejados del centro del cantón.` },
+  { id: 'contenido-convocatoria', t: 'Contenido de la convocatoria', x: `La convocatoria debe contener, como mínimo:
+a) La fecha y la hora de realización.
+b) El lugar físico donde se llevará a cabo, cuando corresponda.
+c) La plataforma tecnológica o el medio virtual habilitado para la participación remota, cuando corresponda.
+d) La modalidad de la audiencia: presencial, virtual o híbrida.
+e) El objeto o asunto sometido a consulta pública.
+f) Los mecanismos y plazos de inscripción de las personas participantes, cuando esta sea requerida.
+g) Los medios y plazos habilitados para la presentación de observaciones, comentarios o propuestas.
+h) La ubicación física o electrónica donde pueden consultarse los documentos, estudios, informes y demás antecedentes del asunto.` },
+  { id: 'disponibilidad-informacion', t: 'Disponibilidad de la información', x: `La totalidad de los documentos, estudios, informes y antecedentes que fundamentan la propuesta sometida a consulta deben estar disponibles para la ciudadanía desde la fecha de publicación de la convocatoria y hasta la conclusión del proceso de participación. La documentación debe incluir, cuando resulte aplicable:
+a) Los reglamentos, normas o textos propuestos.
+b) Los mapas, planos y cartografía asociada.
+c) Los informes técnicos de sustento.
+d) Los estudios ambientales y sus anexos.
+e) Los demás anexos técnicos y documentales.
+f) Las presentaciones, resúmenes ejecutivos o materiales explicativos elaborados para facilitar la comprensión de la propuesta.
+La Municipalidad debe garantizar que esa información pueda consultarse por medios físicos y electrónicos, en formatos accesibles y de fácil comprensión.` }
+  ]
+},
+{ t: 'Participación ciudadana',
+  arts: [
+  { id: 'derecho-participacion', t: 'Derecho de participación', x: `Toda persona física o jurídica interesada puede participar en las audiencias públicas y presentar observaciones, consultas o propuestas relacionadas con el instrumento territorial sometido a conocimiento.` },
+  { id: 'inscripcion', t: 'Inscripción', x: `La Municipalidad debe habilitar mecanismos presenciales y digitales para la inscripción de las personas participantes. La inscripción tiene fines organizativos y no puede utilizarse para restringir el derecho de participación.` },
+  { id: 'participacion-virtual', t: 'Participación virtual', x: `Las personas participantes pueden intervenir mediante las plataformas digitales o herramientas tecnológicas que la Municipalidad autorice, por medio de:
+a) Intervenciones orales en tiempo real mediante audio o video.
+b) Mensajes escritos en los canales de chat habilitados durante la audiencia.
+c) Formularios electrónicos u otros mecanismos digitales dispuestos para la recepción de consultas, observaciones, comentarios o propuestas.
+La audiencia debe grabarse íntegramente y el archivo audiovisual forma parte del expediente administrativo. La Municipalidad debe procurar mantener la grabación disponible por medios electrónicos institucionales para consulta pública.` },
+  { id: 'participacion-escrita', t: 'Participación escrita', x: `Las personas interesadas pueden presentar observaciones, comentarios, propuestas o recomendaciones por escrito respecto del asunto sometido a consulta, desde la fecha de publicación de la convocatoria y hasta ocho días hábiles posteriores a la celebración de la audiencia, mediante los medios físicos o electrónicos que la Municipalidad disponga.` },
+  { id: 'accesibilidad-audiencia', t: 'Accesibilidad universal y brechas digitales', x: `La Municipalidad debe procurar que las audiencias públicas sean accesibles para las personas con discapacidad, las personas adultas mayores y los demás grupos con necesidades específicas de acceso, conforme a la Ley N.º 7600.
+Asimismo, debe promover mecanismos alternativos de participación para las personas que no cuenten con acceso a internet o a medios tecnológicos adecuados, de modo que la modalidad virtual amplíe la participación y no la restrinja.` }
+  ]
+},
+{ t: 'Desarrollo de la audiencia',
+  arts: [
+  { id: 'apertura-audiencia', t: 'Apertura', x: `La audiencia pública es presidida por la Presidencia del Concejo Municipal o por la persona designada formalmente para tal efecto.
+Al inicio se informa a las personas participantes sobre el objeto de la actividad, la metodología de participación, el tiempo asignado para las intervenciones y las reglas de orden que regirán su desarrollo.` },
+  { id: 'presentacion-tecnica', t: 'Presentación técnica', x: `Previo al período de intervenciones ciudadanas, el equipo técnico responsable realiza una exposición sobre los alcances, objetivos, fundamentos, criterios técnicos y principales implicaciones del instrumento sometido a audiencia.
+La presentación debe efectuarse en lenguaje claro y comprensible, sin perjuicio del rigor técnico de la información suministrada.` },
+  { id: 'intervenciones', t: 'Intervenciones ciudadanas, orden y registro', x: `Las personas participantes pueden formular preguntas, observaciones, comentarios y recomendaciones relacionadas con el asunto objeto de la audiencia. La Presidencia debe garantizar condiciones de igualdad, respeto y no discriminación, procurando una distribución equitativa de las intervenciones y el uso razonable del tiempo disponible.
+Las intervenciones deben realizarse de manera respetuosa y conforme al objeto de la audiencia. No se permiten manifestaciones ofensivas, discriminatorias o que alteren el orden, la seguridad o el adecuado desarrollo de la actividad; la Presidencia puede adoptar las medidas necesarias para preservar el orden y garantizar la continuidad del proceso.
+Toda audiencia pública debe registrarse mediante grabación de audio, video o ambos. Las grabaciones, las listas de asistencia, las observaciones recibidas y los demás documentos relacionados forman parte integral del expediente administrativo y están disponibles para consulta conforme a la normativa vigente.` }
+  ]
+},
+{ t: 'Transparencia y seguimiento',
+  x: `Que la participación pierde sentido si las observaciones recibidas no reciben respuesta, por lo que este capítulo obliga a registrarlas, responderlas una por una y publicar el resultado.`,
+  arts: [
+  { id: 'registro-observaciones', t: 'Registro de observaciones', x: `La Municipalidad debe mantener un registro público de todas las observaciones recibidas, que incluya, para cada una: su identificación, el tema tratado, la fecha de recepción y el medio de presentación.` },
+  { id: 'informe-respuesta', t: 'Informe de respuesta técnica', x: `Finalizado el período de recepción de observaciones, el equipo técnico elabora un informe de respuesta que debe contener, para cada observación presentada: la recomendación técnica, el resultado final —acogida, acogida parcialmente o no acogida— y la justificación correspondiente.` },
+  { id: 'publicacion-informe', t: 'Publicación', x: `El informe de respuesta técnica se publica en el sitio web institucional y forma parte del expediente público del instrumento territorial.` }
+  ]
+},
+{ t: 'Disposiciones finales',
+  arts: [
+  { id: 'participacion-continua', t: 'Participación continua y audiencias complementarias', x: `La Municipalidad puede realizar talleres, mesas de trabajo, consultas temáticas y otras actividades participativas complementarias a lo largo de la formulación del instrumento territorial. Estas actividades no sustituyen la audiencia pública requerida por la legislación vigente, pero forman parte del proceso participativo y sus resultados deben incorporarse al expediente.` },
+  { id: 'archivo-publico', t: 'Archivo público', x: `Toda la documentación, grabaciones, presentaciones, observaciones e informes derivados de las audiencias públicas permanecen disponibles en formato digital como parte del expediente público del instrumento territorial correspondiente.` },
+  { id: 'vigencia-09', t: 'Vigencia', x: `El presente reglamento rige a partir de su publicación en el Diario Oficial La Gaceta.` }
+  ]
+}
+]
+};
