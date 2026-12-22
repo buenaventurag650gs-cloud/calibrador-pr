@@ -210,7 +210,7 @@ const CFG = {
   app: "calibrador",
   cookie: "calibra_u",
   marca: "CALIBRA",
-  etiqueta: "Calibrador PR",
+  etiqueta: "CALIBRA",
   acento: "cielo",
   sub: "Calibración de planes reguladores por transecto.",
 };
