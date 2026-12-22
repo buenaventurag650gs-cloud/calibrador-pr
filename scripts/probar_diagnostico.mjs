@@ -66,6 +66,19 @@ for (const subId of Object.keys(REQ || {})) {
 }
 afirmar(filasAuto.length > 0, 'se encontraron filas con auto: ... en diagnostico-datos.js (' + filasAuto.length + ')');
 
+// ---------- ninguna fila debe decir a la vez "se consigue sola" (auto) y "nunca se va a poder
+// conseguir sola" (propio): es una contradicción en los datos, no algo que la persona deba notar ----------
+let propios = 0;
+for (const subId of Object.keys(REQ || {})) {
+  for (const fila of (REQ[subId] || [])) {
+    if (fila.propio) {
+      propios++;
+      afirmar(!fila.auto, `${subId} "${fila.t}": no tiene a la vez "auto" y "propio" (son contradictorios)`);
+    }
+  }
+}
+afirmar(propios > 0, 'se encontraron filas marcadas propio: true (' + propios + ')');
+
 function plano(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 
 // ---------- id de fuente inexistente en el catálogo ----------

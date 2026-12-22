@@ -532,7 +532,8 @@
     const auto = val ? null : autoValor(r.auto);
     const fte = r.fuente || (ent.ck[i] && ent.ck[i].fuente) || '';
     const url = fte ? FUENTES_URL[fte] : null;
-    return `<tr class="dg-g-fila${val ? ' lleno' : ''}" data-ent="${esc(ent.id)}" data-i="${i}" data-j="${j}">
+    return `<tr class="dg-g-fila${val ? ' lleno' : ''}${r.propio ? ' propio' : ''}" data-ent="${esc(ent.id)}" data-i="${i}" data-j="${j}"
+      ${r.propio ? 'title="Trabajo de campo propio del equipo: no hay fuente nacional que lo calcule solo"' : ''}>
       <td class="dg-g-req">${esc(r.t)}</td>
       <td class="dg-g-val">
         <input type="text" class="dg-g-in" data-ent="${esc(ent.id)}" data-i="${i}" data-j="${j}"

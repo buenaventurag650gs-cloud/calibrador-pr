@@ -244,7 +244,14 @@ window.DIAG_SINTESIS_CAMPOS = [
    checklist del DAE-001. Cada fila es un dato concreto que hay que conseguir
    para poder redactar ese sub-tema; el archivo se va populando conforme se
    consolida la información. 'auto' indica de qué fuente nacional sale solo:
-   'id-de-fuente|texto que aparece en el resumen de esa fuente'.
+   'id-de-fuente|texto que aparece en el resumen de esa fuente'. 'propio: true'
+   marca lo contrario: una fila que nunca va a tener botón automático porque,
+   por su naturaleza, solo se consigue con trabajo de campo del propio equipo
+   consultor (inventario, entrevista, verificación en sitio, análisis de
+   tendencia) y no existe —ni va a existir— un registro nacional que la calcule
+   sola. Es una primera pasada sobre las filas más claras; falta revisar el
+   resto de las filas sin 'auto', que simplemente no están conectadas todavía
+   pero sí podrían estarlo más adelante.
    La referencia de contenido es el MAPRIOT y los informes de eje ya entregados.
    ─────────────────────────────────────────────────────────────────────────── */
 window.DIAG_REQ = {
@@ -273,42 +280,42 @@ window.DIAG_REQ = {
     { t: 'Población en zona urbana (personas y %)', auto: 'censo2011-social-cantonal|población urbana (censo 2011)' },
     { t: 'Población en zona rural (personas y %)', auto: 'censo2011-social-cantonal|población rural (censo 2011)' },
     { t: 'Distritos con predominio urbano y con predominio rural' },
-    { t: 'Implicación para la prestación diferenciada de servicios' }
+    { t: 'Implicación para la prestación diferenciada de servicios', propio: true }
   ],
   'DAE-001.5': [
     { t: 'Tasa de crecimiento promedio anual del cantón (período intercensal)', auto: 'ccss-poblacion-distrito|crecimiento' },
     { t: 'Tasa de la provincia y del país, para comparar' },
     { t: 'Nacimientos y defunciones: tasas brutas por cada 1 000 habitantes', auto: 'vitales-inec-cantonal|nacimientos registrados en 2025' },
     { t: 'Saldo migratorio neto del cantón' },
-    { t: 'Explicación de la tendencia (fecundidad, envejecimiento, migración)' }
+    { t: 'Explicación de la tendencia (fecundidad, envejecimiento, migración)', propio: true }
   ],
   'DAE-001.6': [
     { t: 'Delitos más frecuentes reportados en el cantón', auto: 'oij-delitos-cantonales|registrados en 2025' },
     { t: 'Factores de riesgo social señalados por el MSP' },
-    { t: 'Factores de riesgo que dependen del espacio público (alumbrado, espacios perdidos)' },
-    { t: 'Comparación con cantones vecinos o con el promedio nacional' }
+    { t: 'Factores de riesgo que dependen del espacio público (alumbrado, espacios perdidos)', propio: true },
+    { t: 'Comparación con cantones vecinos o con el promedio nacional', propio: true }
   ],
 
   /* ── DAE-002 Análisis Cultural y Social ─────────────────────────────── */
   'DAE-002.1': [
-    { t: 'Calendario de fiestas patronales, ferias y actividades comunales' },
+    { t: 'Calendario de fiestas patronales, ferias y actividades comunales', propio: true },
     { t: 'Manifestaciones declaradas Patrimonio Cultural Inmaterial presentes en el cantón' },
-    { t: 'Saberes tradicionales y oficios ligados a la actividad productiva local' },
-    { t: 'Gastronomía tradicional del cantón' },
-    { t: 'Grupos y personas portadoras de tradición' }
+    { t: 'Saberes tradicionales y oficios ligados a la actividad productiva local', propio: true },
+    { t: 'Gastronomía tradicional del cantón', propio: true },
+    { t: 'Grupos y personas portadoras de tradición', propio: true }
   ],
   'DAE-002.2': [
     { t: 'Sitios arqueológicos registrados (cantidad y ubicación)', auto: 'mncr-sitios-arqueologicos|sitios' },
     { t: 'Bienes Inmuebles de Interés Cultural declarados (lista y declaratoria)', auto: 'patrimonio-bienes-culturales|declarados' },
-    { t: 'Inmuebles de valor histórico sin declaratoria' },
-    { t: 'Estado de conservación de los bienes identificados' },
+    { t: 'Inmuebles de valor histórico sin declaratoria', propio: true },
+    { t: 'Estado de conservación de los bienes identificados', propio: true },
     { t: 'Paisajes culturales e infraestructura histórica (ferrocarril, ingenios, trapiches)' }
   ],
   'DAE-002.3': [
-    { t: 'Tabla de actores y su rol en el territorio' },
+    { t: 'Tabla de actores y su rol en el territorio', propio: true },
     { t: 'Instrumentos locales vigentes (política cultural, plan de desarrollo, programa de gobierno)' },
-    { t: 'Asociaciones de desarrollo integral activas por comunidad' },
-    { t: 'Organizaciones productivas, cooperativas y empresas de peso en el cantón' },
+    { t: 'Asociaciones de desarrollo integral activas por comunidad', propio: true },
+    { t: 'Organizaciones productivas, cooperativas y empresas de peso en el cantón', propio: true },
     { t: 'Instituciones nacionales con presencia o competencia en el cantón' }
   ],
   'DAE-002.4': [
@@ -319,7 +326,7 @@ window.DIAG_REQ = {
   ],
   'DAE-002.5': [
     { t: 'Distritos y principales centros poblados' },
-    { t: 'Organizaciones comunales por comunidad (ADI, ASADAS, juntas, comités)' },
+    { t: 'Organizaciones comunales por comunidad (ADI, ASADAS, juntas, comités)', propio: true },
     { t: 'Hogares con al menos una Necesidad Básica Insatisfecha, por distrito (%)', auto: 'inec-social-distrito|una carencia' },
     { t: 'Índice de Desarrollo Humano cantonal y posición en el país', auto: 'idh-pnud-cantonal|indice de desarrollo humano cantonal' },
     { t: 'Escolaridad promedio, alfabetización y asistencia educativa' },
@@ -328,10 +335,10 @@ window.DIAG_REQ = {
 
   /* ── DAE-003 Uso Actual del Suelo ───────────────────────────────────── */
   'DAE-003.1': [
-    { t: 'Superficie por categoría de uso (hectáreas y % del cantón)' },
-    { t: 'Capa cartográfica usada, su fuente y su año' },
-    { t: 'Escala de mapeo y unidad mínima cartografiada' },
-    { t: 'Verificación de campo realizada (fecha y cobertura)' }
+    { t: 'Superficie por categoría de uso (hectáreas y % del cantón)', propio: true },
+    { t: 'Capa cartográfica usada, su fuente y su año', propio: true },
+    { t: 'Escala de mapeo y unidad mínima cartografiada', propio: true },
+    { t: 'Verificación de campo realizada (fecha y cobertura)', propio: true }
   ],
   'DAE-003.2': [
     { t: 'Áreas Silvestres Protegidas en el cantón (nombre, categoría, superficie)', auto: 'sinac-areas-protegidas|tocan el cantón' },
@@ -341,15 +348,15 @@ window.DIAG_REQ = {
   ],
   'DAE-003.3': [
     { t: 'Áreas de protección de ríos, quebradas y nacientes (Ley Forestal, art. 33)' },
-    { t: 'Amenazas naturales identificadas por la CNE (inundación, deslizamiento, otras)' },
+    { t: 'Amenazas naturales identificadas por la CNE (inundación, deslizamiento, otras)', propio: true },
     { t: 'Terrenos con pendiente mayor al 30 %' },
     { t: 'Población y viviendas ubicadas en áreas de amenaza' }
   ],
   'DAE-003.4': [
-    { t: 'Superficie urbana por período (dos o más cortes de tiempo)' },
-    { t: 'Dirección predominante del crecimiento' },
+    { t: 'Superficie urbana por período (dos o más cortes de tiempo)', propio: true },
+    { t: 'Dirección predominante del crecimiento', propio: true },
     { t: 'Densidad de vivienda por zona (viviendas por hectárea)' },
-    { t: 'Vacíos urbanos y terrenos subutilizados dentro del área consolidada' }
+    { t: 'Vacíos urbanos y terrenos subutilizados dentro del área consolidada', propio: true }
   ],
   'DAE-003.5': [
     { t: 'Zonas homogéneas de la plataforma de valores (Hacienda, ONT)', auto: 'ont-zonas-homogeneas|Zonas' },
@@ -363,24 +370,24 @@ window.DIAG_REQ = {
     { t: 'Cantidad de asentamientos informales o irregulares', auto: 'mivah-asentamientos-informales|Asentamientos' },
     { t: 'Ubicación de cada uno (distrito y referencia cartográfica)' },
     { t: 'Área ocupada por asentamiento (hectáreas)' },
-    { t: 'Antigüedad aproximada del asentamiento' },
-    { t: 'Condición de la tenencia del terreno (precario, posesión, propietario)' }
+    { t: 'Antigüedad aproximada del asentamiento', propio: true },
+    { t: 'Condición de la tenencia del terreno (precario, posesión, propietario)', propio: true }
   ],
   'DAE-004.2': [
     { t: 'Familias por asentamiento' },
     { t: 'Personas estimadas por asentamiento', auto: 'mivah-asentamientos-informales|Población' },
     { t: 'Viviendas y condición constructiva predominante', auto: 'mivah-asentamientos-informales|Viviendas' },
-    { t: 'Hacinamiento (personas por dormitorio)' }
+    { t: 'Hacinamiento (personas por dormitorio)', propio: true }
   ],
   'DAE-004.3': [
-    { t: 'Acceso a agua potable (tipo de conexión y cobertura)' },
-    { t: 'Acceso a electricidad' },
-    { t: 'Solución de saneamiento (alcantarillado, tanque séptico, ninguna)' },
-    { t: 'Servicio de recolección de residuos' },
-    { t: 'Acceso vial y condición de las vías internas' }
+    { t: 'Acceso a agua potable (tipo de conexión y cobertura)', propio: true },
+    { t: 'Acceso a electricidad', propio: true },
+    { t: 'Solución de saneamiento (alcantarillado, tanque séptico, ninguna)', propio: true },
+    { t: 'Servicio de recolección de residuos', propio: true },
+    { t: 'Acceso vial y condición de las vías internas', propio: true }
   ],
   'DAE-004.4': [
-    { t: 'Ocupación e ingresos predominantes de los hogares' },
+    { t: 'Ocupación e ingresos predominantes de los hogares', propio: true },
     { t: 'Hogares con Necesidades Básicas Insatisfechas' },
     { t: 'Programas sociales e instituciones presentes (IMAS, BANHVI, otros)' },
     { t: 'Exposición del asentamiento a amenazas naturales' }
@@ -388,10 +395,10 @@ window.DIAG_REQ = {
 
   /* ── DAE-005 Renovación Urbana ──────────────────────────────────────── */
   'DAE-005.1': [
-    { t: 'Lista de áreas o inmuebles con potencial de renovación (ubicación y área)' },
-    { t: 'Condición actual de cada uno (baldío, subutilizado, deteriorado, abandonado)' },
+    { t: 'Lista de áreas o inmuebles con potencial de renovación (ubicación y área)', propio: true },
+    { t: 'Condición actual de cada uno (baldío, subutilizado, deteriorado, abandonado)', propio: true },
     { t: 'Propietario: público o privado' },
-    { t: 'Uso previo y causa del deterioro o del abandono' }
+    { t: 'Uso previo y causa del deterioro o del abandono', propio: true }
   ],
   'DAE-005.2': [
     { t: 'Declaratoria patrimonial sobre el inmueble o el área' },
@@ -400,10 +407,10 @@ window.DIAG_REQ = {
     { t: 'Normativa municipal aplicable al área' }
   ],
   'DAE-005.3': [
-    { t: 'Disponibilidad de agua potable y capacidad remanente' },
-    { t: 'Disponibilidad de alcantarillado sanitario' },
-    { t: 'Disponibilidad eléctrica y de alumbrado público' },
-    { t: 'Accesibilidad vial y transporte público cercano' }
+    { t: 'Disponibilidad de agua potable y capacidad remanente', propio: true },
+    { t: 'Disponibilidad de alcantarillado sanitario', propio: true },
+    { t: 'Disponibilidad eléctrica y de alumbrado público', propio: true },
+    { t: 'Accesibilidad vial y transporte público cercano', propio: true }
   ],
 
   /* ── DAE-006 Circulación y Transporte ───────────────────────────────── */
@@ -423,7 +430,7 @@ window.DIAG_REQ = {
     { t: 'Comunidades sin servicio de transporte público' }
   ],
   'DAE-006.3': [
-    { t: 'Terminales de buses: ubicación, capacidad y condición' },
+    { t: 'Terminales de buses: ubicación, capacidad y condición', auto: 'osm-facilidades-comunales|Terminales y estaciones' },
     { t: 'Paradas de taxi autorizadas y cantidad de unidades' },
     { t: 'Servicios informales o de plataforma identificados' },
     { t: 'Estacionamientos públicos y privados en el centro urbano' }
@@ -473,7 +480,7 @@ window.DIAG_REQ = {
 
   /* ── DAE-008 Servicios Comunales ────────────────────────────────────── */
   'DAE-008.1': [
-    { t: 'Inventario de parques, plazas y áreas verdes (ubicación y área)' },
+    { t: 'Inventario de parques, plazas y áreas verdes (ubicación y área)', auto: 'osm-facilidades-comunales|Parques y áreas verdes' },
     { t: 'Metros cuadrados de área verde por habitante' },
     { t: 'Estado y equipamiento de cada espacio' },
     { t: 'Accesibilidad universal de los espacios públicos' },
@@ -509,7 +516,7 @@ window.DIAG_REQ = {
 
   /* ── DAE-009 Espacios para Comercio al Aire Libre ───────────────────── */
   'DAE-009.1': [
-    { t: 'Espacios públicos usados hoy para comercio (ubicación y uso)' },
+    { t: 'Espacios públicos usados hoy para comercio (ubicación y uso)', auto: 'osm-facilidades-comunales|Mercados' },
     { t: 'Espacios aptos no utilizados' },
     { t: 'Días y frecuencia de la actividad comercial' },
     { t: 'Cantidad de vendedores que participan' }

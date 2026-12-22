@@ -50,6 +50,12 @@
 .dg-g-cont.full{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
 .dg-g-req{color:var(--ink);line-height:1.35}
 .dg-g-fila.lleno .dg-g-req{color:var(--muted)}
+/* Fila que nunca va a tener botón automático: solo se consigue con trabajo de campo propio
+   del equipo consultor (ver 'propio: true' en diagnostico-datos.js). Se pinta aparte para no
+   confundirla con una fila que simplemente todavía no está conectada a una fuente nacional. */
+.dg-g-fila.propio{background:color-mix(in srgb,var(--muted) 9%,var(--surface))}
+.dg-g-fila.propio .dg-g-req{color:var(--muted)}
+.dg-g-fila.propio:hover{background:color-mix(in srgb,var(--muted) 14%,var(--surface))}
 .dg-g-val{padding:3px 6px!important}
 .dg-g-in{width:100%;border:0;background:none;padding:5px 4px;font-size:12.5px;font-family:inherit;color:var(--ink)}
 .dg-g-in:focus{outline:none;background:var(--accent-soft);border-radius:6px}
