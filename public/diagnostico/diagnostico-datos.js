@@ -244,26 +244,31 @@ window.DIAG_SINTESIS_CAMPOS = [
    checklist del DAE-001. Cada fila es un dato concreto que hay que conseguir
    para poder redactar ese sub-tema; el archivo se va populando conforme se
    consolida la información. 'auto' indica de qué fuente nacional sale solo:
-   'id-de-fuente|texto que aparece en el resumen de esa fuente'. 'propio: true'
-   marca lo contrario: una fila que nunca va a tener botón automático porque,
-   por su naturaleza, solo se consigue con trabajo de campo del propio equipo
-   consultor (inventario in situ, conteo, entrevista, inspección de estado,
-   hallazgo o análisis propio del equipo) y no existe —ni va a existir— un
-   registro nacional que la calcule sola. A propósito NO se marca así la
-   investigación de escritorio (leyes, votos de Sala IV, criterios de la PGR,
-   convenios municipales, presupuestos): esas sí podrían conseguirse algún día
-   con una fuente de tipo "enlace" (como sinalevi-busqueda para el DAE-012), así
-   que quedan simplemente sin 'auto' todavía, no como 'propio'.
-   Van dos pasadas sobre las filas más claras (72 en total); falta revisar el
-   resto de las filas sin 'auto', que simplemente no están conectadas todavía
-   pero sí podrían estarlo más adelante.
+   'id-de-fuente|texto que aparece en el resumen de esa fuente'. Una fila sin
+   'auto' puede llevar, en su lugar, una de otras dos marcas (nunca las dos):
+
+   - 'propio: true' — nunca va a tener botón automático: por su naturaleza
+     (inventario in situ, conteo, entrevista, inspección de estado, gestión o
+     análisis propio del equipo ante la municipalidad o el ente prestador) no
+     existe —ni va a existir— un registro público que la calcule sola.
+   - 'cand: "texto"' — SÍ hay, o podría haber, una fuente pública real
+     (institución y de qué registro), pero todavía no está conectada a esta
+     herramienta. Es una nota para la próxima sesión de trabajo, no algo que
+     la persona que usa el Diagnóstico necesite ver: no cambia nada en pantalla.
+
+   Una fila sin ninguna de las tres marcas simplemente no se ha revisado
+   todavía, o es investigación de escritorio cantón por cantón (leyes, votos
+   de Sala IV, convenios municipales) que algún día podría conseguirse con una
+   fuente de tipo "enlace", como ya pasa con sinalevi-busqueda para el DAE-012.
+   Van tres pasadas sobre las filas más claras (72 con propio, 41 con cand, de
+   242 en total); falta terminar de revisar el resto.
    La referencia de contenido es el MAPRIOT y los informes de eje ya entregados.
    ─────────────────────────────────────────────────────────────────────────── */
 window.DIAG_REQ = {
   /* ── DAE-001 Diagnóstico de Población ───────────────────────────────── */
   'DAE-001.1': [
     { t: 'Población total del cantón y año del dato', auto: 'inec-poblacion-distrito|habitantes' },
-    { t: 'Población por distrito, en personas' },
+    { t: 'Población por distrito, en personas', cand: 'INEC (el mismo censo ya conectado trae el desglose por distrito)' },
     { t: 'Peso de cada distrito sobre el total del cantón (%)' },
     { t: 'Distrito cabecera y su peso relativo' },
     { t: 'Distritos creados después del censo, sin dato censal propio' }
@@ -289,7 +294,7 @@ window.DIAG_REQ = {
   ],
   'DAE-001.5': [
     { t: 'Tasa de crecimiento promedio anual del cantón (período intercensal)', auto: 'ccss-poblacion-distrito|crecimiento' },
-    { t: 'Tasa de la provincia y del país, para comparar' },
+    { t: 'Tasa de la provincia y del país, para comparar', cand: 'INEC (mismo indicador a otro nivel geográfico)' },
     { t: 'Nacimientos y defunciones: tasas brutas por cada 1 000 habitantes', auto: 'vitales-inec-cantonal|nacimientos registrados en 2025' },
     { t: 'Saldo migratorio neto del cantón' },
     { t: 'Explicación de la tendencia (fecundidad, envejecimiento, migración)', propio: true }
@@ -304,7 +309,7 @@ window.DIAG_REQ = {
   /* ── DAE-002 Análisis Cultural y Social ─────────────────────────────── */
   'DAE-002.1': [
     { t: 'Calendario de fiestas patronales, ferias y actividades comunales', propio: true },
-    { t: 'Manifestaciones declaradas Patrimonio Cultural Inmaterial presentes en el cantón' },
+    { t: 'Manifestaciones declaradas Patrimonio Cultural Inmaterial presentes en el cantón', cand: 'MCJ — Centro de Patrimonio (registro de declaratorias de Patrimonio Cultural Inmaterial)' },
     { t: 'Saberes tradicionales y oficios ligados a la actividad productiva local', propio: true },
     { t: 'Gastronomía tradicional del cantón', propio: true },
     { t: 'Grupos y personas portadoras de tradición', propio: true }
@@ -334,7 +339,7 @@ window.DIAG_REQ = {
     { t: 'Organizaciones comunales por comunidad (ADI, ASADAS, juntas, comités)', propio: true },
     { t: 'Hogares con al menos una Necesidad Básica Insatisfecha, por distrito (%)', auto: 'inec-social-distrito|una carencia' },
     { t: 'Índice de Desarrollo Humano cantonal y posición en el país', auto: 'idh-pnud-cantonal|indice de desarrollo humano cantonal' },
-    { t: 'Escolaridad promedio, alfabetización y asistencia educativa' },
+    { t: 'Escolaridad promedio, alfabetización y asistencia educativa', cand: 'INEC/MEP' },
     { t: 'Viviendas ocupadas, desocupadas y promedio de ocupantes', auto: 'inec-social-distrito|viviendas ocupadas' }
   ],
 
@@ -347,14 +352,14 @@ window.DIAG_REQ = {
   ],
   'DAE-003.2': [
     { t: 'Áreas Silvestres Protegidas en el cantón (nombre, categoría, superficie)', auto: 'sinac-areas-protegidas|tocan el cantón' },
-    { t: 'Patrimonio Natural del Estado identificado' },
+    { t: 'Patrimonio Natural del Estado identificado', cand: 'SINAC (registro de Patrimonio Natural del Estado)' },
     { t: 'Zona Marítimo Terrestre, si el cantón es costero', auto: 'zmt-cantones|Zona restringida' },
-    { t: 'Corredores biológicos y otras figuras de manejo' }
+    { t: 'Corredores biológicos y otras figuras de manejo', cand: 'SINAC (corredores biológicos)' }
   ],
   'DAE-003.3': [
-    { t: 'Áreas de protección de ríos, quebradas y nacientes (Ley Forestal, art. 33)' },
+    { t: 'Áreas de protección de ríos, quebradas y nacientes (Ley Forestal, art. 33)', cand: 'capa de hidrografía del atlas (cálculo GIS de franjas, no una institución externa)' },
     { t: 'Amenazas naturales identificadas por la CNE (inundación, deslizamiento, otras)', propio: true },
-    { t: 'Terrenos con pendiente mayor al 30 %' },
+    { t: 'Terrenos con pendiente mayor al 30 %', cand: 'modelo de elevación (DEM) del atlas' },
     { t: 'Población y viviendas ubicadas en áreas de amenaza' }
   ],
   'DAE-003.4': [
@@ -365,7 +370,7 @@ window.DIAG_REQ = {
   ],
   'DAE-003.5': [
     { t: 'Zonas homogéneas de la plataforma de valores (Hacienda, ONT)', auto: 'ont-zonas-homogeneas|Zonas' },
-    { t: 'Valor por metro cuadrado en cada zona' },
+    { t: 'Valor por metro cuadrado en cada zona', cand: 'ya viene en la tabla completa de ont-zonas-homogeneas/ont-valor-suelo; falta decidir cómo mostrarlo por zona en vez de un solo máximo/mínimo' },
     { t: 'Año de la plataforma de valores vigente' },
     { t: 'Variación del valor respecto a la plataforma anterior' }
   ],
@@ -373,13 +378,13 @@ window.DIAG_REQ = {
   /* ── DAE-004 Asentamientos Informales ───────────────────────────────── */
   'DAE-004.1': [
     { t: 'Cantidad de asentamientos informales o irregulares', auto: 'mivah-asentamientos-informales|Asentamientos' },
-    { t: 'Ubicación de cada uno (distrito y referencia cartográfica)' },
-    { t: 'Área ocupada por asentamiento (hectáreas)' },
+    { t: 'Ubicación de cada uno (distrito y referencia cartográfica)', cand: 'MIVAH (misma fuente mivah-asentamientos-informales, falta ver si trae coordenadas)' },
+    { t: 'Área ocupada por asentamiento (hectáreas)', cand: 'MIVAH (misma fuente, falta ver si trae área)' },
     { t: 'Antigüedad aproximada del asentamiento', propio: true },
     { t: 'Condición de la tenencia del terreno (precario, posesión, propietario)', propio: true }
   ],
   'DAE-004.2': [
-    { t: 'Familias por asentamiento' },
+    { t: 'Familias por asentamiento', cand: 'MIVAH (misma fuente, falta ver si también trae familias)' },
     { t: 'Personas estimadas por asentamiento', auto: 'mivah-asentamientos-informales|Población' },
     { t: 'Viviendas y condición constructiva predominante', auto: 'mivah-asentamientos-informales|Viviendas' },
     { t: 'Hacinamiento (personas por dormitorio)', propio: true }
@@ -393,7 +398,7 @@ window.DIAG_REQ = {
   ],
   'DAE-004.4': [
     { t: 'Ocupación e ingresos predominantes de los hogares', propio: true },
-    { t: 'Hogares con Necesidades Básicas Insatisfechas' },
+    { t: 'Hogares con Necesidades Básicas Insatisfechas', cand: 'reutilizar inec-social-distrito (ya conectada en DAE-002.5)' },
     { t: 'Programas sociales e instituciones presentes (IMAS, BANHVI, otros)' },
     { t: 'Exposición del asentamiento a amenazas naturales' }
   ],
@@ -421,7 +426,7 @@ window.DIAG_REQ = {
   /* ── DAE-006 Circulación y Transporte ───────────────────────────────── */
   'DAE-006.1': [
     { t: 'Kilómetros de red vial nacional por ruta', auto: 'mopt-red-vial-nacional|Kilómetros' },
-    { t: 'Kilómetros de red vial cantonal y su clasificación' },
+    { t: 'Kilómetros de red vial cantonal y su clasificación', cand: 'MOPT/CONAVI (Decreto de Clasificación de la Red Vial Cantonal)' },
     { t: 'Estado del pavimento de la red nacional', auto: 'lanamme-puentes-rvn|Puentes' },
     { t: 'Puentes y pasos de agua, con su condición' },
     { t: 'Vías sin pavimentar y comunidades con acceso limitado' },
@@ -430,15 +435,15 @@ window.DIAG_REQ = {
   'DAE-006.2': [
     { t: 'Rutas de transporte público que sirven el cantón', auto: 'aresep-rutas-bus|Ramales' },
     { t: 'Empresas operadoras y su concesión', auto: 'aresep-rutas-bus|Operadores' },
-    { t: 'Frecuencias y horarios de las rutas principales' },
+    { t: 'Frecuencias y horarios de las rutas principales', cand: 'ARESEP (la misma concesión de aresep-rutas-bus trae horarios)' },
     { t: 'Ubicación de las paradas y su condición (caseta, señalización)', propio: true },
     { t: 'Comunidades sin servicio de transporte público' }
   ],
   'DAE-006.3': [
     { t: 'Terminales de buses: ubicación, capacidad y condición', auto: 'osm-facilidades-comunales|Terminales y estaciones' },
-    { t: 'Paradas de taxi autorizadas y cantidad de unidades' },
+    { t: 'Paradas de taxi autorizadas y cantidad de unidades', cand: 'ARESEP (concesiones de taxi)' },
     { t: 'Servicios informales o de plataforma identificados', propio: true },
-    { t: 'Estacionamientos públicos y privados en el centro urbano' }
+    { t: 'Estacionamientos públicos y privados en el centro urbano', cand: 'OSM (amenity=parking), mismo patrón que osm-facilidades-comunales' }
   ],
   'DAE-006.4': [
     { t: 'Tránsito promedio diario (TPD) en los puntos clave', propio: true },
@@ -453,33 +458,33 @@ window.DIAG_REQ = {
     { t: 'Operadores del acueducto en el cantón (AyA, ASADAS, municipal)', auto: 'aresep-acueductos-comunales|acueductos comunales registrados' },
     { t: 'Abonados y cobertura de la población (%)', auto: 'aresep-acueductos-comunales|abonados reportados' },
     { t: 'Fuentes de agua y caudal concesionado', auto: 'minae-concesiones-agua|l/s otorgados en total' },
-    { t: 'Capacidad remanente del sistema y zonas con racionamiento' },
-    { t: 'Calidad del agua suministrada (potable o no potable)' }
+    { t: 'Capacidad remanente del sistema y zonas con racionamiento', propio: true },
+    { t: 'Calidad del agua suministrada (potable o no potable)', cand: 'AyA (informes de potabilidad / IGAP)' }
   ],
   'DAE-007.2': [
-    { t: 'Cobertura de alcantarillado sanitario (%)' },
-    { t: 'Planta de tratamiento: existencia, capacidad y estado' },
-    { t: 'Porcentaje de viviendas con tanque séptico' },
+    { t: 'Cobertura de alcantarillado sanitario (%)', cand: 'AyA' },
+    { t: 'Planta de tratamiento: existencia, capacidad y estado', propio: true },
+    { t: 'Porcentaje de viviendas con tanque séptico', cand: 'INEC (censo de vivienda)' },
     { t: 'Sistema de drenaje pluvial y puntos de inundación', propio: true }
   ],
   'DAE-007.3': [
     { t: 'Cantidad y ubicación de hidrantes', auto: 'aresep-hidrantes|Hidrantes registrados' },
-    { t: 'Cumplimiento de la separación exigida por el Cuerpo de Bomberos' },
+    { t: 'Cumplimiento de la separación exigida por el Cuerpo de Bomberos', propio: true },
     { t: 'Zonas urbanas sin cobertura de hidrantes' },
-    { t: 'Presión disponible en la red para combate de incendios' }
+    { t: 'Presión disponible en la red para combate de incendios', propio: true }
   ],
   'DAE-007.4': [
     { t: 'Cobertura del servicio de recolección (%) y frecuencia' },
-    { t: 'Toneladas recolectadas por mes' },
-    { t: 'Sitio de disposición final y su condición legal' },
-    { t: 'Programa de separación y reciclaje (Ley 8839)' },
+    { t: 'Toneladas recolectadas por mes', propio: true },
+    { t: 'Sitio de disposición final y su condición legal', cand: 'Ministerio de Salud (padrón de sitios autorizados)' },
+    { t: 'Programa de separación y reciclaje (Ley 8839)', propio: true },
     { t: 'Comunidades sin servicio y prácticas de disposición informal', propio: true }
   ],
   'DAE-007.5': [
     { t: 'Empresa distribuidora y porcentaje del territorio que atiende', auto: 'aresep-electricidad|operador eléctrico principal' },
-    { t: 'Cobertura eléctrica de las viviendas (%)' },
+    { t: 'Cobertura eléctrica de las viviendas (%)', cand: 'ICE/CNFL o INEC (censo de vivienda)' },
     { t: 'Alumbrado público: cobertura y estado', propio: true },
-    { t: 'Capacidad de la red para nuevos desarrollos' },
+    { t: 'Capacidad de la red para nuevos desarrollos', propio: true },
     { t: 'Puntaje del cantón en el pilar Acceso a TIC (redes de datos e internet) del Índice de Competitividad Nacional', auto: 'icn-competitividad|Acceso a TICS' }
   ],
 
@@ -495,7 +500,7 @@ window.DIAG_REQ = {
     { t: 'Sedes de salud de la CCSS en el cantón', auto: 'ccss-sedes-salud|Sedes' },
     { t: 'Hospitales y áreas de salud que atienden el cantón', auto: 'ccss-sedes-salud|Áreas' },
     { t: 'Centros educativos por nivel (preescolar, primaria, secundaria)', auto: 'mep-centros-educativos|Centros educativos' },
-    { t: 'Matrícula y capacidad de los centros educativos' },
+    { t: 'Matrícula y capacidad de los centros educativos', cand: 'MEP (mismo padrón mep-centros-educativos, falta ver si trae matrícula)' },
     { t: 'Radios de cobertura y comunidades mal servidas' },
     { t: 'Puntaje del cantón en el pilar Salud del Índice de Competitividad Nacional', auto: 'icn-competitividad|Salud' },
     { t: 'Puntaje del cantón en el pilar Habilidades y Competencias (escolaridad y educación técnica) del Índice de Competitividad Nacional', auto: 'icn-competitividad|Habilidades y Competencias' }
@@ -504,18 +509,18 @@ window.DIAG_REQ = {
     { t: 'Instalaciones deportivas (canchas, gimnasios, polideportivos)', auto: 'osm-facilidades-comunales|Instalaciones deportivas' },
     { t: 'Salones comunales y su administración', auto: 'osm-facilidades-comunales|Salones comunales' },
     { t: 'Estado de las instalaciones y uso actual', propio: true },
-    { t: 'Comité cantonal de deportes y su programación' }
+    { t: 'Comité cantonal de deportes y su programación', propio: true }
   ],
   'DAE-008.4': [
-    { t: 'Bibliotecas públicas y su ubicación' },
+    { t: 'Bibliotecas públicas y su ubicación', cand: 'SINABI' },
     { t: 'Museos, casas de la cultura y centros culturales', auto: 'osm-facilidades-comunales|Espacios culturales' },
-    { t: 'Programación cultural permanente' },
-    { t: 'Entidad que administra cada espacio' }
+    { t: 'Programación cultural permanente', propio: true },
+    { t: 'Entidad que administra cada espacio', propio: true }
   ],
   'DAE-008.5': [
     { t: 'Mercado municipal: ubicación, puestos y condición', auto: 'osm-facilidades-comunales|Mercados' },
-    { t: 'Ferias del agricultor: sitio, días y cantidad de puestos' },
-    { t: 'CEN-CINAI y centros de cuido (ubicación y capacidad)' },
+    { t: 'Ferias del agricultor: sitio, días y cantidad de puestos', cand: 'CNP' },
+    { t: 'CEN-CINAI y centros de cuido (ubicación y capacidad)', cand: 'CEN-CINAI (padrón público)' },
     { t: 'Demanda no cubierta de servicios de cuido', propio: true }
   ],
 
@@ -533,8 +538,8 @@ window.DIAG_REQ = {
     { t: 'Estacionamiento disponible en el entorno', propio: true }
   ],
   'DAE-009.3': [
-    { t: 'Reglamento municipal de ventas estacionarias o ambulantes' },
-    { t: 'Patentes y permisos requeridos' },
+    { t: 'Reglamento municipal de ventas estacionarias o ambulantes', propio: true },
+    { t: 'Patentes y permisos requeridos', propio: true },
     { t: 'Afectaciones sobre el espacio público usado', propio: true },
     { t: 'Conflictos de uso con tránsito, peatones o vecinos', propio: true }
   ],
@@ -548,15 +553,15 @@ window.DIAG_REQ = {
   /* ── DAE-010 Diagnóstico Económico ──────────────────────────────────── */
   'DAE-010.1': [
     { t: 'Principales actividades productivas por sector (primario, secundario, terciario)', auto: 'osm-actividades-economicas|identificad' },
-    { t: 'Empresas por tamaño (micro, pequeña, mediana, grande)' },
-    { t: 'Patentes municipales activas por actividad' },
+    { t: 'Empresas por tamaño (micro, pequeña, mediana, grande)', cand: 'MEIC/PYME (SIEC)' },
+    { t: 'Patentes municipales activas por actividad', propio: true },
     { t: 'Actividades emergentes y en declive', propio: true },
     { t: 'Puntaje del cantón en el pilar Dinamismo de Mercados del Índice de Competitividad Nacional', auto: 'icn-competitividad|Dinamismo de Mercados' }
   ],
   'DAE-010.2': [
     { t: 'Superficie destinada a uso industrial, comercial y agropecuario', auto: 'ign-cultivos-superficie|cultivo mapeada' },
     { t: 'Ubicación de las concentraciones de actividad' },
-    { t: 'Zonas francas, parques industriales o agroindustrias de peso' },
+    { t: 'Zonas francas, parques industriales o agroindustrias de peso', cand: 'PROCOMER' },
     { t: 'Relación entre las áreas productivas y las vías principales', propio: true }
   ],
   // ↑ nota: "Ubicación de las concentraciones" no lleva auto porque pide dónde se agrupan,
@@ -571,42 +576,42 @@ window.DIAG_REQ = {
   ],
   'DAE-010.4': [
     { t: 'Cantidad de fincas y tamaño promedio', auto: 'cenagro-fincas|fincas agropecuarias' },
-    { t: 'Tenencia de la tierra (propia, arrendada, en posesión)' },
+    { t: 'Tenencia de la tierra (propia, arrendada, en posesión)', cand: 'CENAGRO (mismo censo ya conectado trae esta variable)' },
     { t: 'Transacciones y tendencia reciente del mercado' },
     { t: 'Fraccionamiento de fincas y presión de urbanización', propio: true }
   ],
   'DAE-010.5': [
-    { t: 'Población económicamente activa del cantón' },
+    { t: 'Población económicamente activa del cantón', cand: 'INEC (misma fuente inec-empleo-distrito)' },
     { t: 'Tasa de ocupación y tasa de desempleo', auto: 'inec-empleo-distrito|ocupada' },
     { t: 'Ocupación por rama de actividad', auto: 'inec-empleo-distrito|terciario' },
-    { t: 'Empleo formal registrado (patronos y trabajadores asegurados)' },
-    { t: 'Población que trabaja fuera del cantón' }
+    { t: 'Empleo formal registrado (patronos y trabajadores asegurados)', cand: 'CCSS (planillas)' },
+    { t: 'Población que trabaja fuera del cantón', cand: 'INEC (censo, lugar de trabajo)' }
   ],
 
   /* ── DAE-011 Político Institucional ─────────────────────────────────── */
   'DAE-011.1': [
     { t: 'Instituciones públicas con competencia en el territorio y qué les corresponde' },
-    { t: 'Concejos municipales de distrito, si existen' },
-    { t: 'Federación o liga de municipalidades a la que pertenece el cantón' },
+    { t: 'Concejos municipales de distrito, si existen', cand: 'TSE/IFAM' },
+    { t: 'Federación o liga de municipalidades a la que pertenece el cantón', cand: 'IFAM' },
     { t: 'Traslape de competencias detectado', propio: true }
   ],
   'DAE-011.2': [
     { t: 'Personal técnico municipal por área (planificación, catastro, ingeniería)', propio: true },
-    { t: 'Presupuesto municipal e ingresos propios' },
+    { t: 'Presupuesto municipal e ingresos propios', cand: 'CGR (SIPP)' },
     { t: 'Plataformas y herramientas disponibles (SIG, catastro digital, trámites en línea)', propio: true },
     { t: 'Experiencia previa de la municipalidad en planificación territorial', propio: true },
     { t: 'Puntaje del cantón en el pilar Instituciones (transparencia, presupuesto, trámites digitales) del Índice de Competitividad Nacional', auto: 'icn-competitividad|Instituciones' }
   ],
   'DAE-011.3': [
-    { t: 'Plan de desarrollo humano local vigente' },
-    { t: 'Políticas y planes nacionales que afectan el cantón (PNDU, planes regionales)' },
-    { t: 'Planes sectoriales con incidencia territorial' },
-    { t: 'Proyectos de inversión pública previstos en el cantón' }
+    { t: 'Plan de desarrollo humano local vigente', propio: true },
+    { t: 'Políticas y planes nacionales que afectan el cantón (PNDU, planes regionales)', cand: 'MIDEPLAN' },
+    { t: 'Planes sectoriales con incidencia territorial', cand: 'MIDEPLAN' },
+    { t: 'Proyectos de inversión pública previstos en el cantón', cand: 'MIDEPLAN (SNIP/BPIP)' }
   ],
   'DAE-011.4': [
-    { t: 'Convenios vigentes con instituciones nacionales o universidades' },
-    { t: 'Comisiones y espacios de coordinación interinstitucional (CCCI y otros)' },
-    { t: 'Relación de trabajo con INVU, SETENA y demás entes revisores' },
+    { t: 'Convenios vigentes con instituciones nacionales o universidades', propio: true },
+    { t: 'Comisiones y espacios de coordinación interinstitucional (CCCI y otros)', propio: true },
+    { t: 'Relación de trabajo con INVU, SETENA y demás entes revisores', propio: true },
     { t: 'Mecanismos de participación ciudadana establecidos', propio: true }
   ],
 
@@ -624,9 +629,9 @@ window.DIAG_REQ = {
     { t: 'Reglamentos desactualizados o en contradicción con la ley' }
   ],
   'DAE-012.3': [
-    { t: 'Votos de la Sala Constitucional aplicables al cantón o a la materia' },
-    { t: 'Resoluciones del Tribunal Contencioso Administrativo relevantes' },
-    { t: 'Criterios de la Procuraduría General de la República aplicables' },
+    { t: 'Votos de la Sala Constitucional aplicables al cantón o a la materia', cand: 'Poder Judicial (Nexus PJ / buscador de jurisprudencia)' },
+    { t: 'Resoluciones del Tribunal Contencioso Administrativo relevantes', cand: 'Poder Judicial (Nexus PJ)' },
+    { t: 'Criterios de la Procuraduría General de la República aplicables', cand: 'PGR (sistema de consulta de dictámenes)' },
     { t: 'Precedentes sobre conflictos de uso del suelo en el cantón' }
   ],
   'DAE-012.4': [

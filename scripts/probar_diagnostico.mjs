@@ -79,6 +79,21 @@ for (const subId of Object.keys(REQ || {})) {
 }
 afirmar(propios > 0, 'se encontraron filas marcadas propio: true (' + propios + ')');
 
+// ---------- "cand" (candidata a una fuente futura) tampoco debe combinarse con "auto" ni con
+// "propio": si ya se consigue sola, o si nunca se va a poder conseguir sola, no tiene sentido
+// anotar una fuente candidata ----------
+let cands = 0;
+for (const subId of Object.keys(REQ || {})) {
+  for (const fila of (REQ[subId] || [])) {
+    if (fila.cand) {
+      cands++;
+      afirmar(!fila.auto, `${subId} "${fila.t}": no tiene a la vez "auto" y "cand" (son contradictorios)`);
+      afirmar(!fila.propio, `${subId} "${fila.t}": no tiene a la vez "propio" y "cand" (son contradictorios)`);
+    }
+  }
+}
+afirmar(cands > 0, 'se encontraron filas marcadas cand: "..." (' + cands + ')');
+
 function plano(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 
 // ---------- id de fuente inexistente en el catálogo ----------

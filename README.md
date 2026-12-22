@@ -16,7 +16,12 @@ No necesita servidor ni base de datos: todo corre en el navegador y los escenari
 
 ### `propio: true` en el Diagnóstico
 
-Una fila del checklist de `diagnostico-datos.js` puede llevar `propio: true` en vez de `auto`. Significa que esa fila nunca va a tener botón automático: por su naturaleza (inventario in situ, conteo, entrevista, inspección de estado, hallazgo o análisis propio del equipo) no existe un registro nacional que la calcule sola, así que en la grilla del Diagnóstico se pinta la fila entera en un tono gris, distinta de una fila que simplemente no está conectada todavía. A propósito no se marca así la investigación de escritorio (leyes, votos de Sala IV, convenios municipales, presupuestos): esa sí podría conseguirse algún día con una fuente de tipo "enlace", como ya pasa con `sinalevi-busqueda` en el DAE-012. Van dos pasadas sobre las filas más claras (72 de 242 al momento de escribir esto); el resto queda pendiente de revisar una por una.
+Una fila del checklist de `diagnostico-datos.js` sin `auto` puede llevar, en su lugar, una de otras dos marcas (nunca las dos):
+
+- `propio: true` — nunca va a tener botón automático: por su naturaleza (inventario in situ, conteo, entrevista, inspección de estado, gestión o análisis propio del equipo ante la municipalidad o el ente prestador) no existe un registro público que la calcule sola. En la grilla del Diagnóstico se pinta la fila entera en un tono gris.
+- `cand: "texto"` — sí hay, o podría haber, una fuente pública real (se anota la institución y el registro), pero todavía no está conectada. Es una nota para una próxima sesión de trabajo; no cambia nada en pantalla.
+
+Al momento de escribir esto van tres pasadas sobre las filas más claras: 89 con `propio`, 41 con `cand`, de 242 filas en total. Las 49 que quedan sin ninguna marca son, en su mayoría, investigación de escritorio cantón por cantón (leyes, votos de Sala IV, convenios municipales) que algún día podría conseguirse con una fuente de tipo "enlace", como ya pasa con `sinalevi-busqueda` en el DAE-012 — o simplemente no se han revisado todavía.
 - `public/reglamentos/textos.js` — **texto base de los reglamentos** (aquí se cargan los borradores).
 - `public/reglamentos/motor.js` — conecta el texto con las perillas, el editor y la descarga en Word.
 - `public/reglamentos/reglamentos.css` — estilos de la sección Reglamentos.
