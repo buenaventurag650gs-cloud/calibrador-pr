@@ -264,7 +264,7 @@ window.DIAG_SINTESIS_CAMPOS = [
    conectada a ese entregable, pero como desglose (por distrito, por zona, por
    asentamiento) y no como un solo número: para esas filas no hace falta 'auto'
    ni 'cand', solo consultar esa fuente y leer la tabla.
-   Van varias pasadas sobre las filas más claras (90 con propio, 33 con cand,
+   Van varias pasadas sobre las filas más claras (90 con propio, 31 con cand,
    de 242 en total); falta terminar de revisar el resto.
    La referencia de contenido es el MAPRIOT y los informes de eje ya entregados.
    ─────────────────────────────────────────────────────────────────────────── */
@@ -356,9 +356,9 @@ window.DIAG_REQ = {
   ],
   'DAE-003.2': [
     { t: 'Áreas Silvestres Protegidas en el cantón (nombre, categoría, superficie)', auto: 'sinac-areas-protegidas|tocan el cantón' },
-    { t: 'Patrimonio Natural del Estado identificado', cand: 'SINAC (registro de Patrimonio Natural del Estado)' },
+    { t: 'Patrimonio Natural del Estado identificado', auto: 'sinac-patrimonio-natural-estado|Polígonos de Patrimonio Natural' },
     { t: 'Zona Marítimo Terrestre, si el cantón es costero', auto: 'zmt-cantones|Zona restringida' },
-    { t: 'Corredores biológicos y otras figuras de manejo', cand: 'SINAC (corredores biológicos)' }
+    { t: 'Corredores biológicos y otras figuras de manejo', auto: 'sinac-corredores-biologicos|Corredores biológicos que tocan' }
   ],
   'DAE-003.3': [
     { t: 'Áreas de protección de ríos, quebradas y nacientes (Ley Forestal, art. 33)', cand: 'capa de hidrografía del atlas (cálculo GIS de franjas, no una institución externa)' },
