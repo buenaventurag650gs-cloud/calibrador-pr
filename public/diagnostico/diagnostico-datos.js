@@ -260,15 +260,19 @@ window.DIAG_SINTESIS_CAMPOS = [
    todavía, o es investigación de escritorio cantón por cantón (leyes, votos
    de Sala IV, convenios municipales) que algún día podría conseguirse con una
    fuente de tipo "enlace", como ya pasa con sinalevi-busqueda para el DAE-012.
-   Van tres pasadas sobre las filas más claras (72 con propio, 41 con cand, de
-   242 en total); falta terminar de revisar el resto.
+   También puede ser que el dato ya esté completo en la tabla de una fuente
+   conectada a ese entregable, pero como desglose (por distrito, por zona, por
+   asentamiento) y no como un solo número: para esas filas no hace falta 'auto'
+   ni 'cand', solo consultar esa fuente y leer la tabla.
+   Van varias pasadas sobre las filas más claras (90 con propio, 33 con cand,
+   de 242 en total); falta terminar de revisar el resto.
    La referencia de contenido es el MAPRIOT y los informes de eje ya entregados.
    ─────────────────────────────────────────────────────────────────────────── */
 window.DIAG_REQ = {
   /* ── DAE-001 Diagnóstico de Población ───────────────────────────────── */
   'DAE-001.1': [
     { t: 'Población total del cantón y año del dato', auto: 'inec-poblacion-distrito|habitantes' },
-    { t: 'Población por distrito, en personas', cand: 'INEC (el mismo censo ya conectado trae el desglose por distrito)' },
+    { t: 'Población por distrito, en personas' },
     { t: 'Peso de cada distrito sobre el total del cantón (%)' },
     { t: 'Distrito cabecera y su peso relativo' },
     { t: 'Distritos creados después del censo, sin dato censal propio' }
@@ -370,7 +374,7 @@ window.DIAG_REQ = {
   ],
   'DAE-003.5': [
     { t: 'Zonas homogéneas de la plataforma de valores (Hacienda, ONT)', auto: 'ont-zonas-homogeneas|Zonas' },
-    { t: 'Valor por metro cuadrado en cada zona', cand: 'ya viene en la tabla completa de ont-zonas-homogeneas/ont-valor-suelo; falta decidir cómo mostrarlo por zona en vez de un solo máximo/mínimo' },
+    { t: 'Valor por metro cuadrado en cada zona' },
     { t: 'Año de la plataforma de valores vigente' },
     { t: 'Variación del valor respecto a la plataforma anterior' }
   ],
@@ -378,8 +382,8 @@ window.DIAG_REQ = {
   /* ── DAE-004 Asentamientos Informales ───────────────────────────────── */
   'DAE-004.1': [
     { t: 'Cantidad de asentamientos informales o irregulares', auto: 'mivah-asentamientos-informales|Asentamientos' },
-    { t: 'Ubicación de cada uno (distrito y referencia cartográfica)', cand: 'MIVAH (misma fuente mivah-asentamientos-informales, falta ver si trae coordenadas)' },
-    { t: 'Área ocupada por asentamiento (hectáreas)', cand: 'MIVAH (misma fuente, falta ver si trae área)' },
+    { t: 'Ubicación de cada uno (distrito y referencia cartográfica)' },
+    { t: 'Área ocupada por asentamiento (hectáreas)', cand: 'ya está sumada en mivah-asentamientos-informales ("Área ocupada por asentamientos informales"), pero en m², no en hectáreas; falta convertir o aceptar la unidad en m²' },
     { t: 'Antigüedad aproximada del asentamiento', propio: true },
     { t: 'Condición de la tenencia del terreno (precario, posesión, propietario)', propio: true }
   ],
@@ -443,7 +447,7 @@ window.DIAG_REQ = {
     { t: 'Terminales de buses: ubicación, capacidad y condición', auto: 'osm-facilidades-comunales|Terminales y estaciones' },
     { t: 'Paradas de taxi autorizadas y cantidad de unidades', cand: 'ARESEP (concesiones de taxi)' },
     { t: 'Servicios informales o de plataforma identificados', propio: true },
-    { t: 'Estacionamientos públicos y privados en el centro urbano', cand: 'OSM (amenity=parking), mismo patrón que osm-facilidades-comunales' }
+    { t: 'Estacionamientos públicos y privados en el centro urbano', auto: 'osm-facilidades-comunales|Estacionamientos' }
   ],
   'DAE-006.4': [
     { t: 'Tránsito promedio diario (TPD) en los puntos clave', propio: true },
