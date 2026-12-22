@@ -314,7 +314,7 @@ d) Fraccionamiento con fines agrícolas, pecuarios, forestales o mixtos.
 La modalidad de fraccionamiento admitida en cada zona depende de su estrategia de gestión y de su relación con el cuadrante urbano:
 {{tabla:A03|Estrategia de gestión por zona}}
 {{tabla:C06|Modalidades de fraccionamiento admitidas por zona}}
-[[Precisar aquí, zona por zona, qué modalidades de fraccionamiento se admiten, siguiendo el criterio: el fraccionamiento simple y el acceso excepcional se reservan a {{zonas:cu}}; el fraccionamiento con fines agrícolas, pecuarios, forestales o mixtos se reserva a {{zonas:fuera}}.]]
+[[Precisar aquí, zona por zona, qué modalidades de fraccionamiento se admiten, siguiendo el criterio: el fraccionamiento simple y el acceso excepcional se reservan a las zonas dentro del cuadrante urbano; el fraccionamiento con fines agrícolas, pecuarios, forestales o mixtos se reserva a las zonas fuera del cuadrante urbano.]]
 Según las características y la ubicación del fraccionamiento, la Municipalidad debe verificar la aplicación de los artículos 10 y 36 de la Ley de Planificación Urbana para emitir el visado respectivo.` },
   { id: 'permisos-visados', t: 'Permisos de construcción, patentes y visados', x: `No se otorgará el visado del artículo 33 de la Ley de Planificación Urbana a lotes producto de un fraccionamiento o urbanización si las porciones resultantes no cumplen con los requisitos de este reglamento y de las normas generales. En caso de reunión de fincas, la Municipalidad podrá otorgar el respectivo visado.` },
   { id: 'derecho-via', t: 'Derecho de vía que enfrente la propiedad a fraccionar', x: `Para todo tipo de fraccionamiento, la Municipalidad solicitará a la persona que fracciona las mejoras que considere necesarias sobre la mitad de la calle a la que se enfrenten los lotes resultantes, incluidas su extensión y la habilitación de los servicios públicos indispensables, según el trámite que indique la Municipalidad.
@@ -801,6 +801,449 @@ La verificación del cumplimiento de las condiciones que dan derecho al incentiv
   { id: 'complementariedad-invu', t: 'Complementariedad con la normativa nacional', x: `En todo lo no previsto expresamente en este reglamento, rige de forma directa y complementaria el Reglamento de Construcciones del INVU y las demás normas técnicas nacionales vigentes en materia de seguridad humana, protección contra incendios, instalaciones electromecánicas, accesibilidad y diseño sismorresistente.
 Las infracciones a este reglamento se sancionan conforme al procedimiento y a las sanciones que establece el Reglamento de Construcciones del INVU, sin perjuicio de las potestades propias de la Municipalidad en materia de clausura y demolición de obras.` },
   { id: 'vigencia-05', t: 'Vigencia', x: `El presente reglamento rige a partir de su publicación en el Diario Oficial La Gaceta, conforme a lo dispuesto en el artículo 17 de la Ley de Planificación Urbana N.º 4240, y se mantiene vigente mientras no sea modificado mediante el mismo procedimiento.` }
+  ]
+}
+]
+};
+
+/* 06 Vialidad y Movilidad.
+   Es el reglamento más extenso del plan: organiza la red vial cantonal y reparte el derecho
+   de vía entre peatones, bicicletas, transporte público y vehículos. Dos ejes se cruzan acá y
+   conviene no confundirlos: la CLASE de vía (calle local A/B/C, bulevar, alameda, camino
+   vecinal), que fija mínimos de calzada y acera, y la ZONA del transecto en que esa vía se
+   inserta, que fija el derecho de vía total y la franja verde (perillas F01, F02 y F10). El
+   derecho de vía exigible es el mayor de los dos. La clasificación de las rutas nacionales, el
+   inventario vial y los proyectos de vialidad propuesta son inventarios propios de cada cantón
+   y quedan como [[ ]]. Lo que ya rige por ley nacional —Ley 9976 de Movilidad Peatonal, Ley
+   9660 de Movilidad y Seguridad Ciclística, Ley 7600, Decreto 42111 de infraestructura
+   ciclista— no se repite: se cita y se complementa. */
+window.REG_BASE['06'] = {
+id: '06',
+t: 'Reglamento de Vialidad y Movilidad',
+fuente: 'La clasificación de las rutas nacionales del cantón, el inventario vial y el listado de proyectos de vialidad propuesta son propios de cada cantón y deben incorporarse como anexo.',
+caps: [
+{ t: 'Disposiciones generales',
+  x: `Que la movilidad constituye un componente esencial del ordenamiento territorial y un factor determinante para la seguridad vial, la accesibilidad universal, la cohesión social y la sostenibilidad ambiental del cantón de {{canton}}.
+Que corresponde a la Municipalidad la administración de la red vial cantonal, conforme a la Ley General de Caminos Públicos N.º 5060 y a la Ley N.º 9329, Primera Ley Especial para la Transferencia de Competencias: Atención Plena y Exclusiva de la Red Vial Cantonal.
+Que el presente reglamento se fundamenta en los principios de pacificación del tránsito, calles completas y jerarquía de la movilidad, conforme a la Ley de Movilidad y Seguridad Ciclística N.º 9660 y a la Ley de Movilidad Peatonal N.º 9976, que ubican en primer lugar a la persona que camina, luego a quien se moviliza en bicicleta, después al transporte público y por último al vehículo particular.
+Que las funciones, dimensiones y condiciones de diseño de una vía deben responder al grado de urbanización del sector en que se inserta, razón por la cual este reglamento adopta como criterio de diferenciación el transecto establecido en el Reglamento de Zonificación y Forma Urbana, y no un estándar único para todo el territorio.
+Que la red vial cumple funciones que exceden la circulación de vehículos: clasifica la trama urbana, formaliza el paisaje al que se abren las edificaciones, acoge la circulación peatonal y ciclística, da acceso a los predios, sirve de espacio de estancia y relación social, y ordena el fraccionamiento y la disposición de la edificación.`,
+  arts: [
+  { id: 'objeto-vialidad', t: 'Objeto y ámbito de aplicación', x: `El presente reglamento tiene por objeto establecer las disposiciones aplicables a la planificación, el diseño, la gestión y la conservación de la red vial del cantón de {{canton}}, así como la distribución del derecho de vía entre los distintos modos de desplazamiento.
+Su ámbito geográfico de aplicación es la totalidad del territorio del cantón. Sus disposiciones son de acatamiento obligatorio para toda intervención pública o privada que afecte la red vial cantonal, y constituyen el marco al que deben ajustarse todos los planes y proyectos en que se definan las características de los elementos viales.` },
+  { id: 'marco-normativo-vial', t: 'Marco normativo y aplicación supletoria', x: `Toda materia relativa a vialidad se rige por este reglamento, por la Ley General de Caminos Públicos N.º 5060, la Ley de Planificación Urbana N.º 4240, la Ley de Tránsito por Vías Públicas Terrestres y Seguridad Vial N.º 9078, la Ley de Movilidad Peatonal N.º 9976, la Ley de Movilidad y Seguridad Ciclística N.º 9660, el Reglamento de Fraccionamiento y Urbanizaciones del INVU, el Reglamento de Construcciones del INVU y el Reglamento sobre el Manejo, Normalización y Responsabilidad para la Inversión Pública en la Red Vial Cantonal.
+Ante vacíos o ausencia de regulación expresa en este reglamento, se aplican de forma supletoria las normas técnicas que el INVU y el Ministerio de Obras Públicas y Transportes (MOPT) hayan establecido en materia de planificación urbana, vialidad y transporte.
+Cuando una ley o un reglamento de rango superior establezca parámetros distintos a los de este reglamento, prevalece la norma nacional. Toda modificación a este reglamento debe seguir el procedimiento del artículo 17 de la Ley N.º 4240, incluida la consulta pública.` },
+  { id: 'interpretacion-vial', t: 'Carácter e interpretación de las determinaciones', x: `La interpretación técnica de este reglamento corresponde a la unidad municipal competente en materia de planificación y gestión vial, mediante criterio debidamente fundamentado, y debe hacerse de forma integral con los reglamentos de Zonificación y Forma Urbana, de Fraccionamiento y Urbanizaciones y de Mapa Oficial.
+La Municipalidad deniega la aprobación de los planes y proyectos que no cumplan las disposiciones de este reglamento o que, al proponer soluciones alternativas, no demuestren técnicamente su idoneidad para el caso concreto.
+Cuando se observen discrepancias en parámetros cuantitativos o especificaciones técnicas entre este reglamento y otra disposición municipal, prevalece la solución que garantice la seguridad y la funcionalidad del sistema vial y el interés público.` },
+  { id: 'objetivos-vialidad', t: 'Objetivos', x: `Son objetivos del presente reglamento:
+a) Lograr una relación directa entre el sistema vial y las zonas del transecto establecidas en el Reglamento de Zonificación y Forma Urbana, de modo que cada vía responda al carácter del sector que atraviesa.
+b) Jerarquizar las vías con base en parámetros de ingeniería de tránsito y urbanísticos, canalizando el tránsito pesado por un número limitado de arterias y reduciendo las molestias en las áreas residenciales.
+c) Lograr un sistema de desplazamientos integrado y eficiente, que respete el orden de prioridad entre los distintos usuarios del espacio público.
+d) Reducir la dependencia del vehículo particular mediante el fomento del transporte público, la movilidad peatonal y el uso de la bicicleta.
+e) Completar la trama vial del cantón y mejorar la redundancia de la red, de forma que existan rutas alternativas ante cierres o emergencias.
+f) Garantizar la accesibilidad universal en todo el espacio público destinado a la circulación.` },
+  { id: 'aplicacion-control-vial', t: 'Aplicación y control', x: `La Municipalidad verifica el cumplimiento de este reglamento en todas las etapas de planificación, diseño, ejecución y recepción de obras viales, y puede requerir ajustes, estudios técnicos o medidas correctivas para garantizar la funcionalidad del sistema.
+No se aprueban visados, permisos de construcción, urbanizaciones ni patentes que contravengan las disposiciones de este reglamento.
+Toda intervención sobre tramos de la red vial nacional que atraviesen el cantón debe coordinarse entre la Municipalidad, el INVU y el MOPT, conforme a los mecanismos de articulación interinstitucional vigentes.` }
+  ]
+},
+{ t: 'Clasificación y jerarquía de la red vial',
+  x: `Que la jerarquización funcional de las vías es el principio que permite relacionar el tipo y el tamaño de las actividades urbanas con la categoría de la vía que las atiende, y que esa jerarquía se refleja en el mapa de vialidad que forma parte integral de este reglamento.`,
+  arts: [
+  { id: 'principios-movilidad', t: 'Principios de la movilidad', x: `Este reglamento se rige por los siguientes principios:
+a) Pacificación del tránsito: las personas que caminan y quienes usan medios de movilidad activa son la prioridad por proteger, para lo cual debe procurarse la reducción de la velocidad de los vehículos automotores en las zonas urbanas del transecto.
+b) Calles completas: las calles deben ser planificadas, diseñadas, operadas y mantenidas para permitir el tránsito seguro y cómodo de personas de todas las edades y capacidades, sin importar su modo de movilidad.
+c) Jerarquía de la movilidad: el uso del espacio público se ordena ubicando en primer lugar a los peatones, en segundo a la movilidad activa, en tercero al transporte público colectivo, luego al transporte de carga y por último a los vehículos particulares.
+d) Accesibilidad universal: toda estructura de movilidad debe garantizar el desplazamiento de las personas con discapacidad y movilidad reducida, conforme a la Ley N.º 7600.` },
+  { id: 'clasificacion-red', t: 'Clasificación de la red vial y retiros', x: `La red vial se clasifica en red vial nacional y red vial cantonal, de acuerdo con su función dentro del sistema de movilidad. Esta clasificación funcional es de aplicación obligatoria en los procesos de diseño, evaluación y aprobación de proyectos, mantenimiento y gestión del tránsito.
+Los retiros aplicables a las vías nacionales son los que determine el MOPT conforme a la normativa vigente. Los retiros aplicables a las vías cantonales son los establecidos en el Reglamento de Zonificación y Forma Urbana y en el Reglamento de Construcciones de este plan.` },
+  { id: 'vias-nacionales', t: 'Clasificación de las vías nacionales', x: `Conforme a la Ley General de Caminos Públicos N.º 5060, las vías nacionales están bajo administración del MOPT y se clasifican en:
+a) Primarias: interconectan las principales carreteras nacionales y enlazan los centros urbanos, aeropuertos y zonas industriales, comerciales y recreativas de importancia nacional.
+b) Secundarias: enlazan los principales centros urbanos no servidos por las vías primarias.
+c) Terciarias: sirven de colectoras del tránsito de las vías primarias y secundarias y enlazan centros urbanos de segundo orden.
+d) Rutas de travesía: carreteras nacionales que atraviesan el cuadrante de un área urbana, o calles que unen dos secciones de carretera nacional dentro de esa área.
+[[Indicar los números de ruta de las vías nacionales presentes en el cantón, agrupados por categoría, y señalar si existen o no rutas de travesía.]]` },
+  { id: 'vias-cantonales', t: 'Clasificación de las vías cantonales', x: `Las vías cantonales se clasifican según su función, localización y características operativas:
+a) Calles locales: vías urbanas ubicadas dentro de las áreas de desarrollo urbano y centros de población, cuya función es dar acceso a las propiedades y estructurar los desplazamientos internos hacia las vías de mayor jerarquía. Se subdividen en tipo A, estructurantes, que concentran los mayores flujos y articulan los sectores del centro de población; tipo B, de distribución, que enlazan las calles tipo A con las áreas residenciales, comerciales y de servicios; y tipo C, de acceso, destinadas a dar acceso directo a las propiedades, con volúmenes de tránsito y velocidades reducidas.
+b) Bulevares: vía vehicular con alto valor paisajístico por la presencia de una mediana central arborizada.
+c) Alamedas peatonales: vías públicas destinadas a la movilidad no motorizada de acceso a las viviendas. Solo se autoriza la conservación y regulación de las alamedas existentes; no se permite la creación de nuevas alamedas en proyectos futuros, porque una vez desarrolladas tienden a ser presionadas para su conversión en accesos vehiculares, lo que desnaturaliza su función.
+d) Vías de uso restringido: se permiten únicamente en urbanizaciones de uso residencial; son calles sin salida de longitud limitada, conforme a la tabla de condiciones de diseño de este reglamento.
+e) Caminos vecinales: caminos públicos que dan acceso directo a fincas y a otras actividades económicas rurales, y enlazan caseríos y poblados con la red vial nacional, con bajos volúmenes de tránsito y alta proporción de viajes locales de corta distancia.
+f) Caminos no clasificados: caminos públicos no comprendidos en las categorías anteriores, tales como sendas y veredas. Se distinguen los que están en uso de los que están en desuso.
+g) Vías propuestas: trazados previstos en este plan para garantizar la continuidad de la red y estructurar el crecimiento urbano y rural. Su representación cartográfica tiene carácter indicativo y puede ajustarse en etapas posteriores de diseño geométrico, siempre que se mantengan la función y la conectividad previstas.` },
+  { id: 'dominio-publico-vial', t: 'Integración de la red vial cantonal al dominio público', x: `La red vial cantonal prevista en este plan debe integrarse al dominio público mediante los mecanismos de gestión legalmente establecidos, conforme a este reglamento y al Reglamento de Fraccionamiento y Urbanizaciones. Tanto el uso de su superficie como el de su subsuelo quedan sujetos al régimen general del dominio público.
+La incorporación de vías al dominio público debe reflejarse en el inventario vial cantonal, en el Mapa Oficial y en los sistemas de información municipal correspondientes.` },
+  { id: 'composicion-sistema', t: 'Composición del sistema de vialidad', x: `El sistema de vialidad del cantón se conforma por los espacios destinados a la circulación de peatones, de bicicletas y dispositivos de movilidad personal, de transporte público, de transporte de carga y de vehículos particulares. La distribución de estos espacios dentro del derecho de vía atiende al orden de prioridad establecido en el artículo {{art:principios-movilidad}}.
+Las especificaciones técnicas de cada uno de estos espacios se desarrollan en los capítulos siguientes.` },
+  { id: 'vias-propuestas-estudios', t: 'Estudios previos para vías propuestas', x: `Para las vías propuestas, así como en los procesos de recuperación vial, deben realizarse los estudios de factibilidad técnica y ambiental necesarios. En los sitios donde existan ocupaciones precarias, deben habilitarse primero los procesos de renovación urbana correspondientes, conforme al Reglamento de Renovación Urbana e Instrumentos de Gestión del Suelo.
+La categoría que se asigne a una vía nueva corresponde a la clasificación de la Ley N.º 5060 y a las categorías establecidas en el artículo {{art:vias-cantonales}}, con la aprobación del INVU cuando corresponda.` }
+  ]
+},
+{ t: 'Condiciones de diseño de las vías',
+  x: `Que el diseño de una vía pública depende del volumen de tránsito promedio diario, de la topografía, de las pendientes y de la densidad de uso del sector, y que por ello este plan fija dos conjuntos de parámetros que operan en conjunto: los mínimos propios de cada clase de vía y el derecho de vía total que corresponde a la zona del transecto en que la vía se inserta.`,
+  arts: [
+  { id: 'condiciones-diseno-via', t: 'Condiciones de diseño según la clase de vía', x: `Las condiciones de diseño y operación de las vías cantonales, según su clasificación funcional, son las siguientes:
+|# Condiciones de diseño según la clase de vía cantonal
+| Especificación | Calle local A | Calle local B | Calle local C | Bulevar | Alameda peatonal | Uso restringido | Camino vecinal
+| Velocidad máxima | [[50 km/h]] | [[30 km/h]] | [[30 km/h]] | [[50 km/h]] | [[20 km/h]] | [[20 km/h]] | [[50 km/h]]
+| Ancho mínimo de acera | [[3,00 m]] | [[2,00 m]] | [[2,00 m]] | [[3,00 m]] | [[1,20 m]] | [[1,20 m]] | Según condición
+| Ancho mínimo de carril | [[3,50 m]] | [[3,10 m]] | [[3,10 m]] | [[3,50 m]] | No aplica | [[2,50 m]] | [[3,10 m]]
+| Carriles mínimos | 1 por sentido | 1 por sentido | 1 por sentido | 1 por sentido | No aplica | 1 por sentido | 1 por sentido
+| Derecho de vía mínimo | [[14 m]] | [[11 m]] | [[9 m]] | [[14 m]] | [[6 m]] | [[7,40 m]] | [[9 m]]
+| Cruces peatonales | A nivel de calzada | A nivel de acera | A nivel de acera | A nivel de calzada | No aplica | A nivel de acera | A nivel de calzada
+| Cordón y caño | Requerido | Requerido | Requerido | Requerido | No aplica | Integrado al perfil | Según necesidad
+| Franja verde y mobiliario | Requerida | Requerida | Opcional | Requerida | Integrada | Opcional | No requerida
+| Ciclovía | Carril segregado | Carril compartido | Carril compartido | Carril segregado | Carril compartido | Carril compartido | Carril compartido
+| Estacionamiento lateral | Donde el derecho de vía lo permita | Solo en vías de un sentido | Solo en vías de un sentido | No permitido | No permitido | No permitido | Solo en vías de un sentido
+| Transporte pesado | Restringido | Restringido en centros urbanos | Restringido en centros urbanos | Restringido | No permitido | No permitido | Restringido
+Las dimensiones de acera y carril corresponden exclusivamente a la calzada y a las aceras, por lo que no incluyen el cordón y caño, la franja verde, el área de mobiliario urbano ni el ancho de la ciclovía cuando esta se prevea dentro del perfil; estos elementos deben considerarse de forma adicional dentro del derecho de vía.
+En las vías tipo C el diseño debe garantizar que la suma de los anchos de carril y acera se ajuste al derecho de vía establecido, realizando los ajustes técnicos necesarios para asegurar su compatibilidad funcional.
+Cuando se requieran parámetros no contemplados en esta tabla, se aplican los criterios técnicos de los manuales nacionales vigentes. El cumplimiento de estos parámetros es condición para la aprobación, construcción y recepción de obras viales.` },
+  { id: 'derecho-via-zona', t: 'Derecho de vía y franja verde según la zona', x: `A cada zona del transecto le corresponde una clase de vía estructurante, un derecho de vía y una franja verde, conforme a la siguiente tabla:
+{{tabla:F01,F02,F10|Clase de vía, derecho de vía y franja verde por zona}}
+El derecho de vía exigible a un proyecto es el mayor entre el mínimo que corresponde a la clase de vía, según el artículo {{art:condiciones-diseno-via}}, y el que esta tabla asigna a la zona en que la vía se ubica. La franja verde es el área enzacatada y arborizada entre la calzada y la acera, o entre la acera y la propiedad, y sus condiciones de arborización se desarrollan en el Reglamento de Espacio Público y Paisaje.` },
+  { id: 'seccion-tipo', t: 'Sección tipo de la vía', x: `La distribución del derecho de vía entre calzada, espaldón, cuneta o zanja, franja verde, acera, ciclovía y arborización, para cada zona del transecto, es la siguiente:
+{{tabla:F03|Sección tipo por zona}}
+Todo proyecto de urbanización o de obra vial debe presentar el esquema de sección transversal de cada vía, acotado, demostrando el cumplimiento de la sección tipo que corresponde a su zona.` },
+  { id: 'movilidad-activa-zona', t: 'Infraestructura de movilidad activa exigible', x: `La infraestructura peatonal y ciclística exigible en cada zona, con sus anchos mínimos de circulación, es la siguiente:
+{{tabla:F06|Aceras, ciclovías y senderos exigidos por zona}}
+La ausencia de exigencia en una zona no impide que un proyecto incorpore voluntariamente estas infraestructuras, en cuyo caso deben cumplir las condiciones de diseño de los capítulos correspondientes de este reglamento.` },
+  { id: 'accesos-rutas-nacionales', t: 'Control de accesos a rutas nacionales', x: `Fuera del cuadrante urbano, la distancia mínima entre accesos a una ruta nacional y la necesidad de carriles de incorporación se rigen por la siguiente tabla, sin perjuicio de las competencias del MOPT sobre la red vial nacional:
+{{tabla:F04|Distancia mínima entre accesos a rutas nacionales}}
+Todo acceso nuevo a una ruta nacional requiere la autorización previa del MOPT. La Municipalidad no otorga visado ni permiso de construcción a proyectos que no cuenten con esa autorización.` },
+  { id: 'tratamiento-superficie', t: 'Tratamiento de la superficie de rodamiento', x: `El tratamiento de superficie exigible fuera del cuadrante urbano, según la zona, es el siguiente:
+{{tabla:F08|Tratamiento de superficie por zona}}
+La capa de rodamiento debe construirse según las normas de espesor, materiales y procedimiento que determine el MOPT o la Municipalidad, conforme a sus respectivas competencias. Ambas instancias pueden rechazar los materiales o las especificaciones propuestas cuando no sean acordes con la topografía o con el flujo de tránsito previsto.` },
+  { id: 'conectividad-red-vial', t: 'Conectividad de la red', x: `Dentro del cuadrante urbano, el tamaño máximo de manzana y la distancia máxima entre intersecciones son los establecidos en el Reglamento de Fraccionamiento y Urbanizaciones, con el fin de mantener una red interconectada que reduzca el impacto vehicular sobre las vías principales y acorte la distancia de los viajes.
+No se autorizan trazados que generen manzanas de dimensiones superiores a las permitidas en la zona, salvo que se garantice la permeabilidad peatonal mediante alamedas o pasos públicos intermedios debidamente cedidos al dominio público.` }
+  ]
+},
+{ t: 'Vialidad en urbanizaciones',
+  x: `Que todas las vías de una urbanización pasan a formar parte de la red vial cantonal una vez recibidas, por lo que su trazado y diseño deben resolverse desde el anteproyecto y no al momento de la recepción de las obras.`,
+  arts: [
+  { id: 'vialidad-urbanizaciones', t: 'Vialidad en urbanizaciones', x: `Todas las vías de una urbanización forman parte de las calles locales de la red vial cantonal y deben integrar un sistema vial que cumpla las siguientes disposiciones:
+a) Presentar continuidad con las calles públicas existentes de la red vial nacional o cantonal, según corresponda.
+b) Contar con la autorización de acceso de la Municipalidad o del MOPT, según la jerarquía de la vía de acceso.
+c) Demostrar la adecuada integración con la red vial existente y proyectada, mediante análisis de conectividad, jerarquía vial y capacidad operativa.
+d) Someter a revisión municipal, a nivel de anteproyecto, la clase de vía a utilizar en cada caso, considerando el relieve, el número de viviendas servidas, la generación de tránsito y la continuidad vial.
+Cuando el proyecto tenga acceso únicamente por la calle pública de una urbanización existente, la Municipalidad debe analizar la infraestructura y el derecho de vía de esa urbanización antes de otorgar el visto bueno al nuevo proyecto. Según las dimensiones y la cantidad de lotes resultantes, la Municipalidad puede exigir un mínimo de dos accesos a la urbanización para garantizar un flujo vial continuo.` },
+  { id: 'vias-enfrentan-predio', t: 'Vías públicas que enfrentan el predio a urbanizar', x: `La vía pública que enfrenta el predio a urbanizar debe cumplir con el derecho de vía que corresponde a su clasificación, conforme a la Ley N.º 5060 o al artículo {{art:condiciones-diseno-via}} de este reglamento.
+Cuando la vía no cumpla ese derecho de vía, el urbanizador debe realizar la ampliación en todo el frente del predio. Las ampliaciones y mejoras corren por cuenta del urbanizador y deben ajustarse a las normas exigidas en la mitad del derecho de vía que enfrentan, lo que incluye media calzada, cordón y caño, acera y franja verde; en el lado opuesto al caño deben ejecutarse las obras necesarias para proteger el pavimento.
+Cuando el derecho de vía no pueda completarse del lado opuesto, la Municipalidad puede, mediante acuerdo del Concejo Municipal, exigir la cesión de una franja mayor de terreno para regularizar el ancho de la vía pública.` },
+  { id: 'excepciones-derecho-via', t: 'Excepciones en el ancho del derecho de vía', x: `En urbanizaciones ubicadas en áreas que permitan una integración adecuada con el resto de la zona, el INVU y la Municipalidad pueden aceptar derechos de vía distintos a los establecidos en este reglamento, siempre que el diseño geométrico propuesto cumpla con las dimensiones mínimas de acera, carril y ciclovía del artículo {{art:condiciones-diseno-via}} y exista un estudio técnico elaborado por las unidades municipales competentes.` },
+  { id: 'vialidad-industrial', t: 'Vialidad en función de los usos industriales', x: `Los usos industriales definidos en la tabla de usos del Reglamento de Zonificación y Forma Urbana deben garantizar accesibilidad adecuada para el tránsito de vehículos de carga y conexión funcional con la red vial nacional.
+Las actividades que generen tránsito frecuente de vehículos pesados deben contar con acceso directo desde una ruta nacional, o mediante una vía cantonal cuyas características geométricas y operativas sean compatibles con ese tránsito. La Municipalidad puede requerir estudios de impacto vial cuando la magnitud del proyecto lo amerite, y no autoriza usos industriales cuya operación resulte incompatible con la clasificación funcional y las condiciones de la red vial existente.` },
+  { id: 'libre-circulacion', t: 'Libre circulación en las urbanizaciones', x: `Toda urbanización debe brindar libre acceso vehicular y peatonal mediante redes viales públicas. Se aplican las disposiciones de la Ley N.º 8892, Regulación de mecanismos de vigilancia del acceso a barrios residenciales con el fin de garantizar el derecho fundamental a la libertad de tránsito, sus reformas o la normativa que la sustituya.` }
+  ]
+},
+{ t: 'Uso, señalización y conservación de la vía pública',
+  arts: [
+  { id: 'uso-via-publica', t: 'Uso de la vía pública', x: `Toda ocupación, intervención o instalación en la vía pública requiere autorización previa de la Municipalidad.
+a) Superficie: se permite únicamente la instalación de infraestructura vial y peatonal y de equipamiento urbano de carácter público, incluidos alumbrado, semáforos, bancas, jardineras y marquesinas de transporte público. Excepcionalmente pueden autorizarse elementos de uso especial y privativo, tales como buzones, quioscos de prensa o de venta de boletos de transporte público, siempre que formen parte de un programa municipal debidamente regulado.
+b) Subsuelo: su uso queda restringido a la instalación de infraestructura urbana, sistemas de transporte colectivo y estacionamientos bajo régimen de concesión.
+Corresponde a la Municipalidad otorgar las concesiones y permisos para la ocupación de la vía pública con mobiliario urbano, nomenclatura, obras provisionales, ferias y espectáculos públicos. El uso comercial del espacio público se rige por el Reglamento de Espacio Público y Paisaje.` },
+  { id: 'senaletica', t: 'Señalética', x: `Toda infraestructura vial, pública o privada, debe contar con señalización vertical y horizontal que cumpla las siguientes disposiciones:
+a) Ajustarse al Manual Centroamericano de Dispositivos Uniformes para el Control del Tránsito y a las disposiciones complementarias del MOPT.
+b) Cumplir criterios de visibilidad, uniformidad, durabilidad y accesibilidad.
+c) Colocarse en puntos que garanticen la seguridad de todos los actores viales, en especial peatones, personas con movilidad reducida y ciclistas.
+d) Reforzarse con dispositivos de advertencia visual o auditiva en zonas escolares, de alto flujo peatonal o con presencia de población vulnerable.
+e) Toda señalética u objeto saliente colocado en acera debe situarse a una altura mínima de 2,20 m, no entorpecer la franja caminable y no sobrepasar la distancia transversal del ancho del cordón y caño.
+La señalización debe formar parte de los planos constructivos y es requisito para la recepción de las obras. En desarrollos privados o intervenciones que impacten la vía pública, su implementación es exigible como parte de los requisitos técnicos de aprobación y recepción.` },
+  { id: 'mantenimiento-vias', t: 'Mantenimiento de vías', x: `La Municipalidad es responsable de garantizar el mantenimiento preventivo, correctivo y rutinario de la red vial cantonal, con el fin de preservar las condiciones de seguridad, accesibilidad y funcionalidad para todos los usuarios del sistema de movilidad.` },
+  { id: 'obligaciones-usuarios', t: 'Obligaciones de los usuarios de las vías', x: `Todas las personas usuarias de la infraestructura vial del cantón deben:
+a) Respetar las señales de tránsito, los dispositivos de control y las normas de circulación establecidas.
+b) Velar por su propia seguridad y la de las demás personas, adoptando una conducta preventiva.
+c) Dar prioridad a la circulación de peatones, personas con movilidad reducida y modos de transporte no motorizados.
+d) Abstenerse de estacionar u obstaculizar aceras, rampas, pasos peatonales, ciclovías, zonas de carga y descarga, calzadas, bulevares, parques o zonas verdes de forma que se afecte el libre tránsito o la visibilidad.
+e) Acatar las instrucciones de las autoridades competentes en situaciones de control, mantenimiento o emergencia vial.
+f) Hacer uso responsable de los bienes públicos viales, evitando actos que generen daño o riesgo a terceros.
+El incumplimiento de estas obligaciones da lugar a las sanciones administrativas, económicas o penales que corresponda conforme al ordenamiento jurídico vigente.` },
+  { id: 'inspectores-transito', t: 'Competencias de los inspectores municipales de tránsito', x: `Las personas inspectoras municipales de tránsito debidamente investidas pueden confeccionar boletas de infracción únicamente en los supuestos que habilita la Ley de Tránsito N.º 9078 y su reglamentación. En accidentes de tránsito, su competencia se limita a custodiar la escena y regular el tránsito mientras se presenta un oficial de la Dirección General de la Policía de Tránsito.` },
+  { id: 'educacion-vial', t: 'Educación vial', x: `La Municipalidad debe promover e implementar programas permanentes de educación vial dirigidos a todos los sectores de la población, con el objetivo de fomentar una cultura de movilidad segura, responsable y sostenible.` },
+  { id: 'inventario-vial', t: 'Inventario vial', x: `El inventario vial del cantón se define conforme a los registros técnicos de la Municipalidad, integrados en el Sistema de Información Geográfica y en el catastro municipal, y se utiliza como insumo para la planificación, gestión, mantenimiento y mejora de la red vial cantonal. Incluye información georreferenciada sobre el trazado, el derecho de vía, el tipo de superficie, el estado de conservación, la conectividad y el uso predominante de cada tramo.
+Su actualización sigue estos pasos:
+a) Planificación: la unidad técnica de gestión vial elabora un plan de actualización con cronograma, zonas a inspeccionar y recursos requeridos.
+b) Recolección: levantamiento en campo apoyado en sistemas de información geográfica.
+c) Procesamiento: georreferenciación de los datos y correspondencia con los registros previos.
+d) Validación: revisión por una comisión técnica que valida inconsistencias y emite observaciones.
+e) Incorporación: una vez aprobado, el inventario se integra a la base de datos municipal y se remite a la Dirección de Planificación Sectorial del MOPT.
+[[Incorporar aquí, como anexo, la tabla de inventario vial del cantón: código, nombre, clasificación, longitud, derecho de vía y estado de cada tramo.]]` }
+  ]
+},
+{ t: 'Espacio para la circulación de peatones',
+  x: `Que conforme a la Ley de Movilidad Peatonal N.º 9976 la movilidad peatonal se rige por los principios de movilidad inclusiva, protección a la vida, calidad de vida, pacificación vial, integridad y accesibilidad, y que el espacio peatonal es el primero en la jerarquía de la movilidad y, por lo tanto, el primero en resolverse dentro del derecho de vía.`,
+  arts: [
+  { id: 'tipos-espacios-peatonales', t: 'Tipos de espacios peatonales', x: `Son espacios diseñados exclusiva o preferentemente para el uso peatonal:
+a) Paseo peatonal: eje masivo de peatones cuya función es optimizar el tiempo de recorrido entre puntos específicos de la ciudad y fomentar el intercambio social.
+b) Alamedas: vías públicas de movilidad no motorizada que dan acceso a las viviendas.
+c) Senderos: pasos para recorridos internos entre espacios urbanos, parques y otros espacios recreativos.
+d) Aceras: franja de circulación peatonal contigua a la calzada, integrada al perfil de la vía.` },
+  { id: 'diseno-aceras', t: 'Condiciones de diseño de aceras', x: `El diseño del espacio de uso prioritario de los peatones debe cumplir las siguientes condiciones:
+a) Ajustarse a la Ley N.º 9976 de Movilidad Peatonal y a la Ley N.º 7600 de Igualdad de Oportunidades para las Personas con Discapacidad.
+b) Las aceras de obra nueva deben tener las dimensiones establecidas en el artículo {{art:condiciones-diseno-via}}.
+c) Contar con losas podotáctiles a lo largo de su desarrollo.
+d) Mantener una pendiente transversal de entre 2 % y 3 %.
+e) Ubicar todo elemento urbano —postes, hidrantes, arborización, rótulos y similares— preferentemente en la franja de mobiliario urbano o en la franja verde, manteniendo siempre libre de obstáculos la franja caminable. En vías de uso restringido o secciones sin franja de mobiliario, estos elementos pueden ubicarse sobre la acera siempre que se garantice un ancho libre continuo accesible.
+f) Las cajas, registros y medidores situados en la acera deben quedar al nivel final de esta y contar con su tapa; su mantenimiento corresponde a la persona propietaria del predio.
+g) Garantizar la conectividad de los espacios peatonales y su integración con las paradas de transporte público.
+Cuando el ancho existente del derecho de vía no permita construir la acera conforme a este reglamento, la Municipalidad puede gestionar la adquisición del terreno requerido mediante los procedimientos legales correspondientes, incluida la expropiación. Ante un nuevo permiso de construcción, urbanización o fraccionamiento, la obligación de construir la acera y, de ser necesario, ceder el área, se rige por la normativa urbanística aplicable.` },
+  { id: 'materiales-peatonales', t: 'Materiales y texturas', x: `Los espacios peatonales deben construirse con materiales sostenibles y prácticas constructivas que minimicen el impacto ambiental, y con superficies antideslizantes verificadas en condiciones de humedad máxima. Cuando una superficie en buen estado presente riesgo por no ser antideslizante, deben realizarse las mejoras necesarias para hacerla porosa y antideslizante.` },
+  { id: 'rampas-acceso-universal', t: 'Rampas para acceso universal', x: `Los espacios públicos, aceras, parques, calles, puentes peatonales y plazas deben disponer de rampas para el acceso universal, que cumplan las siguientes condiciones:
+a) Donde exista desnivel entre la vía de circulación peatonal y la senda de cruce de la calzada, debe implementarse infraestructura que garantice un cruce directo y fluido.
+b) Gradiente máxima de 10 %.
+c) Construirse en los dos sentidos de cada esquina.
+d) Contar con barandilla a 90 cm de altura o con poste de seguridad.
+e) Ancho mínimo conforme a la Ley N.º 7600.
+f) Ubicarse fuera de la sección curva de la intersección, para facilitar el acceso a la acera.` },
+  { id: 'cruces-peatonales', t: 'Cruces peatonales', x: `El diseño de los cruces peatonales debe cumplir los siguientes requisitos:
+a) Contar con prioridad de paso propiciada por medidas de pacificación vial, como demarcación, señalética y rampa correspondiente.
+b) Tener un ancho mínimo equivalente al ancho de la acera.
+c) Estar demarcados como paso de cebra, sea que se resuelvan a nivel de acera o a nivel de calzada.
+d) Demarcar los vados peatonales en amarillo para visibilidad de los conductores y con líneas blancas el paso del peatón.
+e) No colocar vados peatonales en las esquinas, para no generar riesgo de accidente.
+f) Presentar superficies accesibles, firmes, antideslizantes y sin piezas sueltas, con adecuada canalización de aguas.
+En las vías tipo A y en los bulevares deben construirse rampas conforme a la Ley N.º 7600 y su reglamento. En los cruces con semáforo, la duración de la luz verde debe ser suficiente para que las personas con discapacidad o adultas mayores crucen con seguridad.` },
+  { id: 'extension-acera', t: 'Extensión de acera', x: `Se promueve la ampliación de las aceras en las esquinas o cerca de ellas, con el fin de acortar la distancia del cruce peatonal, hacer más prominente el área peatonal, reducir el radio de giro y mantener libre el área necesaria en la intersección para que las personas usuarias anticipen los conflictos con suficiente antelación.
+Los espacios residuales que genere esa extensión pueden destinarse a franja de mobiliario urbano, cicloparqueo o estacionamiento paralelo, respetando ese orden de prioridad.` },
+  { id: 'alamedas', t: 'Características de las alamedas', x: `Las alamedas existentes deben cumplir las siguientes condiciones:
+a) Derecho de vía mínimo de 6 m.
+b) Contar con aceras, cordón y caño respectivos.
+c) Destinar al menos el 50 % de su superficie a área verde.
+d) Contar con una senda para micromovilidad no motorizada.
+e) Favorecer la incorporación de mobiliario de estancia.
+Queda prohibido cerrar cualquier acceso a una alameda.` },
+  { id: 'iluminacion-peatonal', t: 'Iluminación peatonal', x: `La iluminación de los espacios peatonales se rige por lo establecido en el Reglamento de Espacio Público y Paisaje de este plan.` }
+  ]
+},
+{ t: 'Uso y conservación del espacio peatonal',
+  arts: [
+  { id: 'prohibiciones-peatonales', t: 'Prohibiciones en los espacios peatonales', x: `En los espacios destinados a peatones se prohíbe:
+a) Usar la vía pública para aumentar el área utilizable de un predio o de una construcción, en forma aérea o subterránea.
+b) Ocupar la vía pública para establecer puestos con fines comerciales de cualquier clase, salvo los permisos regulados en el artículo {{art:permisos-peatonales}}.
+c) Colocar postes, cobertizos, quioscos publicitarios u otros elementos que obstaculicen el libre tránsito peatonal.
+d) Instalar aparatos y recipientes para desechos sólidos que entorpezcan el tránsito.` },
+  { id: 'permisos-peatonales', t: 'Permisos en espacios peatonales', x: `Los permisos sobre espacios peatonales se rigen por las siguientes disposiciones:
+a) La ejecución de obras, públicas o privadas, que incluyan el rompimiento de la vía pública requiere permiso municipal, que debe indicar las condiciones bajo las cuales se concede. Finalizadas las obras, la reparación corre a cargo de la persona física o jurídica responsable.
+b) Las instalaciones provisionales y el depósito de materiales o escombros en la vía pública requieren el permiso correspondiente.
+c) En vías, parques y plazas, la Municipalidad puede otorgar permisos temporales y revocables, mediante acuerdo del Concejo Municipal, para aprovecharlas con determinados fines, incluidos los privados y de lucro. Estas concesiones deben respaldarse en programas integrales de renovación y embellecimiento.
+[[Emitir, dentro del plazo del transitorio de este reglamento, la normativa municipal que regule el otorgamiento de los permisos del inciso c).]]` },
+  { id: 'limpieza-peatonal', t: 'Limpieza y mantenimiento a cargo de los propietarios', x: `Las personas propietarias o responsables de inmuebles deben mantener limpios y en buen estado los espacios peatonales contiguos a su propiedad, construir y conservar las aceras conforme a la normativa municipal, evitar obstáculos que impidan el libre tránsito, garantizar el adecuado manejo de aguas pluviales y cumplir con el sistema cantonal de gestión de residuos.` },
+  { id: 'mantenimiento-peatonal', t: 'Mantenimiento municipal de los espacios peatonales', x: `Toda acera, rampa o cruce peatonal cuyo deterioro supere el cuarenta por ciento (40 %) de la totalidad de su área se considera obra nueva y debe reconstruirse totalmente.` },
+  { id: 'obras-nuevas-peatonales', t: 'Disposiciones para las obras nuevas', x: `Toda obra nueva debe entregar los proyectos finales con los diseños de movilidad peatonal internos y externos que resulten necesarios, conforme a este reglamento. La Municipalidad no otorga permisos de construcción a proyectos que omitan esos diseños.` },
+  { id: 'inversion-peatonal', t: 'Inversión en el espacio peatonal', x: `La Municipalidad queda facultada para ejecutar directamente la construcción de obra nueva de acera, previa notificación a la persona propietaria, con el fin de garantizar la accesibilidad y la seguridad. El costo efectivo de estas obras se traslada a la persona propietaria o poseedora, y la Municipalidad queda autorizada a establecer mecanismos de facilidades de pago para su cobro.
+Conforme a la Ley N.º 9976, la Municipalidad dispone como capital de trabajo para obras de movilidad peatonal del cinco por ciento (5 %) de los recursos provenientes de la Ley N.º 7509, Impuesto sobre Bienes Inmuebles, porcentaje que se reduce de forma escalonada en un uno por ciento (1 %) anual hasta llegar a un mínimo permanente de uno por ciento (1 %); además puede disponer de los fondos del inciso b) del artículo 5 de la Ley N.º 8114 y de la Ley N.º 9329, e incorporarlos en la planificación anual y en el plan quinquenal.` }
+  ]
+},
+{ t: 'Espacio para la circulación de bicicletas',
+  x: `Que la Ley de Movilidad y Seguridad Ciclística N.º 9660 y la Guía Técnica de Diseño de Infraestructura Ciclista del Decreto Ejecutivo N.º 42111 establecen los criterios de diseño de la infraestructura ciclista, los cuales este reglamento adopta y adapta a las zonas del transecto del cantón.`,
+  arts: [
+  { id: 'espacio-bicicletas', t: 'Características del espacio para bicicletas', x: `La Municipalidad desarrollará un proyecto de ciclovías acorde con la capacidad real de soporte de las vías existentes. El espacio para la circulación de bicicletas se resuelve en dos formas:
+a) Carril compartido: trazado en recorridos netamente urbanos, ligado a la calzada y al nivel de esta, con señalización horizontal y vertical de uso compartido y prioridad de paso para la bicicleta.
+b) Carril segregado: trazado en recorridos suburbanos y sobre rutas nacionales, completamente segregado de la calzada.
+La forma exigible en cada zona es la establecida en el artículo {{art:condiciones-diseno-via}} y en la tabla de movilidad activa del artículo {{art:movilidad-activa-zona}}.` },
+  { id: 'diseno-ciclovias', t: 'Diseño de las ciclovías', x: `El diseño y la construcción de las ciclovías deben cumplir las siguientes disposiciones, conforme a la Ley N.º 9660 y al Decreto Ejecutivo N.º 42111:
+a) Ancho mínimo de 1,40 m en ciclovías unidireccionales y de 2,20 m en bidireccionales.
+b) Demarcación de la dirección de circulación mediante flecha.
+c) Señalización vertical y horizontal.
+d) Separación de la acera peatonal mediante elementos de diseño que garanticen la seguridad de ambos modos.
+e) Pavimentación con la mayor regularidad posible; en ningún caso adoquinada.
+f) En intersecciones con semáforo, disposición de una caja de seguridad para ciclistas.
+g) Cuando se dispongan obstáculos para impedir el acceso de otros vehículos, la distancia libre no puede ser inferior a la anchura mínima de la ciclovía, y esos elementos deben tener un color contrastante y un diseño claramente identificable.` },
+  { id: 'condiciones-circulacion-bici', t: 'Condiciones de circulación', x: `En ausencia de ciclovía, debe respetarse un distanciamiento mínimo de 1,5 m entre el vehículo y la persona ciclista, por la derecha del carril.
+La velocidad máxima en la franja de ciclovía es de 50 km/h y de 30 km/h en los centros de mayor flujo peatonal. No se permite estacionar vehículos automotores sobre las ciclovías. Los cruces afectados por la presencia de ciclovías deben diseñarse atendiendo las exigencias de la bicicleta.` },
+  { id: 'dispositivos-micromovilidad', t: 'Dispositivos de movilidad personal', x: `Se permite la circulación sobre las ciclovías únicamente a vehículos de propulsión humana o con motor de electroasistencia, tales como bicicletas regulares y eléctricas, monopatines eléctricos, scooters, monociclos y patinetas motorizadas. No se permite la circulación de vehículos con motor de combustión interna.
+Estos dispositivos deben:
+a) Utilizar prioritariamente la infraestructura ciclista o las vías compartidas designadas y, en su defecto, la calzada en zonas de velocidad controlada de 30 km/h o menor, salvo prohibición expresa.
+b) No circular sobre aceras, pasos peatonales, parques ni zonas de uso exclusivo peatonal, salvo donde esté expresamente autorizado y señalizado.
+c) Respetar la señalización vial y las prioridades establecidas, especialmente la del peatón.
+d) Contar con sistemas de freno, elementos reflectivos y, cuando corresponda, luces delanteras y traseras.
+e) No exceder los 25 km/h en la vía pública, en el caso de los dispositivos eléctricos.` },
+  { id: 'estacionamiento-bicicletas', t: 'Estacionamientos para bicicletas', x: `Los estacionamientos para bicicletas, públicos y privados, deben cumplir los siguientes requisitos:
+a) Su dotación mínima se establece conforme a los requerimientos de la normativa urbanística vigente y no está sujeta a restricción por uso del suelo, salvo disposición expresa del Reglamento de Zonificación y Forma Urbana.
+b) Contar con dispositivos seguros de anclaje y condiciones adecuadas de accesibilidad.
+c) En estacionamientos públicos o de alta afluencia, procurar equipamiento complementario para la persona usuaria, tal como inflador de aire y acceso a agua potable.
+d) Cuando operen bajo sistema de cobro, la tarifa para bicicletas no puede superar el cincuenta por ciento (50 %) de la establecida para vehículos motorizados.` },
+  { id: 'intervenciones-ciclisticas', t: 'Intervenciones autorizadas y sistemas de préstamo', x: `Quedan autorizadas las intervenciones y actividades orientadas a desarrollar, promover y regular el uso de la bicicleta como medio de transporte, teniendo como prioridad la seguridad integral de la persona ciclista. Entre ellas se contemplan estudios técnicos, ciclovías segregadas y demarcadas, zonas 30, carriles compartidos, pasos peatonales a nivel de acera, cojines reductores de velocidad, desviadores de tránsito, cicloparqueos equipados, centros de alquiler de bicicletas, señalización luminosa especializada e infraestructura para lograr la intermodalidad con el transporte público.
+La Municipalidad otorgará los permisos correspondientes para la existencia de sistemas públicos de alquiler de bicicletas. Las tarifas, obligaciones de las personas usuarias y condiciones de mantenimiento de esos sistemas se definen por vía reglamentaria.` }
+  ]
+},
+{ t: 'Espacio para transporte público y de carga',
+  arts: [
+  { id: 'transporte-publico-zona', t: 'Paradas y cobertura del transporte público', x: `La exigencia de paradas de transporte público y la distancia máxima desde cualquier punto edificable hasta una parada, según la zona del transecto, son las siguientes:
+{{tabla:F07|Paradas y distancia máxima a una parada, por zona}}
+Los espacios destinados a funciones de transporte se clasifican en espacios de transporte público —estaciones de intercambio, bahías y terminales— y espacios de transporte logístico, y su localización actual y futura se determina en el Reglamento de Zonificación y Forma Urbana.` },
+  { id: 'bahias-transporte', t: 'Bahías para transporte público', x: `En urbanizaciones que contemplen la construcción de más de 50 lotes y que enfrenten una vía primaria, debe proveerse un área de estacionamiento para vehículos de transporte público y un sitio adecuado en la acera para la eventual construcción de refugios de espera a cubierto, ampliando el derecho de vía en no menos de 2,50 m a lo largo de una longitud de 14,00 m.` },
+  { id: 'estaciones-intercambio', t: 'Estaciones de intercambio', x: `Son las áreas destinadas de forma permanente a facilitar el intercambio de pasajeros entre diversos modos de transporte. Pueden desarrollarse en los sectores urbanos que determinen las unidades municipales competentes, previo análisis técnico.
+Su edificabilidad no supera, en metros cuadrados, el equivalente al 100 % de la cobertura del suelo calificado como dotacional de transporte en su clase de intercambiadores. Los proyectos detallados deben incluir los estudios de transporte y tráfico que analicen el impacto de la estación en el sistema de transporte.` },
+  { id: 'terminal-transporte', t: 'Terminal de transporte público', x: `La terminal se concibe no solo como sitio de abordaje del transporte público, sino como núcleo incentivador del desarrollo de actividades urbanas en la zona donde se ubica, por lo que su diseño debe buscar la formación de un centro polifuncional de alta densidad, compatible con actividades comerciales y de servicios y con posibilidad de crecimiento futuro.
+La terminal debe contar, al menos, con área para estacionamiento y maniobras de las unidades de transporte público según el volumen de servicio esperado; andenes o aceras de abordaje según la cantidad estimada de pasajeros; y área de espera con servicios mínimos de información, servicios sanitarios, bancas y venta de tiquetes.` },
+  { id: 'zona-logistica', t: 'Zonas de transporte logístico', x: `El uso dotacional de zona logística de transporte se destina a concentrar y facilitar las labores de fraccionamiento y consolidación de cargas, el estacionamiento y mantenimiento de vehículos pesados y las labores auxiliares de preparación de mercancías.
+Su desarrollo se rige por las siguientes condiciones:
+a) Requiere la previa redacción del correspondiente proyecto detallado; en tanto este no se desarrolle, solo se autorizan las obras de reparación o adaptación necesarias en las instalaciones y edificios existentes.
+b) Los parámetros de cobertura, ocupación y edificabilidad son los establecidos en el Reglamento de Zonificación y Forma Urbana, conforme al artículo 24 de la Ley N.º 4240.
+c) Se recomienda reservar para vialidad interna un 35 % de la superficie total.
+d) El proyecto de detalle debe incluir los estudios de transporte y tráfico que analicen su impacto en el sistema de transporte, y definir las condiciones específicas de edificación y los usos compatibles, los cuales no pueden contradecir los porcentajes de cobertura ni las demás disposiciones urbanísticas vigentes.
+e) Su aprobación requiere la intervención conjunta de la Municipalidad, del MOPT en materia de conexiones viales a la red nacional y del INVU en la evaluación del proyecto.` },
+  { id: 'carga-descarga-horarios', t: 'Distribución de carga y descarga', x: `Los horarios de distribución de carga y descarga se establecen según la clase de vía:
+|# Horarios de carga y descarga por clase de vía
+| Clase de vía | Horario permitido
+| Calle local A | [[Fuera de hora pico]]
+| Calles locales B y C | [[De 9:00 a 18:00 horas]]
+| Bulevares | [[De 9:00 a 18:00 horas]]
+| Alamedas y vías de uso restringido | No permitido
+Estos horarios son complementarios a las restricciones de circulación del artículo {{art:restricciones-carga}} y pueden ajustarse por la Municipalidad mediante acuerdo motivado cuando las condiciones de tránsito del centro de población lo requieran.` },
+  { id: 'restricciones-carga', t: 'Restricciones de circulación de transporte pesado', x: `Los vehículos de transporte pesado se sujetan a las siguientes condiciones:
+a) En las calles locales tipo A y en los bulevares se restringe su circulación al peso máximo que defina la Municipalidad mediante estudio técnico, conforme a la capacidad estructural de la vía.
+b) En las calles locales tipo B se restringe su circulación dentro de los centros urbanos.
+c) En las calles locales tipo C, alamedas y vías de uso restringido se prohíbe la circulación de transporte pesado.
+[[Indicar el peso máximo en toneladas admitido en cada clase de vía, según el estudio de capacidad estructural de la red vial cantonal.]]` },
+  { id: 'materiales-peligrosos', t: 'Transporte de materiales peligrosos', x: `Los criterios para el diseño de las vías destinadas al transporte de carga de materiales peligrosos son los que establecen la Dirección de Ingeniería de Tránsito del MOPT y el Reglamento para el Transporte Terrestre de Productos Peligrosos, Decreto N.º 24715-S-MINAE-MOPT-MEIC.
+Toda obra vial debe ser objeto de evaluación ambiental conforme a la normativa vigente y respetar las regulaciones emanadas de la SETENA como resultado de la viabilidad ambiental de este plan. En los procesos de recuperación del derecho de vía deben tomarse las previsiones ambientales relacionadas con la corta de árboles.` }
+  ]
+},
+{ t: 'Espacio para la circulación de vehículos particulares',
+  arts: [
+  { id: 'carriles-vehiculares', t: 'Carriles vehiculares y materiales', x: `El ancho de los carriles vehiculares es el establecido en el artículo {{art:condiciones-diseno-via}}. Debe respetarse la prohibición de estacionamiento en las inmediaciones de los hidrantes y a una distancia prudencial de las esquinas, con el fin de garantizar la visibilidad en los cruces y el acceso para la atención de emergencias.
+La capa de rodamiento se construye conforme al artículo {{art:tratamiento-superficie}} y a las especificaciones del MOPT o de la Municipalidad, según sus competencias.` },
+  { id: 'radios-curvas', t: 'Radios en curvas e intersecciones', x: `Los radios de giro, curvas horizontales, sobreanchos y demás elementos geométricos de las vías nuevas o sujetas a reconstrucción deben diseñarse de acuerdo con la velocidad de diseño, la clasificación funcional de la vía y el vehículo de diseño correspondiente, conforme al Manual de Especificaciones Generales para la Construcción de Carreteras, Caminos y Puentes vigente del MOPT.
+Debe considerarse lo dispuesto en el artículo 6 de la Ley N.º 7717 en cuanto a dimensiones y porcentajes de reserva para la circulación de vehículos de mayor tamaño, garantizando su maniobrabilidad dentro del sistema vial.` },
+  { id: 'intersecciones', t: 'Intersecciones', x: `En una urbanización, la distancia mínima entre dos intersecciones vehiculares es de 40,00 m, medidos entre las líneas de centro de las calles.
+Toda intersección de vías tiene una vía principal; las que empaten con ella deben tener una pendiente máxima del 5 % en una distancia mínima de 15,00 m fuera del derecho de vía de la principal, antes del empate.
+Los niveles de calle y de alcantarillado que desemboquen en calles públicas existentes son definidos por la Municipalidad en congruencia con lo existente. Si el empate es con carretera pública existente o proyectada, el urbanizador debe presentar el perfil longitudinal al MOPT para su estudio.
+Cuando el derecho de vía lo permita, el inicio de los espacios de estacionamiento público sobre la vía no puede quedar a menos de 100,00 m de una intersección de carreteras ni a menos de 40,00 m en el caso de calles.` },
+  { id: 'calles-sin-salida', t: 'Calles sin salida', x: `Las calles sin salida en urbanizaciones deben rematarse con un ensanchamiento que facilite el viraje de los vehículos, mediante rotonda, media rotonda, te o martillo. La unidad técnica de gestión vial puede dictaminar excepciones mediante criterio técnico para casos particulares.` },
+  { id: 'rampas-vehiculares', t: 'Rampas de acceso vehicular', x: `Cuando un lote requiera acceso vehicular, el desnivel entre la acera y la calzada debe salvarse con rampas vehiculares que cumplan las siguientes disposiciones:
+a) El desarrollo de la rampa abarca desde el inicio del cordón del caño hasta el inicio del espacio de acera, e incluye el ancho de la franja de mobiliario o de la franja verde.
+b) Los cortes para construir la entrada de vehículos deben respetar el espacio de acera, cordón de caño o cunetas, y no pueden entorpecer el tránsito peatonal.
+c) Los desniveles que se generen en los costados de la rampa deben resolverse con pendientes no mayores al 30 % de la que tiene la acera.
+d) Donde el nivel de acera y calzada dificulte el acceso al predio, pueden colocarse rejillas metálicas que no obstruyan la escorrentía, removibles o abatibles para facilitar la limpieza del cordón de caño.
+e) Por ningún motivo puede obstruirse o modificarse el sistema de drenaje existente.` },
+  { id: 'rectangulo-antibloqueo', t: 'Rectángulo antibloqueo', x: `El rectángulo antibloqueo debe implementarse en intersecciones críticas, zonas de alta congestión vehicular o puntos estratégicos definidos en los planes locales de movilidad, conforme a estudios técnicos de tránsito.
+Se prohíbe a las personas conductoras detenerse sobre la zona demarcada como rectángulo antibloqueo, aun cuando la señal de semáforo o la prioridad de paso les sea favorable, si no existe espacio suficiente para cruzar completamente la intersección sin obstruirla.` }
+  ]
+},
+{ t: 'Estacionamiento de vehículos',
+  x: `Que el estacionamiento ocupa espacio que compite directamente con los demás modos de desplazamiento, por lo que su cantidad y su ubicación dentro del lote se gradúan según la zona del transecto, reduciéndose en las zonas centrales donde la oferta de transporte público y la movilidad activa son mayores.`,
+  arts: [
+  { id: 'definicion-estacionamiento', t: 'Definición y régimen del estacionamiento', x: `El espacio de estacionamiento se diferencia según el régimen del suelo: el situado sobre la vía pública y el situado en suelo privado. Sus disposiciones deben cumplir lo establecido en el Reglamento de Construcciones del INVU y ubicarse donde este plan lo permita.
+Los estacionamientos públicos son los establecimientos en propiedad privada que ofrecen servicio de aparcamiento a todo público como actividad lucrativa y requieren patente municipal para funcionar. Los estacionamientos privados son los espacios en propiedad privada que forman parte del funcionamiento de un establecimiento comercial, de servicios, industrial o institucional, cuyo servicio es complementario a la actividad principal y no genera actividad lucrativa, por lo que no requieren patente.` },
+  { id: 'numero-espacios', t: 'Número de espacios de estacionamiento por zona', x: `La cantidad mínima o máxima de espacios de estacionamiento exigible y su ubicación dentro del lote, según la zona del transecto, son las siguientes:
+{{tabla:E06|Estacionamiento exigible por zona}}
+El número de espacios para automóviles que no resulte de esta tabla se determina conforme al Reglamento de Construcciones del INVU. Las condiciones de estacionamiento propias de cada zona se rigen además por el Reglamento de Zonificación y Forma Urbana.` },
+  { id: 'estacionamiento-via-publica', t: 'Estacionamiento en la vía pública', x: `Son las plazas de estacionamiento situadas sobre la vía pública, libres o sujetas a condiciones de pago mediante parquímetros. Su implementación está sujeta a diseño previo y se supedita a la clase de vía:
+a) En vías tipo A se permite el estacionamiento lateral solo cuando existe más de un carril por sentido de circulación.
+b) En vías tipo B y C se permite solo cuando la vía tiene un único sentido de circulación.
+c) En bulevares, alamedas y vías de uso restringido no se permite.
+[[Si el cantón cuenta con sistema de parquímetros, remitir aquí al reglamento municipal que regula su administración y operación.]]` },
+  { id: 'prohibicion-estacionamiento', t: 'Prohibición de estacionamiento en la vía pública', x: `Se prohíbe el estacionamiento:
+a) En paradas de autobús y de taxi.
+b) Sobre tapas de alcantarilla, registros y servicios.
+c) A menos de 10 m de un cruce peatonal y a menos de 3 m de pasos peatonales en el centro de la calle, como vados o pasarelas a nivel.
+d) En zonas o calles peatonales y en bulevares.
+e) En curvas, cerca de puentes o en sitios peligrosos para las personas usuarias.
+f) Sobre aceras, ciclovías y franjas verdes.` },
+  { id: 'estacionamiento-motocicletas', t: 'Estacionamiento para bicimotos y motocicletas', x: `En las áreas sobre la vía pública utilizadas para el estacionamiento de vehículos dentro de las zonas urbanas, debe reservarse al menos un diez por ciento (10 %) para uso exclusivo de bicimotos y motocicletas, debidamente señalizado.` },
+  { id: 'dimensiones-estacionamiento', t: 'Dimensiones del espacio de estacionamiento', x: `Los estacionamientos en suelo privado pueden construirse en superficie, en el subsuelo y en altura. Se entiende por sitio de aparcamiento una porción de suelo de fácil acceso con las siguientes dimensiones mínimas:
+|# Dimensiones mínimas según el tipo de vehículo
+| Tipo de vehículo o usuario | Largo | Ancho
+| Vehículos de dos ruedas | 2,50 m | 1,50 m
+| Automóviles | 5,50 m | 2,60 m
+| Plaza para persona con discapacidad | 5,50 m | 3,30 m
+| Vehículos industriales ligeros | 5,70 m | 2,50 m
+| Vehículos industriales grandes | 12,00 m | 3,50 m
+Las anchuras deben incrementarse en 25 cm por cada lado que linde con una pared. La pendiente máxima de la plaza es del 15 %. Para el cumplimiento de las medidas de evacuación y de protección contra incendios se aplica la reglamentación nacional vigente.` },
+  { id: 'ubicacion-estacionamiento', t: 'Ubicación del estacionamiento en suelo privado', x: `Los tipos posibles de ubicación del estacionamiento en suelo privado son los siguientes, y la zona determina cuáles se admiten conforme al artículo {{art:numero-espacios}}:
+|# Tipos de ubicación del estacionamiento en suelo privado
+| Ubicación | Descripción
+| Subterráneo | Bajo el nivel del suelo; optimiza el uso del espacio urbano y reduce el impacto visual.
+| Fuera del lote | En otra propiedad destinada a ese uso, cuando la zona lo permita.
+| Posterior dentro del edificio | En la parte trasera del edificio, dentro de su estructura o espacio cerrado.
+| Posterior en superficie | En el patio trasero, a nivel del suelo y sin cubierta.
+| Frontal en superficie | En la parte delantera de la propiedad, a nivel del suelo, junto a la vía pública.
+El estacionamiento frontal en superficie es el que mayor impacto genera sobre el espacio peatonal, por lo que su admisión se restringe progresivamente en las zonas centrales del transecto.` },
+  { id: 'diseno-estacionamientos', t: 'Condiciones de diseño de los estacionamientos', x: `Los estacionamientos deben cumplir las siguientes condiciones:
+a) No se permiten accesos a menos de 8 m de la esquina más cercana.
+b) En los estacionamientos frontales en superficie, donde la zona los permita, puede usarse como máximo dos tercios del frente del lote, manteniendo el resto como zona verde; el retiro de la línea de construcción con ese objetivo no puede ser menor a 6 m de la línea de propiedad, y el acceso debe resolverse mediante una única rampa sobre la acera con un ancho máximo de 5 m.
+c) Debe marcarse claramente la separación entre los espacios de estacionamiento y la acera, con una línea blanca pintada en el pavimento.
+d) Deben contar con entrada y salida diferenciadas y rotuladas.
+e) La persona propietaria debe asegurar el estacionamiento de los vehículos dentro de los límites de su predio, sin obstaculizar el paso peatonal por la acera. Cuando no pueda hacerlo por falta de espacio, debe abstenerse de modificar el cordón de caño y la acera para construir rampas de acceso.
+f) El cambio de jardín a estacionamiento, o cualquier remodelación con ese fin, requiere permiso municipal de construcción.` },
+  { id: 'implantacion-estacionamientos', t: 'Implantación de nuevos estacionamientos', x: `Los proyectos de nuevas zonas de estacionamiento que superen los 3.000 m² de lote, o una capacidad mayor a 200 sitios, deben buscar soluciones de desarrollo que usen el espacio de forma más intensiva, tales como aparcamientos subterráneos o en altura.
+Pueden construirse estacionamientos en el subsuelo siempre que el uso sea compatible con la zonificación establecida; en las zonas donde la normativa específica lo prohíba, no se permite su construcción.
+Todo proyecto de nuevo aparcamiento debe presentar, además de los requisitos ordinarios, un estudio de viabilidad que justifique su contribución a la mejora de la movilidad general y un informe ambiental que justifique el proyecto y demuestre el mantenimiento o la mejora de los recorridos peatonales y ciclistas, su continuidad y su comodidad.` },
+  { id: 'carga-descarga-privada', t: 'Estacionamiento para carga y descarga', x: `El diseño y la disposición del estacionamiento de carga y descarga deben cumplir las siguientes condiciones:
+a) La habilitación de zonas de carga y descarga está ligada a las condiciones establecidas para cada uso en la tabla de usos del Reglamento de Zonificación y Forma Urbana.
+b) Deben ubicarse de forma que no afecten el tránsito ni la movilidad peatonal o ciclística, previo estudio técnico que valore sus impactos.
+c) Los espacios de uso exclusivo de carga y descarga se disponen a razón de uno por cada 150 m² construidos, con dimensiones de 3,00 m por 15,00 m.
+d) Las plazas de carga y descarga se localizan en los espacios libres interiores de la parcela. Solo se permite su localización en el interior de la edificación cuando se garantice un espacio exclusivo delimitado físicamente para ese uso.` },
+  { id: 'recarga-electrica', t: 'Puntos de recarga para vehículos eléctricos', x: `La instalación de puntos de recarga para vehículos eléctricos se permite en todo el cantón, siempre que cumpla con la normativa nacional vigente, en particular con el Reglamento de Fraccionamientos y Urbanizaciones, Decreto Ejecutivo N.º 40137 y sus reformas, y con la normativa técnica que regule la infraestructura eléctrica, la seguridad y la accesibilidad.` }
+  ]
+},
+{ t: 'Obras en el espacio público vial y apertura de calles',
+  x: `Que la vía pública es soporte de redes de servicios y de mobiliario urbano, y que la intervención no regulada de esos elementos deteriora la superficie de circulación y compromete la accesibilidad, por lo que toda obra sobre ella requiere autorización y restitución a cargo de quien la ejecuta.`,
+  arts: [
+  { id: 'bolardos', t: 'Postes de seguridad', x: `Los criterios para la instalación de postes de seguridad son los siguientes:
+a) Su diámetro o grosor no puede ser mayor de 12 cm, y su altura desde la acera no inferior a 0,90 m ni mayor a 1,20 m.
+b) Deben instalarse con una separación mínima de 1,20 m entre ellos.
+c) Sus materiales pueden ser acero, concreto o similar; en esquinas, el espacio mínimo de paso libre sobre la acera no puede ser inferior a 1,50 m, y la distancia de los postes al cordón de caño es de 10 cm.
+d) No se permite el uso de cadenas u otros cerramientos entre los postes.
+e) Todos los costos de instalación y mantenimiento corren por cuenta de quien los solicita.
+La Municipalidad puede colocar este tipo de postes en las aceras para evitar que los vehículos se estacionen sobre ellas, previa evaluación técnica.` },
+  { id: 'cajas-pozos', t: 'Cajas y pozos de registro', x: `Los elementos de conexión a las redes de servicios públicos ubicados en el espacio público deben cumplir los siguientes lineamientos:
+a) Nivelación: por todos sus lados deben quedar al mismo nivel de la superficie final de rodamiento o circulación.
+b) Material: la tapa debe ser de material antideslizante y soportar las cargas sin producir vibraciones ni hundimientos.
+c) Junta: la junta de construcción entre la tapa y la superficie de acera o calzada debe ser mínima.` },
+  { id: 'rotura-superficies', t: 'Rotura de superficies de rodamiento', x: `La rotura de la superficie de rodamiento de la vía pública local para la ejecución de obras públicas o privadas requiere licencia municipal, que fija en cada caso las condiciones bajo las cuales se concede. Quien la solicita queda obligado a ejecutar la reparación correspondiente a la mayor brevedad y, como garantía, debe depositar previamente el valor de esa reparación.` },
+  { id: 'autorizaciones-obras-vias', t: 'Autorizaciones de obras en la vía pública', x: `Para colocar estructuras de cualquier tipo, depositar materiales de construcción o escombros, o hacer instalaciones de carácter provisional en las vías públicas de administración municipal, es obligatorio obtener autorización de la Municipalidad. En vías nacionales, esa aprobación requiere el visto bueno previo del MOPT.
+Para eventos deportivos, recreativos o culturales en vías públicas se aplica el Reglamento para el Cierre y Utilización de las Vías Públicas Terrestres, Decreto N.º 40864 del MOPT.
+De no cumplirse estas disposiciones, la Municipalidad procede a la clausura de la obra y a la eliminación del obstáculo, cargando los costos a la cuenta de la persona propietaria.` },
+  { id: 'arborizacion-vial', t: 'Arborización de la vía pública', x: `La arborización de la vía pública debe acatar el plan de arborización municipal vigente y las disposiciones del Reglamento de Espacio Público y Paisaje.
+Bajo el tendido eléctrico y de telecomunicaciones rigen las siguientes restricciones de especie y distancia:
+{{tabla:F11|Arbolado bajo tendido aéreo, por zona}}
+Las redes de telecomunicaciones instaladas en el espacio público deben ajustarse a la normativa nacional vigente.` },
+  { id: 'apertura-calles', t: 'Apertura de calles públicas', x: `El derecho de vía de una calle nueva es evaluado caso por caso por la unidad técnica de gestión vial y por la dependencia municipal de planificación urbana en la fase de anteproyecto, con el objetivo de asegurar la coherencia del trazado y la continuidad de la red existente.
+En los casos de ampliación vial se procede a la expropiación de terrenos cuando sea necesario; sin embargo, en los supuestos del artículo 40 de la Ley N.º 4240 y del Reglamento de Fraccionamiento y Urbanizaciones, la ampliación debe ser cedida por la persona desarrolladora como parte del proceso de urbanización o segregación.
+Todos los procesos de aceptación, rechazo o condicionamiento de proyectos viales, desde su diseño hasta su mantenimiento, deben estar respaldados por informes técnicos. En la aplicación de este reglamento se respetan las disposiciones de vialidad otorgadas por el INVU y por la Municipalidad en los proyectos de urbanización formalmente aprobados antes de su vigencia.` },
+  { id: 'declaratoria-calle', t: 'Declaratoria e inclusión en el inventario vial', x: `Cuando exista interés en gestionar la declaratoria e inclusión de una nueva vía en el inventario vial, debe seguirse el siguiente procedimiento:
+a) Presentar solicitud escrita ante la Alcaldía, por parte de asociaciones de desarrollo, instituciones estatales, un grupo de vecinos o la unidad técnica de gestión vial, para que se gestione ante el Concejo Municipal la ratificación de la calle pública. La solicitud debe indicar las calidades de la persona solicitante, la dirección exacta de la calle a recibir, su ubicación en la hoja cartográfica, los planos de referencia y el estudio de registro de la propiedad.
+b) Realizar inspección en el sitio por parte de la unidad técnica de gestión vial, que emite informe técnico con recomendaciones al Concejo Municipal y a las personas interesadas.
+c) Cuando se requiera ampliar el derecho de vía existente, presentar croquis para visto bueno, levantar el plano de catastro —costeado por las personas interesadas— indicando las fincas a modificar para la donación de la franja que pasará a ser calle pública, y reubicar las cercas conforme al ancho mínimo del plano, lo que se verifica mediante inspección.
+d) Otorgar la escritura pública correspondiente, costeada por las personas interesadas, dentro del plazo de caducidad de un año del plano catastrado.
+e) Llenar las boletas del inventario vial y remitirlas a la Dirección de Planificación Sectorial del MOPT.
+El Concejo Municipal debe resolver dentro de los 30 días hábiles siguientes a la recepción de la solicitud completa, con las debidas recomendaciones. Este procedimiento se aplica conforme al Protocolo de Declaratoria de Calles Públicas en la Red Vial Cantonal del MOPT. La recepción de calles por medio de urbanización se rige por el Reglamento de Fraccionamiento y Urbanizaciones.` },
+  { id: 'requisitos-recepcion-vias', t: 'Requisitos de las vías para ser recibidas como públicas', x: `La calle que se pretenda entregar al dominio público debe contar con declaratoria de interés municipal del Concejo Municipal, considerando la utilidad que le hayan dado los vecinos de la comunidad, y cumplir lo indicado en el Decreto N.º 40137-MOPT.
+Toda solicitud de apertura de vía debe respetar la normativa ambiental emanada de la SETENA en la viabilidad ambiental de este plan, realizar las consultas correspondientes ante esa Secretaría y atender las restricciones existentes en materia de riesgo y de zonas de protección. No pueden recibirse vías que no cumplan los criterios mínimos establecidos por la unidad técnica de gestión vial.
+Excepcionalmente puede asignarse código a un camino para su inclusión en el inventario vial cuando:
+a) Exista un caserío consolidado con todos los servicios públicos cuyo derecho de vía sea inferior a 8,50 m pero no menor a 7,00 m, con una longitud de 500 m, y no sea posible ampliarlo por el área de los lotes existentes.
+b) Se trate de caminos en desuso que las unidades competentes consideren de interés por su valor estratégico en términos de interconectividad, turismo, comercio o actividades agrícolas.` },
+  { id: 'requisitos-tecnicos-calles', t: 'Requisitos técnicos de diseño y drenaje', x: `Las vías que se incorporen al inventario vial deben cumplir los siguientes requisitos técnicos:
+a) Derecho de vía y ancho de calzada correspondientes a la categoría de la vía, conforme al artículo {{art:condiciones-diseno-via}}.
+b) Radio mínimo de curvatura de 10 m.
+c) Remate con rotonda o martillo cuando la calle no se comunique con otra, con las medidas que establezca la unidad técnica de gestión vial.
+d) Bombeo del 6 % hacia ambos lados a partir del centro del camino en tramos rectos, y 6 % de sobreelevación en curvas.
+e) Cunetas con área mínima de sección transversal de 0,30 m² y tirante mínimo de 0,50 m respecto del nivel de rasante existente; cuando las pendientes superen el 10 %, deben revestirse y contar con quiebragradientes. Las contracunetas, cuando se requieran, deben tener un área mínima de sección transversal de 0,135 m².
+f) Pasos de alcantarilla con diámetro nominal mínimo de 0,61 m, gradiente longitudinal máxima del 5 %, estructuras de entrada y salida con cabezales, delantales y aletones, relleno compactado y espesor mínimo de relleno sobre la corona del tubo de 0,60 m. Los tubos deben cumplir la norma oficial de tubo de concreto reforzado vigente.
+g) En calles con superficie de ruedo de material granular, estructura constituida por subbase y base con un espesor mínimo de 15 cm cada una, definido según el caso en consulta con la unidad técnica de gestión vial, conforme a las Especificaciones Generales para la Construcción de Caminos, Carreteras y Puentes vigentes.
+h) Los vados húmedos, cuando se requieran, se definen según los criterios del profesional responsable, considerando las condiciones topográficas, hidráulicas, litológicas, de arrastre de sedimento y de tráfico vehicular.` }
+  ]
+},
+{ t: 'Propuesta de movilidad y disposiciones finales',
+  arts: [
+  { id: 'plan-cantonal-movilidad', t: 'Plan cantonal de movilidad', x: `Con fundamento en la Ley N.º 9660, la Municipalidad puede elaborar, actualizar y ejecutar un plan cantonal de movilidad integrada y seguridad ciclística, en el cual se establece el orden de priorización de las intervenciones a realizar.
+Ese plan debe contemplar, al menos una vez al año, un proceso participativo en el que se discuta y construya de manera conjunta con la ciudadanía y los actores relevantes la lista de posibles intervenciones a incorporar.
+La Municipalidad aplica asimismo lo dispuesto en el artículo 7 de la Ley N.º 9976, Ley de Movilidad Peatonal, integrando sus obligaciones en los instrumentos de planificación y gestión municipal correspondientes.` },
+  { id: 'proyectos-propuestos', t: 'Proyectos propuestos de vialidad y movilidad', x: `Con el objetivo de completar la red vial y de movilidad del cantón, mejorar la redundancia vial y la accesibilidad intercantonal, y fomentar el transporte público, la bicicleta y la peatonización, este plan propone un conjunto de proyectos categorizados según la jerarquía de la movilidad: circulación de peatones, circulación de bicicletas, circulación de transporte público y circulación de vehículos y mercancías.
+Estos proyectos deben ser incorporados por la unidad técnica de gestión vial en el plan quinquenal de conservación y desarrollo vial.
+[[Incorporar aquí, como anexo, la tabla de proyectos propuestos del cantón, agrupada por categoría de movilidad, con el nombre, la extensión en kilómetros y la descripción de cada propuesta, así como el mapa de vialidad y movilidad propuesta.]]` },
+  { id: 'estado-vias', t: 'Estado de las vías', x: `La unidad técnica de gestión vial debe contar con un diagnóstico actualizado del estado de la infraestructura vial del cantón, con el objetivo de identificar y atender oportunamente las deficiencias que presente.` },
+  { id: 'sanciones-viales', t: 'Sanciones', x: `Por cualquier alteración o modificación de las aceras o vías peatonales en cuanto a geometría, anchos, niveles, acabados y materiales, sin previa autorización municipal, se impone a quien realice la alteración una sanción equivalente a medio salario base mensual del Auxiliar Administrativo 1 definido en el artículo 2 de la Ley N.º 7337.
+Quien no cumpla con la obligación de mantener el estacionamiento dentro de los límites de su predio queda sujeto a la multa que establece el artículo 76 del Código Municipal.` },
+  { id: 'recursos-viales', t: 'Recursos administrativos', x: `Cuando la persona administrada no esté de acuerdo con lo señalado en las disposiciones sancionatorias de este reglamento, puede presentar recurso de revocatoria ante el órgano que lo dictó y de apelación ante la Alcaldía Municipal.` },
+  { id: 'vigencia-06', t: 'Vigencia y derogatoria', x: `Para las normas de diseño, constructivas y demás disposiciones asociadas que no se encuentren en este reglamento, la Municipalidad recurre supletoriamente a las normas que el INVU y el MOPT hayan establecido al respecto.
+El presente reglamento rige a partir de su publicación en el Diario Oficial La Gaceta, conforme al artículo 17 de la Ley de Planificación Urbana N.º 4240, y deroga las anteriores disposiciones reglamentarias municipales en materia de vialidad en todo lo que se le opongan.
+[[Incorporar los transitorios que requiera el cantón, indicando el plazo para emitir la normativa municipal de permisos en espacios peatonales y el tratamiento de los sistemas de parquímetros existentes.]]` }
   ]
 }
 ]
