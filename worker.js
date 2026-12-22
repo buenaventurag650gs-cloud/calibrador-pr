@@ -211,7 +211,7 @@ const CFG = {
   cookie: "calibra_u",
   marca: "CALIBRA",
   etiqueta: "CALIBRA",
-  acento: "cielo",
+  acento: "musgo",
   sub: "Calibración de planes reguladores por transecto.",
 };
 
