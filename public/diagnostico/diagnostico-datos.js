@@ -384,7 +384,7 @@ window.DIAG_REQ = {
     { t: 'Condición de la tenencia del terreno (precario, posesión, propietario)', propio: true }
   ],
   'DAE-004.2': [
-    { t: 'Familias por asentamiento', cand: 'MIVAH (misma fuente, falta ver si también trae familias)' },
+    { t: 'Familias por asentamiento', auto: 'mivah-asentamientos-informales|Hogares en asentamientos' },
     { t: 'Personas estimadas por asentamiento', auto: 'mivah-asentamientos-informales|Población' },
     { t: 'Viviendas y condición constructiva predominante', auto: 'mivah-asentamientos-informales|Viviendas' },
     { t: 'Hacinamiento (personas por dormitorio)', propio: true }
@@ -398,7 +398,7 @@ window.DIAG_REQ = {
   ],
   'DAE-004.4': [
     { t: 'Ocupación e ingresos predominantes de los hogares', propio: true },
-    { t: 'Hogares con Necesidades Básicas Insatisfechas', cand: 'reutilizar inec-social-distrito (ya conectada en DAE-002.5)' },
+    { t: 'Hogares con Necesidades Básicas Insatisfechas', auto: 'inec-social-distrito|al menos una carencia' },
     { t: 'Programas sociales e instituciones presentes (IMAS, BANHVI, otros)' },
     { t: 'Exposición del asentamiento a amenazas naturales' }
   ],
@@ -500,7 +500,7 @@ window.DIAG_REQ = {
     { t: 'Sedes de salud de la CCSS en el cantón', auto: 'ccss-sedes-salud|Sedes' },
     { t: 'Hospitales y áreas de salud que atienden el cantón', auto: 'ccss-sedes-salud|Áreas' },
     { t: 'Centros educativos por nivel (preescolar, primaria, secundaria)', auto: 'mep-centros-educativos|Centros educativos' },
-    { t: 'Matrícula y capacidad de los centros educativos', cand: 'MEP (mismo padrón mep-centros-educativos, falta ver si trae matrícula)' },
+    { t: 'Matrícula y capacidad de los centros educativos', propio: true },
     { t: 'Radios de cobertura y comunidades mal servidas' },
     { t: 'Puntaje del cantón en el pilar Salud del Índice de Competitividad Nacional', auto: 'icn-competitividad|Salud' },
     { t: 'Puntaje del cantón en el pilar Habilidades y Competencias (escolaridad y educación técnica) del Índice de Competitividad Nacional', auto: 'icn-competitividad|Habilidades y Competencias' }
@@ -576,7 +576,7 @@ window.DIAG_REQ = {
   ],
   'DAE-010.4': [
     { t: 'Cantidad de fincas y tamaño promedio', auto: 'cenagro-fincas|fincas agropecuarias' },
-    { t: 'Tenencia de la tierra (propia, arrendada, en posesión)', cand: 'CENAGRO (mismo censo ya conectado trae esta variable)' },
+    { t: 'Tenencia de la tierra (propia, arrendada, en posesión)' },
     { t: 'Transacciones y tendencia reciente del mercado' },
     { t: 'Fraccionamiento de fincas y presión de urbanización', propio: true }
   ],
