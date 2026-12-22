@@ -247,9 +247,14 @@ window.DIAG_SINTESIS_CAMPOS = [
    'id-de-fuente|texto que aparece en el resumen de esa fuente'. 'propio: true'
    marca lo contrario: una fila que nunca va a tener botón automático porque,
    por su naturaleza, solo se consigue con trabajo de campo del propio equipo
-   consultor (inventario, entrevista, verificación en sitio, análisis de
-   tendencia) y no existe —ni va a existir— un registro nacional que la calcule
-   sola. Es una primera pasada sobre las filas más claras; falta revisar el
+   consultor (inventario in situ, conteo, entrevista, inspección de estado,
+   hallazgo o análisis propio del equipo) y no existe —ni va a existir— un
+   registro nacional que la calcule sola. A propósito NO se marca así la
+   investigación de escritorio (leyes, votos de Sala IV, criterios de la PGR,
+   convenios municipales, presupuestos): esas sí podrían conseguirse algún día
+   con una fuente de tipo "enlace" (como sinalevi-busqueda para el DAE-012), así
+   que quedan simplemente sin 'auto' todavía, no como 'propio'.
+   Van dos pasadas sobre las filas más claras (72 en total); falta revisar el
    resto de las filas sin 'auto', que simplemente no están conectadas todavía
    pero sí podrían estarlo más adelante.
    La referencia de contenido es el MAPRIOT y los informes de eje ya entregados.
@@ -426,21 +431,21 @@ window.DIAG_REQ = {
     { t: 'Rutas de transporte público que sirven el cantón', auto: 'aresep-rutas-bus|Ramales' },
     { t: 'Empresas operadoras y su concesión', auto: 'aresep-rutas-bus|Operadores' },
     { t: 'Frecuencias y horarios de las rutas principales' },
-    { t: 'Ubicación de las paradas y su condición (caseta, señalización)' },
+    { t: 'Ubicación de las paradas y su condición (caseta, señalización)', propio: true },
     { t: 'Comunidades sin servicio de transporte público' }
   ],
   'DAE-006.3': [
     { t: 'Terminales de buses: ubicación, capacidad y condición', auto: 'osm-facilidades-comunales|Terminales y estaciones' },
     { t: 'Paradas de taxi autorizadas y cantidad de unidades' },
-    { t: 'Servicios informales o de plataforma identificados' },
+    { t: 'Servicios informales o de plataforma identificados', propio: true },
     { t: 'Estacionamientos públicos y privados en el centro urbano' }
   ],
   'DAE-006.4': [
-    { t: 'Tránsito promedio diario (TPD) en los puntos clave' },
-    { t: 'Horas pico y sentido predominante del flujo' },
-    { t: 'Intersecciones y tramos con conflicto o congestión' },
+    { t: 'Tránsito promedio diario (TPD) en los puntos clave', propio: true },
+    { t: 'Horas pico y sentido predominante del flujo', propio: true },
+    { t: 'Intersecciones y tramos con conflicto o congestión', propio: true },
     { t: 'Siniestralidad vial registrada (sitios y severidad)', auto: 'cosevi-siniestralidad|Accidentes registrados' },
-    { t: 'Aceras, ciclovías y condiciones de movilidad peatonal' }
+    { t: 'Aceras, ciclovías y condiciones de movilidad peatonal', propio: true }
   ],
 
   /* ── DAE-007 Servicios Públicos ─────────────────────────────────────── */
@@ -455,7 +460,7 @@ window.DIAG_REQ = {
     { t: 'Cobertura de alcantarillado sanitario (%)' },
     { t: 'Planta de tratamiento: existencia, capacidad y estado' },
     { t: 'Porcentaje de viviendas con tanque séptico' },
-    { t: 'Sistema de drenaje pluvial y puntos de inundación' }
+    { t: 'Sistema de drenaje pluvial y puntos de inundación', propio: true }
   ],
   'DAE-007.3': [
     { t: 'Cantidad y ubicación de hidrantes', auto: 'aresep-hidrantes|Hidrantes registrados' },
@@ -468,12 +473,12 @@ window.DIAG_REQ = {
     { t: 'Toneladas recolectadas por mes' },
     { t: 'Sitio de disposición final y su condición legal' },
     { t: 'Programa de separación y reciclaje (Ley 8839)' },
-    { t: 'Comunidades sin servicio y prácticas de disposición informal' }
+    { t: 'Comunidades sin servicio y prácticas de disposición informal', propio: true }
   ],
   'DAE-007.5': [
     { t: 'Empresa distribuidora y porcentaje del territorio que atiende', auto: 'aresep-electricidad|operador eléctrico principal' },
     { t: 'Cobertura eléctrica de las viviendas (%)' },
-    { t: 'Alumbrado público: cobertura y estado' },
+    { t: 'Alumbrado público: cobertura y estado', propio: true },
     { t: 'Capacidad de la red para nuevos desarrollos' },
     { t: 'Puntaje del cantón en el pilar Acceso a TIC (redes de datos e internet) del Índice de Competitividad Nacional', auto: 'icn-competitividad|Acceso a TICS' }
   ],
@@ -482,8 +487,8 @@ window.DIAG_REQ = {
   'DAE-008.1': [
     { t: 'Inventario de parques, plazas y áreas verdes (ubicación y área)', auto: 'osm-facilidades-comunales|Parques y áreas verdes' },
     { t: 'Metros cuadrados de área verde por habitante' },
-    { t: 'Estado y equipamiento de cada espacio' },
-    { t: 'Accesibilidad universal de los espacios públicos' },
+    { t: 'Estado y equipamiento de cada espacio', propio: true },
+    { t: 'Accesibilidad universal de los espacios públicos', propio: true },
     { t: 'Comunidades sin espacio público cercano' }
   ],
   'DAE-008.2': [
@@ -498,7 +503,7 @@ window.DIAG_REQ = {
   'DAE-008.3': [
     { t: 'Instalaciones deportivas (canchas, gimnasios, polideportivos)', auto: 'osm-facilidades-comunales|Instalaciones deportivas' },
     { t: 'Salones comunales y su administración', auto: 'osm-facilidades-comunales|Salones comunales' },
-    { t: 'Estado de las instalaciones y uso actual' },
+    { t: 'Estado de las instalaciones y uso actual', propio: true },
     { t: 'Comité cantonal de deportes y su programación' }
   ],
   'DAE-008.4': [
@@ -511,33 +516,33 @@ window.DIAG_REQ = {
     { t: 'Mercado municipal: ubicación, puestos y condición', auto: 'osm-facilidades-comunales|Mercados' },
     { t: 'Ferias del agricultor: sitio, días y cantidad de puestos' },
     { t: 'CEN-CINAI y centros de cuido (ubicación y capacidad)' },
-    { t: 'Demanda no cubierta de servicios de cuido' }
+    { t: 'Demanda no cubierta de servicios de cuido', propio: true }
   ],
 
   /* ── DAE-009 Espacios para Comercio al Aire Libre ───────────────────── */
   'DAE-009.1': [
     { t: 'Espacios públicos usados hoy para comercio (ubicación y uso)', auto: 'osm-facilidades-comunales|Mercados' },
-    { t: 'Espacios aptos no utilizados' },
-    { t: 'Días y frecuencia de la actividad comercial' },
-    { t: 'Cantidad de vendedores que participan' }
+    { t: 'Espacios aptos no utilizados', propio: true },
+    { t: 'Días y frecuencia de la actividad comercial', propio: true },
+    { t: 'Cantidad de vendedores que participan', propio: true }
   ],
   'DAE-009.2': [
-    { t: 'Área disponible de cada espacio (m²)' },
-    { t: 'Puestos que admite y área por puesto' },
-    { t: 'Aforo estimado de visitantes' },
-    { t: 'Estacionamiento disponible en el entorno' }
+    { t: 'Área disponible de cada espacio (m²)', propio: true },
+    { t: 'Puestos que admite y área por puesto', propio: true },
+    { t: 'Aforo estimado de visitantes', propio: true },
+    { t: 'Estacionamiento disponible en el entorno', propio: true }
   ],
   'DAE-009.3': [
     { t: 'Reglamento municipal de ventas estacionarias o ambulantes' },
     { t: 'Patentes y permisos requeridos' },
-    { t: 'Afectaciones sobre el espacio público usado' },
-    { t: 'Conflictos de uso con tránsito, peatones o vecinos' }
+    { t: 'Afectaciones sobre el espacio público usado', propio: true },
+    { t: 'Conflictos de uso con tránsito, peatones o vecinos', propio: true }
   ],
   'DAE-009.4': [
-    { t: 'Disponibilidad de agua potable en el sitio' },
-    { t: 'Disponibilidad de electricidad' },
-    { t: 'Servicios sanitarios accesibles' },
-    { t: 'Manejo de residuos durante la actividad' }
+    { t: 'Disponibilidad de agua potable en el sitio', propio: true },
+    { t: 'Disponibilidad de electricidad', propio: true },
+    { t: 'Servicios sanitarios accesibles', propio: true },
+    { t: 'Manejo de residuos durante la actividad', propio: true }
   ],
 
   /* ── DAE-010 Diagnóstico Económico ──────────────────────────────────── */
@@ -545,14 +550,14 @@ window.DIAG_REQ = {
     { t: 'Principales actividades productivas por sector (primario, secundario, terciario)', auto: 'osm-actividades-economicas|identificad' },
     { t: 'Empresas por tamaño (micro, pequeña, mediana, grande)' },
     { t: 'Patentes municipales activas por actividad' },
-    { t: 'Actividades emergentes y en declive' },
+    { t: 'Actividades emergentes y en declive', propio: true },
     { t: 'Puntaje del cantón en el pilar Dinamismo de Mercados del Índice de Competitividad Nacional', auto: 'icn-competitividad|Dinamismo de Mercados' }
   ],
   'DAE-010.2': [
     { t: 'Superficie destinada a uso industrial, comercial y agropecuario', auto: 'ign-cultivos-superficie|cultivo mapeada' },
     { t: 'Ubicación de las concentraciones de actividad' },
     { t: 'Zonas francas, parques industriales o agroindustrias de peso' },
-    { t: 'Relación entre las áreas productivas y las vías principales' }
+    { t: 'Relación entre las áreas productivas y las vías principales', propio: true }
   ],
   // ↑ nota: "Ubicación de las concentraciones" no lleva auto porque pide dónde se agrupan,
   // no cuántas hay; la capa de OSM se ve mejor como mapa (el que aporta el atlas) que como
@@ -568,7 +573,7 @@ window.DIAG_REQ = {
     { t: 'Cantidad de fincas y tamaño promedio', auto: 'cenagro-fincas|fincas agropecuarias' },
     { t: 'Tenencia de la tierra (propia, arrendada, en posesión)' },
     { t: 'Transacciones y tendencia reciente del mercado' },
-    { t: 'Fraccionamiento de fincas y presión de urbanización' }
+    { t: 'Fraccionamiento de fincas y presión de urbanización', propio: true }
   ],
   'DAE-010.5': [
     { t: 'Población económicamente activa del cantón' },
@@ -583,13 +588,13 @@ window.DIAG_REQ = {
     { t: 'Instituciones públicas con competencia en el territorio y qué les corresponde' },
     { t: 'Concejos municipales de distrito, si existen' },
     { t: 'Federación o liga de municipalidades a la que pertenece el cantón' },
-    { t: 'Traslape de competencias detectado' }
+    { t: 'Traslape de competencias detectado', propio: true }
   ],
   'DAE-011.2': [
-    { t: 'Personal técnico municipal por área (planificación, catastro, ingeniería)' },
+    { t: 'Personal técnico municipal por área (planificación, catastro, ingeniería)', propio: true },
     { t: 'Presupuesto municipal e ingresos propios' },
-    { t: 'Plataformas y herramientas disponibles (SIG, catastro digital, trámites en línea)' },
-    { t: 'Experiencia previa de la municipalidad en planificación territorial' },
+    { t: 'Plataformas y herramientas disponibles (SIG, catastro digital, trámites en línea)', propio: true },
+    { t: 'Experiencia previa de la municipalidad en planificación territorial', propio: true },
     { t: 'Puntaje del cantón en el pilar Instituciones (transparencia, presupuesto, trámites digitales) del Índice de Competitividad Nacional', auto: 'icn-competitividad|Instituciones' }
   ],
   'DAE-011.3': [
@@ -602,7 +607,7 @@ window.DIAG_REQ = {
     { t: 'Convenios vigentes con instituciones nacionales o universidades' },
     { t: 'Comisiones y espacios de coordinación interinstitucional (CCCI y otros)' },
     { t: 'Relación de trabajo con INVU, SETENA y demás entes revisores' },
-    { t: 'Mecanismos de participación ciudadana establecidos' }
+    { t: 'Mecanismos de participación ciudadana establecidos', propio: true }
   ],
 
   /* ── DAE-012 Análisis Legal ─────────────────────────────────────────── */
