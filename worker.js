@@ -198,6 +198,92 @@ async function apiFuente(url, request, env) {
   return json({ error: "Tipo de servicio no soportado todavía" }, 501, 0);
 }
 
+/* ---------- Diagnóstico Territorial: avance guardado por cantón ----------
+
+   Antes esto vivía solo en el navegador de quien lo llenaba (localStorage), sin separar
+   siquiera por cantón: si alguien cambiaba de cantón seguía viendo (y pisando) el mismo
+   avance. Acá se guarda en D1, una fila por cantón, para que:
+     1. El equipo que trabaja el mismo cantón desde otra computadora vea el mismo avance.
+     2. El panel de administración de planoexactocr.com pueda leer un resumen real de en
+        qué va cada cantón, sin depender de ningún navegador en particular.
+
+     GET  /api/diagnostico?canton=<nombre>  → { ok, datos }      (requiere cuenta)
+     POST /api/diagnostico {canton, datos}  → { ok }              (requiere cuenta)
+     GET  /api/diagnostico/resumen          → { ok, manifiesto, cantones: [...] }  (público,
+                                               lo lee el panel de planoexactocr.com)
+
+   "datos" es el mismo objeto que ya arma el navegador en S.diag (ck, notas, sintesis, dato,
+   desarrollo, grid, mapas) — se guarda tal cual, como texto JSON, sin interpretarlo acá.
+   El resumen sí lo interpreta: cuenta cuántos puntos de "ck" están en true por cantón y los
+   compara contra el total de cada entregable, que vive en diag-manifest.json (generado por
+   scripts/generar_diag_manifest.mjs a partir de diagnostico-datos.js, para no mantener la
+   cuenta a mano en dos lados). */
+
+async function initDiagDB(env) {
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS diagnostico_pr (canton TEXT PRIMARY KEY, datos TEXT NOT NULL, actualizado INTEGER NOT NULL, actualizado_por TEXT)",
+  ).run().catch(() => {});
+}
+
+async function apiDiagnostico(url, request, env, us) {
+  const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json" } });
+  await initDiagDB(env);
+
+  if (request.method === "GET") {
+    const canton = (url.searchParams.get("canton") || "").trim();
+    if (!canton) return json({ error: "Falta el cantón" }, 400);
+    const fila = await env.DB.prepare("SELECT datos, actualizado FROM diagnostico_pr WHERE canton = ?").bind(canton).first().catch(() => null);
+    if (!fila) return json({ ok: true, datos: null });
+    let datos = null;
+    try { datos = JSON.parse(fila.datos); } catch { datos = null; }
+    return json({ ok: true, datos, actualizado: fila.actualizado });
+  }
+
+  if (request.method === "POST") {
+    const cuerpo = await request.json().catch(() => null);
+    const canton = String((cuerpo && cuerpo.canton) || "").trim();
+    if (!canton || !cuerpo || typeof cuerpo.datos !== "object") return json({ error: "Falta el cantón o los datos" }, 400);
+    await env.DB.prepare(
+      "INSERT INTO diagnostico_pr (canton, datos, actualizado, actualizado_por) VALUES (?, ?, ?, ?) "
+      + "ON CONFLICT (canton) DO UPDATE SET datos = excluded.datos, actualizado = excluded.actualizado, actualizado_por = excluded.actualizado_por",
+    ).bind(canton, JSON.stringify(cuerpo.datos), Date.now(), (us && us.correo) || null).run();
+    return json({ ok: true });
+  }
+
+  return json({ error: "Método no permitido" }, 405);
+}
+
+async function apiDiagnosticoResumen(url, request, env) {
+  const json = (obj, status = 200) =>
+    new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", "cache-control": "public, max-age=120" } });
+  if (!env.DB) return json({ ok: false, error: "Falta la base de datos (D1)." }, 503);
+  await initDiagDB(env);
+
+  const manifiesto = await env.ASSETS.fetch(new Request(new URL("/diagnostico/diag-manifest.json", url.origin)))
+    .then((r) => r.json()).catch(() => null);
+  if (!manifiesto) return json({ ok: false, error: "No se pudo leer diag-manifest.json" }, 500);
+  const totalPorEje = Object.fromEntries(manifiesto.ejes.map((e) => [e.id, e.total]));
+
+  const r = await env.DB.prepare("SELECT canton, datos, actualizado FROM diagnostico_pr ORDER BY actualizado DESC").all().catch(() => null);
+  const filas = (r && r.results) || [];
+
+  const cantones = filas.map((f) => {
+    let datos = null;
+    try { datos = JSON.parse(f.datos); } catch { datos = null; }
+    const ck = (datos && datos.ck) || {};
+    const porEje = {};
+    for (const eje of manifiesto.ejes) {
+      let marcados = 0;
+      for (const ent of eje.entregables) marcados += Object.values(ck[ent.id] || {}).filter(Boolean).length;
+      porEje[eje.id] = { marcados, total: eje.total };
+    }
+    const marcadosTotal = Object.values(porEje).reduce((s, x) => s + x.marcados, 0);
+    return { canton: f.canton, actualizado: f.actualizado, marcadosTotal, porEje };
+  });
+
+  return json({ ok: true, totalGlobal: manifiesto.totalGlobal, porEje: manifiesto.ejes.map((e) => ({ id: e.id, t: e.t, total: e.total })), cantones });
+}
+
 // ---------- Acceso por correo (sin contraseña), con activación manual ----------
 // /api/escudos, /api/base/* y /api/fuente quedan públicos a propósito: son datos abiertos
 // que usan otras apps de la familia. Todo lo demás pasa por el candado. La lógica y las
@@ -215,15 +301,23 @@ const CFG = {
   sub: "Calibración de planes reguladores por transecto.",
 };
 
+// Exportadas solo para scripts/probar_diagnostico_resumen.mjs (prueba estas funciones
+// directo, sin pasar por el candado de acceso); el Worker en producción las usa desde
+// el fetch() de más abajo.
+export { apiDiagnostico, apiDiagnosticoResumen };
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const p = url.pathname;
 
-    // Rutas abiertas: datos nacionales que consumen otras apps.
+    // Rutas abiertas: datos nacionales que consumen otras apps, y el resumen del
+    // Diagnóstico (lo lee el panel de administración de planoexactocr.com sin cuenta
+    // propia del Calibrador, igual que /api/matriz del Atlas).
     if (p === "/api/escudos") return apiEscudos(url, request, env);
     if (p.startsWith("/api/base/")) return apiBase(url, request, env, p.slice("/api/base/".length));
     if (p === "/api/fuente") return apiFuente(url, request, env);
+    if (p === "/api/diagnostico/resumen") return apiDiagnosticoResumen(url, request, env);
 
     if (!env.DB) return new Response("Falta la base de datos (D1).", { status: 503 });
     await initDB(env, CFG.app);
@@ -233,6 +327,8 @@ export default {
 
     const { us, redir } = await exigirCuenta(request, env, CFG);
     if (!us) return redir;
+
+    if (p === "/api/diagnostico") return apiDiagnostico(url, request, env, us);
     return env.ASSETS.fetch(request);
   },
 };

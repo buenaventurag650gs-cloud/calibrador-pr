@@ -1,0 +1,101 @@
+{
+  "generado": "2026-12-23T17:33:59.036Z",
+  "ejes": [
+    {
+      "id": "social",
+      "t": "Eje Social",
+      "entregables": [
+        {
+          "id": "DAE-001",
+          "t": "Diagnóstico de Población",
+          "n": 6
+        },
+        {
+          "id": "DAE-002",
+          "t": "Análisis Cultural y Social del Territorio",
+          "n": 5
+        }
+      ],
+      "total": 11
+    },
+    {
+      "id": "fisico",
+      "t": "Eje Físico Espacial",
+      "entregables": [
+        {
+          "id": "DAE-003",
+          "t": "Informe del Uso Actual del Suelo",
+          "n": 5
+        },
+        {
+          "id": "DAE-004",
+          "t": "Informe de Asentamientos Informales e Irregulares",
+          "n": 4
+        },
+        {
+          "id": "DAE-005",
+          "t": "Informe de Intervención Potencial por Renovación Urbana",
+          "n": 3
+        },
+        {
+          "id": "DAE-006",
+          "t": "Estudio Básico de Circulación y Transporte",
+          "n": 4
+        },
+        {
+          "id": "DAE-007",
+          "t": "Informe de Servicios Públicos",
+          "n": 5
+        },
+        {
+          "id": "DAE-008",
+          "t": "Informe de Servicios Comunales",
+          "n": 5
+        },
+        {
+          "id": "DAE-009",
+          "t": "Informe de Espacios Públicos para Comercio al Aire Libre",
+          "n": 4
+        }
+      ],
+      "total": 30
+    },
+    {
+      "id": "economico",
+      "t": "Eje Económico",
+      "entregables": [
+        {
+          "id": "DAE-010",
+          "t": "Informe de Diagnóstico Económico",
+          "n": 5
+        }
+      ],
+      "total": 5
+    },
+    {
+      "id": "institucional",
+      "t": "Eje Político Institucional",
+      "entregables": [
+        {
+          "id": "DAE-011",
+          "t": "Informe Político Institucional",
+          "n": 4
+        }
+      ],
+      "total": 4
+    },
+    {
+      "id": "juridico",
+      "t": "Eje Jurídico",
+      "entregables": [
+        {
+          "id": "DAE-012",
+          "t": "Análisis Legal del Área a Planificar",
+          "n": 4
+        }
+      ],
+      "total": 4
+    }
+  ],
+  "totalGlobal": 54
+}

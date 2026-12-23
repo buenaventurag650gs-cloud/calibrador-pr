@@ -60,21 +60,71 @@
   const EJE_BY = Object.fromEntries(EJES.map((e) => [e.id, e]));
 
   // ---------- estado ----------
-  // st() devuelve el sub-estado propio de Diagnóstico (S().diag); la selección de eje
-  // (S().dgSel) es aparte, porque es cuál eje se está viendo, no avance ni contenido.
+  // st() devuelve el sub-estado propio de Diagnóstico PARA EL CANTÓN ACTIVO. Antes era un
+  // solo blob (S().diag) compartido por cualquier cantón, así que cambiar de cantón hacía
+  // ver (y pisar) el avance de otro; ahora vive namespaced en S().diagPorCanton[cantón], y
+  // además se guarda en el servidor (ver cargarNube/empujarNube más abajo) para que el
+  // panel de administración y el resto del equipo lo vean sin depender de este navegador.
+  function cantonActual() { return (S().datos && S().datos.canton || '').trim() || 'Cantón sin nombre'; }
   function st() {
     const s = S();
-    if (!s.diag || typeof s.diag !== 'object') s.diag = {};
-    if (!s.diag.ck) s.diag.ck = {};
-    if (!s.diag.notas) s.diag.notas = {};
-    if (!s.diag.sintesis) s.diag.sintesis = {};
-    if (!s.diag.dato) s.diag.dato = {};
-    if (!s.diag.desarrollo) s.diag.desarrollo = {};
-    if (!s.diag.fuentes) s.diag.fuentes = {};
-    if (!s.diag.grid) s.diag.grid = {};
-    if (!s.diag.mapas) s.diag.mapas = {};
-    delete s.diag.rutasBus;   // quedó de cuando las rutas de bus estaban programadas aparte
-    return s.diag;
+    if (!s.diagPorCanton || typeof s.diagPorCanton !== 'object') s.diagPorCanton = {};
+    // Migración de datos viejos: si hay un S().diag suelto de antes de namespacear por
+    // cantón, se adopta como el del cantón activo (una sola vez) en vez de perderlo.
+    if (s.diag && typeof s.diag === 'object' && !s.diagPorCanton[cantonActual()]) {
+      s.diagPorCanton[cantonActual()] = s.diag;
+      delete s.diag;
+    }
+    const c = cantonActual();
+    if (!s.diagPorCanton[c] || typeof s.diagPorCanton[c] !== 'object') s.diagPorCanton[c] = {};
+    const d = s.diagPorCanton[c];
+    if (!d.ck) d.ck = {};
+    if (!d.notas) d.notas = {};
+    if (!d.sintesis) d.sintesis = {};
+    if (!d.dato) d.dato = {};
+    if (!d.desarrollo) d.desarrollo = {};
+    if (!d.fuentes) d.fuentes = {};
+    if (!d.grid) d.grid = {};
+    if (!d.mapas) d.mapas = {};
+    delete d.rutasBus;   // quedó de cuando las rutas de bus estaban programadas aparte
+    return d;
+  }
+  function vacio(d) {
+    return !Object.keys(d.ck).length && !Object.keys(d.notas).length && !Object.keys(d.sintesis).length
+      && !Object.keys(d.dato).length && !Object.keys(d.desarrollo).length && !Object.keys(d.grid).length;
+  }
+
+  // ---------- nube: guardar y traer el avance por cantón desde el servidor ----------
+  // Para que el equipo que trabaja el mismo cantón desde otra computadora vea el mismo
+  // avance, y para que el panel de administración de planoexactocr.com pueda leer un
+  // resumen real (GET /api/diagnostico/resumen, sin cuenta). Nunca bloquea ni rompe el
+  // guardado local si la red falla: es un respaldo adicional, no un reemplazo.
+  const yaTraidos = new Set();   // cantones que ya se pidieron al servidor en esta sesión
+  function cargarNube() {
+    const c = cantonActual();
+    if (yaTraidos.has(c)) return;
+    yaTraidos.add(c);
+    fetch('/api/diagnostico?canton=' + encodeURIComponent(c))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d || !d.ok || !d.datos) return;
+        // Solo se adopta el avance de la nube si este navegador todavía no tiene nada
+        // propio para ese cantón: así nunca se pisa un avance que la persona ya empezó acá
+        // (eso lo resuelve empujarNube: la próxima vez que guarde, sube lo de acá y gana).
+        if (vacio(st())) { S().diagPorCanton[c] = d.datos; guardar(); render(); }
+      })
+      .catch(() => {});
+  }
+  let subeT = null;
+  function empujarNube() {
+    clearTimeout(subeT);
+    subeT = setTimeout(() => {
+      const c = cantonActual(), datos = st();
+      fetch('/api/diagnostico', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ canton: c, datos }),
+      }).catch(() => {});
+    }, 1500);
   }
   function ejeSel() {
     const s = S();
@@ -465,7 +515,7 @@
     d.sintesis[ejeId][campo] = v; guardar();
   }
   let saveT = null;
-  function guardar() { clearTimeout(saveT); saveT = setTimeout(() => { if (C().save) C().save(); }, 350); }
+  function guardar() { clearTimeout(saveT); saveT = setTimeout(() => { if (C().save) C().save(); }, 350); empujarNube(); }
 
   // ---------- avance ----------
   function avanceEje(eje) {
@@ -1070,5 +1120,5 @@
     if (bound) return; bound = true;
     $('dgPdf').onclick = downloadEjePdf;
   }
-  window.DIAG = { render() { bindOnce(); render(); } };
+  window.DIAG = { render() { bindOnce(); cargarNube(); render(); } };
 })();

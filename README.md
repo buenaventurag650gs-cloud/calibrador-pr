@@ -1,7 +1,11 @@
 # Calibrador de perillas · Plan regulador
 
 Sitio estático (una sola página) para calibrar las perillas de un plan regulador por zona del transecto.
-No necesita servidor ni base de datos: todo corre en el navegador y los escenarios se guardan en el navegador de cada persona.
+Casi todo corre en el navegador y los escenarios de calibración se guardan en el navegador de cada persona.
+La única excepción es el avance del Diagnóstico Territorial (qué se marcó del checklist, los
+datos conseguidos): ese sí se guarda en el servidor, por cantón, para que el equipo lo vea
+desde cualquier computadora y el panel de administración de planoexactocr.com pueda leer un
+resumen real — ver "Diagnóstico: avance guardado por cantón" más abajo.
 
 ## Contenido
 
@@ -13,6 +17,9 @@ No necesita servidor ni base de datos: todo corre en el navegador y los escenari
 - `scripts/probar_etapas.mjs` — pruebas de la pestaña de etapas en un navegador simulado (necesita `npm install jsdom`).
 - `scripts/probar_reglamentos.mjs` — pruebas de los diez borradores: que cada perilla citada exista, que las referencias `{{art:}}` apunten a un artículo real, que cada reglamento conecte las perillas que el catálogo le asigna y que el motor no deje tokens sin resolver.
 - `scripts/probar_diagnostico.mjs` — pruebas de las conexiones automáticas del Diagnóstico (`auto: 'fuente|texto'` en `diagnostico-datos.js`): corre el mismo motor que usa la app (`PEBase.consultar`) contra los datos reales de archivo (`d-*.json`) para varios cantones de prueba (San José, Puntarenas, Talamanca), y confirma que cada fila realmente encuentra su dato. Las fuentes que dependen de un servicio en vivo (OSM/Overpass, WFS, ArcGIS) no se pueden probar sin red desde este sandbox; se listan aparte como "sin verificar", no como fallo. También revisa que ninguna fila use a la vez `auto` y `propio` (ver abajo).
+- `scripts/probar_diagnostico_nube.mjs` — pruebas, en un navegador simulado, de que el avance del Diagnóstico ya no se mezcla entre cantones y de que se sincroniza con el servidor (sin pisar un avance local con uno más viejo de la nube).
+- `scripts/probar_diagnostico_resumen.mjs` — pruebas de los endpoints `/api/diagnostico` y `/api/diagnostico/resumen` del Worker (D1 simulado con `node:sqlite`).
+- `scripts/generar_diag_manifest.mjs` — regenera `public/diagnostico/diag-manifest.json` (cuántos puntos de checklist trae cada entregable/eje) a partir de `diagnostico-datos.js`. Correr después de tocar ese archivo; si no, el resumen del panel de administración calcula mal los porcentajes.
 
 ### `propio: true` en el Diagnóstico
 
@@ -31,8 +38,25 @@ De las filas con `cand` revisadas hasta ahora, seis ya se conectaron de verdad a
 - `public/fonts/` — tipografía Public Sans incluida.
 - `public/escudos.json` — escudos municipales de los 82 cantones (cantón → URL en el CDN de munis.cr). Lo usa la portada del PDF.
 - `public/_headers` — cabeceras de seguridad y caché.
-- `worker.js` — script del Worker: sirve el sitio y agrega el endpoint `/api/escudos`.
+- `worker.js` — script del Worker: sirve el sitio y agrega los endpoints `/api/escudos`, `/api/base/*`, `/api/fuente` y los del Diagnóstico (ver abajo).
 - `wrangler.jsonc` — configuración para Cloudflare Workers (static assets + el script de arriba).
+
+## Diagnóstico: avance guardado por cantón
+
+El checklist del Diagnóstico Territorial (qué información ya se consiguió, el dato o enlace
+pegado, las notas y la síntesis por eje) se guarda en D1, una fila por cantón, en la tabla
+`diagnostico_pr`:
+
+- `GET  /api/diagnostico?canton=<nombre>` — trae el avance guardado de ese cantón (requiere cuenta).
+- `POST /api/diagnostico` con `{canton, datos}` — lo guarda (requiere cuenta).
+- `GET  /api/diagnostico/resumen` — **pública, sin cuenta**: para cada cantón con avance, cuántos puntos del checklist están marcados por eje y en total, comparado contra `diag-manifest.json`. La lee el panel de administración de planoexactocr.com (pestaña "Diagnóstico PR"), igual que lee `/api/matriz` del Atlas para la Matriz PR.
+
+En el navegador (`public/diagnostico/diagnostico.js`), el avance vive namespaced por cantón
+(`S.diagPorCanton[cantón]`, antes era un solo `S.diag` que se mezclaba entre cantones) y se
+sincroniza solo: al abrir la pestaña de un cantón sin avance local, se trae el de la nube; al
+marcar o escribir algo, con un rebote de 1.5s se empuja al servidor. Si el navegador ya tenía
+avance propio para ese cantón, nunca se pisa con lo que traiga la nube — la próxima vez que
+se guarde algo, lo de este navegador gana.
 
 ## Publicar en Cloudflare
 
