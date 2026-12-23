@@ -298,6 +298,7 @@ const CFG = {
   marca: "CALIBRA",
   etiqueta: "CALIBRA",
   acento: "musgo",
+  icono: "correo-icono-calibra.png",
   sub: "Calibración de planes reguladores por transecto.",
 };
 
